@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<title>SURYA AI TRADING MASTER</title>
+
+<style>
+:root{
+--bg:#07101f;--card:#101e32;--card2:#142943;
+--gold:#f5c45e;--green:#00dfa0;--red:#ff5d72;
+--blue:#54aaff;--text:#edf4ff;--muted:#91a5bf;
+--border:#263c59;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at top,#183451,#07101f 48%);
+color:var(--text);font-family:Arial,sans-serif;
+}
+header{
+position:sticky;top:0;z-index:20;
+background:#081426f5;border-bottom:1px solid var(--border);
+padding:12px;display:flex;align-items:center;
+justify-content:space-between;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:45px;height:45px;border-radius:13px;
+background:linear-gradient(145deg,#fff0a9,#d89118);
+color:#17243a;display:grid;place-items:center;
+font-size:27px;font-weight:1000;
+box-shadow:0 0 20px #f5c45e55;
+}
+.brand b{font-size:14px;color:var(--gold)}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px}
+.live{color:var(--green);font-size:11px}
+.container{max-width:1450px;margin:auto;padding:12px}
+.panel{
+background:linear-gradient(145deg,#132740,#0c1a2d);
+border:1px solid var(--border);
+border-radius:15px;padding:14px;margin-bottom:13px;
+box-shadow:0 8px 25px #0003;
+}
+h2{font-size:16px;color:var(--gold);margin:0 0 13px}
+h3{font-size:14px;margin:0 0 10px}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px}
+.metric{background:#0a192c;padding:12px;border:1px solid var(--border);border-radius:12px}
+.metric small{display:block;font-size:10px}
+.metric b{display:block;margin-top:6px;font-size:16px}
+button,select,input{
+width:100%;padding:11px;border-radius:9px;
+border:1px solid #35506f;background:#08182b;
+color:white;margin:4px 0;font-size:13px;
+}
+button{background:linear-gradient(135deg,#f6d47d,#d99523);
+color:#132238;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+button.secondary{background:#193653;color:white;border:1px solid #35506f}
+button.buy{background:#087b59;color:white}
+button.sell{background:#a92e48;color:white}
+button.full{grid-column:1/-1}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px}
+.tabs button{min-width:100px;white-space:nowrap}
+.rowitem{display:flex;align-items:center;justify-content:space-between;
+gap:8px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.rowitem button{width:65px;padding:7px}
+#chart{width:100%;height:440px;background:#071426;border-radius:10px;overflow:hidden}
+.result{background:#07172a;border:1px solid var(--border);
+padding:12px;border-radius:10px;margin-top:9px;font-size:13px;line-height:1.8}
+.tool{background:#0a192c;border:1px solid var(--border);
+border-radius:11px;padding:12px;font-size:12px}
+.tool b{display:block;color:var(--gold);margin-bottom:5px}
+.tool a{color:var(--blue);text-decoration:none}
+a{color:var(--blue);text-decoration:none}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input[type=checkbox]{width:auto}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:850px){
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:12px}
+.metrics{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">☀</div>
+<div>
+<b>SURYA AI TRADING MASTER</b>
+<small>VIP MARKET INTELLIGENCE</small>
+</div>
+</div>
+<div class="live">● MARKET TERMINAL</div>
+</header>
+
+<div class="container">
+
+<!-- LIVE MARKET TICKER -->
+<div class="panel">
+<h2>🌍 WORLD MARKET LIVE</h2>
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+"symbols":[
+{"proName":"NSE:NIFTY","title":"NIFTY 50"},
+{"proName":"NSE:BANKNIFTY","title":"BANK NIFTY"},
+{"proName":"BSE:SENSEX","title":"SENSEX"},
+{"proName":"BINANCE:BTCUSDT","title":"BITCOIN"},
+{"proName":"BINANCE:ETHUSDT","title":"ETH"},
+{"proName":"OANDA:XAUUSD","title":"GOLD"},
+{"proName":"OANDA:XAGUSD","title":"SILVER"},
+{"proName":"FX:EURUSD","title":"EUR/USD"}
+],
+"colorTheme":"dark",
+"isTransparent":true,
+"displayMode":"adaptive",
+"locale":"en"
+}
+</script>
+</div>
+</div>
+
+<div class="metrics">
+<div class="metric"><small>PLATFORM</small><b class="green">ACTIVE</b></div>
+<div class="metric"><small>CHART ENGINE</small><b>TradingView</b></div>
+<div class="metric"><small>ORDER MODE</small><b>Paper Trading</b></div>
+<div class="metric"><small>ALERT SYSTEM</small><b id="soundState">READY</b></div>
+</div>
+
+<div class="layout">
+<div>
+
+<!-- CHART -->
+<section class="panel">
+<h2>📈 PROFESSIONAL LIVE CHART</h2>
+<select id="symbol" onchange="loadChart()">
+<optgroup label="INDIAN INDEX">
+<option value="NSE:NIFTY">NIFTY 50</option>
+<option value="NSE:BANKNIFTY">BANK NIFTY</option>
+<option value="BSE:SENSEX">SENSEX</option>
+<option value="NSE:FINNIFTY">FINNIFTY</option>
+</optgroup>
+<optgroup label="POPULAR STOCKS">
+<option value="NSE:RELIANCE">RELIANCE</option>
+<option value="NSE:HDFCBANK">HDFC BANK</option>
+<option value="NSE:ICICIBANK">ICICI BANK</option>
+<option value="NSE:SBIN">SBI</option>
+<option value="NSE:INFY">INFOSYS</option>
+<option value="NSE:TCS">TCS</option>
+<option value="NSE:ITC">ITC</option>
+<option value="NSE:BHARTIARTL">BHARTI AIRTEL</option>
+</optgroup>
+<optgroup label="COMMODITIES">
+<option value="MCX:GOLD">MCX GOLD</option>
+<option value="MCX:SILVER">MCX SILVER</option>
+<option value="OANDA:XAUUSD">GOLD SPOT</option>
+<option value="OANDA:XAGUSD">SILVER SPOT</option>
+</optgroup>
+<optgroup label="CRYPTO">
+<option value="BINANCE:BTCUSDT">BTC USDT</option>
+<option value="BINANCE:ETHUSDT">ETH USDT</option>
+</optgroup>
+<optgroup label="FOREX">
+<option value="FX:EURUSD">EUR USD</option>
+<option value="FX:GBPUSD">GBP USD</option>
+<option value="FX:USDJPY">USD JPY</option>
+</optgroup>
+</select>
+
+<select id="timeframe" onchange="loadChart()">
+<option value="1">1 MINUTE</option>
+<option value="3">3 MINUTE</option>
+<option value="5" selected>5 MINUTE</option>
+<option value="15">15 MINUTE</option>
+<option value="30">30 MINUTE</option>
+<option value="60">1 HOUR</option>
+<option value="240">4 HOUR</option>
+<option value="D">DAILY</option>
+<option value="W">WEEKLY</option>
+</select>
+
+<div id="chart"></div>
+<p class="muted" style="font-size:10px">
+TradingView chart में Candles, Indicators, Drawing Tools,
+Trendlines, Fibonacci और उपलब्ध Chart Features इस्तेमाल करें।
+</p>
+</section>
+
+<!-- BUY SELL -->
+<section class="panel">
+<h2>💹 BUY / SELL ORDER TERMINAL</h2>
+<div class="two">
+<div>
+<label class="muted">Order Symbol</label>
+<input id="orderSymbol" value="NIFTY">
+</div>
+<div>
+<label class="muted">Quantity</label>
+<input id="quantity" type="number" value="1" min="1">
+</div>
+<div>
+<label class="muted">Price</label>
+<input id="orderPrice" type="number" placeholder="Enter price">
+</div>
+<div>
+<label class="muted">Order Type</label>
+<select id="orderType">
+<option>MARKET DEMO</option>
+<option>LIMIT DEMO</option>
+<option>STOP LOSS DEMO</option>
+</select>
+</div>
+</div>
+<div class="two">
+<button class="buy" onclick="paperOrder('BUY')">BUY ▲</button>
+<button class="sell" onclick="paperOrder('SELL')">SELL ▼</button>
+</div>
+<div id="orderResult" class="result">
+Demo order terminal ready.
+</div>
+<h3 style="margin-top:15px">PAPER ORDER HISTORY</h3>
+<div id="orders"></div>
+</section>
+
+<!-- TECHNICAL TOOLS -->
+<section class="panel">
+<h2>🧠 TECHNICAL ANALYSIS EXPERT</h2>
+<div class="grid">
+<div class="tool"><b>EMA</b>20 / 50 / 100 / 200</div>
+<div class="tool"><b>RSI</b>Momentum Indicator</div>
+<div class="tool"><b>MACD</b>Trend Momentum</div>
+<div class="tool"><b>VWAP</b>Volume Weighted Price</div>
+<div class="tool"><b>SUPERTREND</b>Trend Direction</div>
+<div class="tool"><b>BOLLINGER</b>Volatility Bands</div>
+<div class="tool"><b>ATR</b>Volatility & SL</div>
+<div class="tool"><b>ADX</b>Trend Strength</div>
+<div class="tool"><b>STOCHASTIC</b>Momentum</div>
+<div class="tool"><b>OBV</b>Volume Trend</div>
+<div class="tool"><b>ICHIMOKU</b>Cloud Analysis</div>
+<div class="tool"><b>FIBONACCI</b>Retracement</div>
+</div>
+<p class="muted" style="font-size:11px">
+इन Indicators को Chart के Indicators विकल्प से जोड़ें।
+</p>
+</section>
+
+<!-- STRATEGIES -->
+<section class="panel">
+<h2>⚡ ALGO & STRATEGY CENTER</h2>
+<div class="grid">
+<div class="tool"><b>SURYA TREND PRO</b>EMA 20/50/200 Alignment</div>
+<div class="tool"><b>SURYA ICT PRO</b>MSS / BOS / CHoCH</div>
+<div class="tool"><b>SURYA LIQUIDITY</b>Liquidity Sweep Analysis</div>
+<div class="tool"><b>SURYA SMC</b>Order Block / FVG</div>
+<div class="tool"><b>SURYA BREAKOUT</b>Breakout & Retest</div>
+<div class="tool"><b>SURYA REVERSAL</b>Reversal Structure</div>
+<div class="tool"><b>SURYA MOMENTUM</b>Trend Momentum</div>
+<div class="tool"><b>SURYA SWING</b>Higher Timeframe Setup</div>
+</div>
+<div class="result">
+<b>Signal Confirmation Checklist</b>
+<label><input type="checkbox"> HTF Trend Alignment</label><br>
+<label><input type="checkbox"> BOS / CHoCH Confirmed</label><br>
+<label><input type="checkbox"> Liquidity Sweep</label><br>
+<label><input type="checkbox"> Retest Confirmed</label><br>
+<label><input type="checkbox"> Volume Confirmation</label><br>
+<label><input type="checkbox"> Risk Reward 1:2 or Better</label>
+</div>
+</section>
+
+<!-- RISK MANAGER -->
+<section class="panel">
+<h2>🛡️ ADVANCED RISK MANAGER</h2>
+<div class="two">
+<label class="muted">Entry Price
+<input id="entry" type="number" placeholder="Entry"></label>
+<label class="muted">Stop Loss
+<input id="stop" type="number" placeholder="SL"></label>
+<label class="muted">Quantity
+<input id="riskQty" type="number" value="1"></label>
+<label class="muted">Target RR
+<select id="riskRR">
+<option value="2">1:2</option>
+<option value="3">1:3</option>
+<option value="4">1:4</option>
+<option value="5">1:5</option>
+</select></label>
+</div>
+<button onclick="riskCalculate()">CALCULATE SL / TARGET</button>
+<div class="result" id="riskResult">Enter trade details.</div>
+</section>
+
+<!-- ALERTS -->
+<section class="panel">
+<h2>🔔 PRICE ALERT & SOUND SYSTEM</h2>
+<label class="muted">Alert Price</label>
+<input type="number" id="alertPrice" placeholder="Enter alert level">
+<button onclick="addAlert()">ADD ALERT</button>
+<button class="secondary" onclick="testSound()">🔊 TEST SOUND</button>
+<div id="alertList" class="result">No alerts added.</div>
+<p class="muted" style="font-size:11px">
+अभी price alerts के लिए live feed API जोड़ना बाकी है।
+</p>
+</section>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div>
+
+<section class="panel">
+<h2>⭐ MARKET WATCH</h2>
+<div id="watchlist"></div>
+</section>
+
+<section class="panel">
+<h2>🏢 SECTOR WATCH</h2>
+<div class="grid">
+<div class="tool"><b>BANKING</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>IT SECTOR</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>PHARMA</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>FMCG</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>AUTO</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>METAL</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>ENERGY</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>REALTY</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>MEDIA</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>DEFENCE</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>PSU</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+<div class="tool"><b>CONSUMER</b><a href="https://www.nseindia.com/" target="_blank">Explore ↗</a></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>📊 STOCK SCREENER</h2>
+<a href="https://www.tradingview.com/screener/" target="_blank">TradingView Stock Screener ↗</a><br><br>
+<a href="https://www.screener.in/" target="_blank">Company Fundamental Screener ↗</a><br><br>
+<a href="https://www.nseindia.com/" target="_blank">NSE Stocks ↗</a><br><br>
+<a href="https://www.bseindia.com/" target="_blank">BSE Stocks ↗</a>
+</section>
+
+<section class="panel">
+<h2>💰 MUTUAL FUNDS & ETF</h2>
+<a href="https://www.amfiindia.com/" target="_blank">AMFI Mutual Fund Directory ↗</a><br><br>
+<a href="https://www.mfcentral.com/" target="_blank">MF Central ↗</a><br><br>
+<a href="https://www.nseindia.com/" target="_blank">ETF Directory ↗</a><br><br>
+<a href="https://www.sebi.gov.in/" target="_blank">SEBI Information ↗</a>
+</section>
+
+<section class="panel">
+<h2>🏦 BONDS & FIXED INCOME</h2>
+<a href="https://www.rbi.org.in/" target="_blank">RBI Bonds Information ↗</a><br><br>
+<a href="https://www.rbi.org.in/Scripts/BS_NDS.aspx" target="_blank">RBI Government Securities ↗</a><br><br>
+<a href="https://www.nseindia.com/" target="_blank">NSE Debt Market ↗</a>
+</section>
+
+<section class="panel">
+<h2>📰 WORLD MARKET NEWS</h2>
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+{
+"feedMode":"market",
+"market":"stock",
+"colorTheme":"dark",
+"isTransparent":true,
+"displayMode":"compact",
+"width":"100%",
+"height":"420",
+"locale":"en"
+}
+</script>
+</div>
+<a href="https://www.moneycontrol.com/news/" target="_blank">More Financial News ↗</a>
+</section>
+
+<section class="panel">
+<h2>🤖 SURYA AI RESEARCH</h2>
+<input id="aiQuestion" placeholder="Market analysis question">
+<button onclick="openAI()">OPEN AI ANALYST</button>
+<div class="result">
+Research Topics:
+<br>• Technical Analysis
+<br>• Fundamental Analysis
+<br>• Global Market Trend
+<br>• Sector Rotation
+<br>• Risk Management
+<br>• Trading Strategy Research
+</div>
+</section>
+
+<section class="panel">
+<h2>🧰 PROFESSIONAL TOOLS</h2>
+<a href="https://www.tradingview.com/" target="_blank">TradingView Charts ↗</a><br><br>
+<a href="https://www.investing.com/economic-calendar/" target="_blank">Economic Calendar ↗</a><br><br>
+<a href="https://www.nseindia.com/" target="_blank">NSE Corporate Actions ↗</a><br><br>
+<a href="https://www.bseindia.com/" target="_blank">BSE Corporate Results ↗</a><br><br>
+<a href="https://www.rbi.org.in/" target="_blank">RBI Updates ↗</a>
+</section>
+
+<section class="panel">
+<h2>🛠️ TECHNICAL SUPPORT</h2>
+<p class="muted">SURYA AI TRADING MASTER Support</p>
+<a href="mailto:support@suryaonlineservices.in">Email Support ↗</a><br><br>
+<a href="https://github.com/SuryaOnlineServices/Surya-AI-Trading-Master/issues" target="_blank">Report Technical Issue ↗</a>
+</section>
+
+</div>
+</div>
+
+<section class="panel">
+<h2>⚖️ IMPORTANT DISCLAIMER</h2>
+<p class="muted" style="font-size:11px;line-height:1.8">
+यह एक स्वतंत्र market research और paper trading interface है।
+इसमें दिखाया गया BUY/SELL वास्तविक एक्सचेंज ऑर्डर नहीं भेजता।
+वास्तविक ट्रेडिंग, लाइव एक्सचेंज डेटा, सभी कंपनियों की पूरी सूची,
+Mutual Fund NAV, SIP आदेश, Bonds और AI Algo Execution के लिए
+अधिकृत API, डेटा लाइसेंस, सुरक्षा और आवश्यक नियामकीय अनुपालन जरूरी हैं।
+कोई भी संकेत या रणनीति लाभ की गारंटी नहीं देती।
+</p>
+</section>
+
+<footer>
+☀ SURYA AI TRADING MASTER<br>
+PREMIUM MARKET INTELLIGENCE PLATFORM
+</footer>
+
+</div>
+
+<script>
+/* CHART ENGINE */
+function loadChart(){
+let symbol=document.getElementById("symbol").value;
+let tf=document.getElementById("timeframe").value;
+let root=document.getElementById("chart");
+root.innerHTML="";
+let box=document.createElement("div");
+box.className="tradingview-widget-container";
+box.style.width="100%";
+box.style.height="100%";
+let widget=document.createElement("div");
+widget.className="tradingview-widget-container__widget";
+widget.style.width="100%";
+widget.style.height="100%";
+box.appendChild(widget);
+let script=document.createElement("script");
+script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+script.async=true;
+script.innerHTML=JSON.stringify({
+autosize:true,
+symbol:symbol,
+interval:tf,
+timezone:"Asia/Kolkata",
+theme:"dark",
+style:"1",
+locale:"en",
+allow_symbol_change:true,
+withdateranges:true,
+hide_side_toolbar:false,
+details:true,
+hotlist:true,
+calendar:false,
+studies:["STD;EMA","STD;RSI","STD;MACD"],
+support_host:"https://www.tradingview.com"
+});
+box.appendChild(script);
+root.appendChild(box);
+}
+
+/* MARKET WATCH */
+let symbols=[
+["NIFTY 50","NSE:NIFTY"],
+["BANK NIFTY","NSE:BANKNIFTY"],
+["SENSEX","BSE:SENSEX"],
+["RELIANCE","NSE:RELIANCE"],
+["HDFC BANK","NSE:HDFCBANK"],
+["SBI","NSE:SBIN"],
+["TCS","NSE:TCS"],
+["INFOSYS","NSE:INFY"],
+["GOLD","MCX:GOLD"],
+["SILVER","MCX:SILVER"],
+["BITCOIN","BINANCE:BTCUSDT"],
+["ETHEREUM","BINANCE:ETHUSDT"]
+];
+
+function renderWatch(){
+document.getElementById("watchlist").innerHTML=symbols.map(x=>
+`<div class="rowitem"><b>${x[0]}</b><button onclick="pickSymbol('${x[1]}')">CHART</button></div>`
+).join("");
+}
+function pickSymbol(s){
+document.getElementById("symbol").value=s;
+loadChart();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* PAPER TRADING */
+let orderHistory=[];
+function paperOrder(side){
+let symbol=document.getElementById("orderSymbol").value;
+let qty=Number(document.getElementById("quantity").value);
+let price=Number(document.getElementById("orderPrice").value);
+if(!symbol||qty<=0||price<=0){
+alert("Symbol, Quantity और Price सही भरें");
+return;
+}
+let total=qty*price;
+let order={
+side:side,symbol:symbol,qty:qty,price:price,total:total
+};
+orderHistory.unshift(order);
+document.getElementById("orderResult").innerHTML=
+`<b class="${side==="BUY"?"green":"red"}">${side} DEMO ORDER</b><br>
+Symbol: ${symbol}<br>
+Quantity: ${qty}<br>
+Price: ${price}<br>
+Estimated Value: ₹${total.toFixed(2)}<br>
+Order Status: PAPER ORDER ONLY`;
+renderOrders();
+}
+function renderOrders(){
+document.getElementById("orders").innerHTML=
+orderHistory.slice(0,10).map(o=>
+`<div class="rowitem">
+<span>${o.side} • ${o.symbol}<br>
+<small>${o.qty} × ${o.price}</small></span>
+<b>₹${o.total.toFixed(2)}</b>
+</div>`).join("");
+}
+
+/* RISK CALCULATOR */
+function riskCalculate(){
+let e=Number(document.getElementById("entry").value);
+let s=Number(document.getElementById("stop").value);
+let q=Number(document.getElementById("riskQty").value);
+let rr=Number(document.getElementById("riskRR").value);
+if(!e||!s||e===s||q<=0){
+alert("Entry, SL और Quantity सही भरें");
+return;
+}
+let risk=Math.abs(e-s);
+let target=e>s?e+risk*rr:e-risk*rr;
+let loss=risk*q;
+document.getElementById("riskResult").innerHTML=
+`Risk per share: ${risk.toFixed(2)}<br>
+Total quantity: ${q}<br>
+Maximum planned loss: ₹${loss.toFixed(2)}<br>
+Target: <b class="green">${target.toFixed(2)}</b><br>
+Reward potential: ₹${(risk*q*rr).toFixed(2)}<br>
+Trailing reference at 1R: ${(e+(e>s?risk:-risk)).toFixed(2)}`;
+}
+
+/* SOUND */
+let audioContext;
+function testSound(){
+try{
+audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+let oscillator=audioContext.createOscillator();
+let gain=audioContext.createGain();
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+oscillator.frequency.value=850;
+gain.gain.value=.07;
+oscillator.start();
+oscillator.stop(audioContext.currentTime+.3);
+document.getElementById("soundState").innerText="SOUND READY";
+}catch(e){alert("Sound उपलब्ध नहीं है");}
+}
+
+/* PRICE ALERT STORAGE FOR CURRENT PAGE */
+let priceAlerts=[];
+function addAlert(){
+let p=Number(document.getElementById("alertPrice").value);
+if(p<=0){alert("सही Alert Price डालें");return;}
+priceAlerts.push(p);
+document.getElementById("alertList").innerHTML=
+priceAlerts.map((x,i)=>`<div class="rowitem">
+<span>Price Level: ${x}</span>
+<button onclick="priceAlerts.splice(${i},1);renderAlerts()">REMOVE</button>
+</div>`).join("");
+}
+function renderAlerts(){
+document.getElementById("alertList").innerHTML=
+priceAlerts.length?priceAlerts.map((x,i)=>
+`<div class="rowitem">Price: ${x}
+<button onclick="priceAlerts.splice(${i},1);renderAlerts()">REMOVE</button></div>`
+).join(""):"No alerts added.";
+}
+
+/* AI RESEARCH */
+function openAI(){
+let q=document.getElementById("aiQuestion").value.trim();
+if(!q){alert("अपना सवाल लिखें");return;}
+window.open("https://chatgpt.com/?q="+encodeURIComponent(q),"_blank");
+}
+
+renderWatch();
+loadChart();
+</script>
+</body>
+</html>
