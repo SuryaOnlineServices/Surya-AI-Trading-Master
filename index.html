@@ -4,459 +4,437 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102b50">
-<title>SURYA AI TRADING MASTER VIP</title>
+<meta name="theme-color" content="#080e19">
+<title>SURYA QUANT NEXUS | VIP Trading Terminal</title>
 <style>
-:root{--navy:#102b50;--blue:#1769aa;--gold:#e4ae38;--bg:#eef3fa;--card:#fff;--text:#172b45;--muted:#718096;--green:#07864e;--red:#d83d4e;--line:#dce5f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{background:linear-gradient(120deg,#102b50,#1769aa);color:#fff;padding:17px 15px 13px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #102b5030}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:49px;height:49px;border-radius:14px;background:linear-gradient(145deg,#ffe18a,#d99b20);color:#102b50;display:grid;place-items:center;font-size:25px;font-weight:1000;border:2px solid #fff;box-shadow:0 3px 9px #0003}
-h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{font-size:11px;color:#dceaff;margin-top:4px}
-.statusbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:11px}.pill{padding:6px 9px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff40}
-nav{display:flex;overflow:auto;gap:7px;padding:10px;background:#fff;position:sticky;top:104px;z-index:4;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;border:1px solid var(--line);background:#f4f7fb;color:var(--navy);padding:9px 12px;border-radius:9px;font-weight:700}
-nav button.active{background:var(--navy);color:#fff}
-main{padding:12px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:11px;box-shadow:0 2px 8px #1d3c5c0a}
-.card h3{margin:0 0 12px;font-size:15px;color:var(--navy)}
-.metric{font-size:21px;font-weight:800;margin-top:7px}.muted{color:var(--muted);font-size:12px}
-.green{color:var(--green)!important}.red{color:var(--red)!important}.gold{color:#a66b00}
-button,.btn{cursor:pointer;border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 13px;font-weight:700;text-decoration:none;display:inline-block}
-button.secondary,.btn.secondary{background:#e8eef6;color:var(--navy);border:1px solid var(--line)}
-button.goldbtn{background:linear-gradient(120deg,#f7d77b,#dba32e);color:#102b50}
-button.danger{background:var(--red)}button:disabled{opacity:.45}
-input,select{padding:10px;border:1px solid #cad7e6;border-radius:8px;background:#fff;color:var(--text);max-width:100%;width:100%;min-width:0}
-label{display:block;font-size:12px;font-weight:700;margin:8px 0 5px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}
-th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:#f2f6fb;color:var(--navy)}.tablewrap{overflow:auto}
-.tag{font-size:10px;padding:4px 7px;border-radius:5px;background:#eaf1fa;color:#244b75;font-weight:800}
-.signal{padding:12px;border-radius:10px;background:#f1f6fc;border-left:4px solid var(--blue);margin:8px 0}
-.signal.buy{border-color:var(--green)}.signal.sell{border-color:var(--red)}
-iframe{width:100%;height:520px;border:0;border-radius:10px;background:#fff}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
-.links a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--navy);background:#f8fafd;font-weight:700;font-size:13px}
-.links a:active{background:#dceafa}
-.notice{font-size:12px;line-height:1.55;background:#fff8e7;border:1px solid #f1d58c;border-radius:10px;padding:11px;color:#72541b}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102b50;color:white;padding:12px 17px;border-radius:10px;display:none;z-index:20;max-width:90%;font-size:13px}
-.small{font-size:11px}.bigprice{font-size:25px;font-weight:900}
-@media(max-width:600px){header{position:relative}nav{top:0}.metric{font-size:19px}iframe{height:440px}main{padding:9px}}
+:root{
+ --bg:#080e19;--panel:#111d2d;--panel2:#17263a;
+ --gold:#e8b957;--gold2:#ffe1a0;--text:#f1f5fa;
+ --muted:#9aacc2;--green:#29d69a;--red:#ff6678;
+ --line:#2a3c53;--blue:#46b9e8
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif}
+header{padding:17px 14px;background:linear-gradient(130deg,#1b2c43,#080e19 70%,#493717);border-bottom:1px solid #92713a}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#fff0c4,#b47b20);color:#162237;display:grid;place-items:center;font-size:22px;font-weight:1000;box-shadow:0 0 20px #d6a44255}
+h1{font-size:21px;color:var(--gold2);margin:0}
+header p{font-size:11px;color:#c3d0df;margin:5px 0}
+#clock{font-size:12px;color:var(--gold2);margin-top:12px}
+nav{position:sticky;top:0;z-index:20;background:#0a1422f5;display:flex;overflow:auto;gap:7px;padding:9px;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;text-decoration:none;color:#e8eef7;background:#17283e;padding:9px 12px;border-radius:20px;font-size:12px}
+main{max-width:1150px;margin:auto;padding:12px}
+section{margin:15px 0;scroll-margin-top:65px}
+.panel{background:linear-gradient(145deg,#142238,#0e1929);border:1px solid var(--line);border-radius:15px;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:18px;color:var(--gold2);margin:0}
+h3{font-size:14px;margin:0 0 8px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{display:block;font-size:19px;margin-top:7px;color:var(--gold2)}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(120deg,#ffe09a,#c18a2d);color:#172235;font-weight:bold;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#1c3855;color:#eaf4ff;border:1px solid #385a7b}
+button.green,.btn.green{background:linear-gradient(120deg,#43e2aa,#139c72);color:#06291e}
+button.red{background:#642c3b;color:#fff}
+input,select{width:100%;padding:11px;border-radius:9px;background:#091626;color:#fff;border:1px solid #344b67;outline:none}
+label{display:block;font-size:11px;color:#b6c6d9;margin:9px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.notice{padding:11px;border-left:3px solid var(--gold);background:#0b192a;border-radius:8px;color:#b9c9da;font-size:12px;line-height:1.6;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
+.card{padding:13px;background:#0c1a2b;border:1px solid #2b4059;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.card small{color:#71dccc;font-size:10px;text-transform:uppercase}
+.card strong{font-size:13px}
+.card p{font-size:11px;color:var(--muted);flex:1;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pill{padding:7px 10px;border:1px solid #34516e;border-radius:20px;background:#172a40;color:#dbeafa;font-size:11px;cursor:pointer}
+.pill.active{background:var(--gold);color:#172235}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--gold2)}
+.tablewrap{overflow:auto}
+.badge{font-size:10px;border-radius:20px;padding:5px 8px;background:#173d35;color:#66e3b7}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.settingrow input[type=checkbox]{width:20px;height:20px;accent-color:#d9aa4b}
+footer{text-align:center;padding:25px 10px;color:#8095ad;font-size:11px}
+iframe{width:100%;height:390px;border:0;border-radius:10px;background:#0b1727}
+.hide{display:none!important}
+@media(max-width:520px){main{padding:9px}.panel{padding:11px}h1{font-size:18px}.cards{grid-template-columns:1fr 1fr}iframe{height:330px}}
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">
-  <div class="logo">SK</div>
-  <div><h1>SURYA AI TRADING MASTER</h1><div class="sub">VIP MARKET INTELLIGENCE • ICT • SMC • ALGO • OPTIONS</div></div>
+  <div class="logo">SQN</div>
+  <div>
+   <h1>SURYA QUANT NEXUS</h1>
+   <p>AI TRADING TERMINAL • VIP MARKET INTELLIGENCE</p>
+  </div>
  </div>
- <div class="statusbar">
-  <span class="pill" id="clock">--</span>
-  <span class="pill">● PAPER ENGINE READY</span>
-  <span class="pill" id="feedStatus">Market Feed: Connecting...</span>
- </div>
+ <div id="clock">Loading Indian time...</div>
 </header>
 
-<nav id="tabs">
- <button class="active" data-page="home">Dashboard</button>
- <button data-page="chart">Live Chart</button>
- <button data-page="scanner">Market Scanner</button>
- <button data-page="ict">ICT / SMC</button>
- <button data-page="algo">Algo Indicators</button>
- <button data-page="paper">Paper Trading</button>
- <button data-page="options">VIP Option Chain</button>
- <button data-page="news">News & Calendar</button>
- <button data-page="websites">Web Research</button>
- <button data-page="brokers">Broker Setup</button>
+<nav>
+ <a href="#dashboard">Dashboard</a>
+ <a href="#chart">Live Chart</a>
+ <a href="#scanner">Scanner</a>
+ <a href="#strategy">ICT / SMC</a>
+ <a href="#paper">Paper Trading</a>
+ <a href="#mutual">Mutual Funds</a>
+ <a href="#risk">Risk Manager</a>
+ <a href="#brokers">Brokers</a>
+ <a href="#settings">VIP Settings</a>
 </nav>
 
 <main>
-<section class="page active" id="home">
- <div class="grid">
-  <div class="card"><div class="muted">BTC / USDT</div><div class="metric" id="btcPrice">Loading...</div><div class="small" id="btcChange">Public market feed</div></div>
-  <div class="card"><div class="muted">ETH / USDT</div><div class="metric" id="ethPrice">Loading...</div><div class="small" id="ethChange">Public market feed</div></div>
-  <div class="card"><div class="muted">Paper Wallet</div><div class="metric" id="walletMetric">₹100,000</div><div class="small">Simulated balance</div></div>
-  <div class="card"><div class="muted">Open Paper Positions</div><div class="metric" id="positionMetric">0</div><div class="small">Not real broker positions</div></div>
- </div>
- <div class="card">
-  <h3>Market Intelligence Dashboard</h3>
-  <div class="row">
-   <div><label>Market Symbol</label><select id="mainSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>ADAUSDT</option><option>LINKUSDT</option><option>AVAXUSDT</option></select></div>
-   <div><label>Timeframe</label><select id="mainTF"><option value="5m">5 Minutes</option><option value="15m">15 Minutes</option><option value="1h">1 Hour</option><option value="4h">4 Hours</option><option value="1d">1 Day</option></select></div>
-  </div>
-  <div class="row" style="margin-top:10px"><button onclick="refreshAnalysis()">Run AI Analysis</button><button class="secondary" onclick="openPage('chart')">Open Chart</button><button class="goldbtn" onclick="openPage('ict')">ICT / SMC Engine</button></div>
-  <div id="homeSignal" class="signal">Analysis will appear here after market candles load.</div>
- </div>
- <div class="card"><h3>Quick Market Tools</h3><div class="links">
-  <a href="https://www.tradingview.com/markets/" target="_blank">📈 Global Markets</a>
-  <a href="https://www.nseindia.com/" target="_blank">🇮🇳 NSE India</a>
-  <a href="https://www.bseindia.com/" target="_blank">BSE India</a>
-  <a href="https://www.forexfactory.com/calendar" target="_blank">🗓 Forex Calendar</a>
-  <a href="https://www.screener.in/" target="_blank">Stock Fundamentals</a>
-  <a href="https://www.moneycontrol.com/" target="_blank">Moneycontrol</a>
- </div></div>
- <div class="notice">यह ऐप market research और paper simulation tool है। Signals technical calculations पर आधारित हैं, guaranteed profit या financial advice नहीं। Crypto public feed exchange-specific है; इसे NSE या broker का official feed न समझें।</div>
-</section>
 
-<section class="page" id="chart">
- <div class="card">
-  <h3>TradingView Advanced Chart</h3>
-  <div class="row">
-   <div><label>Symbol</label><select id="tvSymbol" onchange="loadTV()"><option value="BINANCE:BTCUSDT">BTCUSDT</option><option value="BINANCE:ETHUSDT">ETHUSDT</option><option value="BINANCE:BNBUSDT">BNBUSDT</option><option value="NSE:NIFTY">NIFTY</option><option value="NSE:BANKNIFTY">BANKNIFTY</option><option value="NSE:RELIANCE">RELIANCE</option><option value="NSE:HDFCBANK">HDFCBANK</option><option value="OANDA:XAUUSD">GOLD / XAUUSD</option><option value="OANDA:EURUSD">EURUSD</option></select></div>
-   <div><label>Interval</label><select id="tvInterval" onchange="loadTV()"><option value="5">5m</option><option value="15">15m</option><option value="60">1H</option><option value="240">4H</option><option value="D">1D</option><option value="W">1W</option></select></div>
+<section id="dashboard">
+ <div class="panel">
+  <div class="head">
+   <h2>👑 VIP Trading Dashboard</h2>
+   <span class="badge">MIDNIGHT GOLD</span>
   </div>
-  <div style="margin-top:10px" id="tvbox"></div>
-  <p class="muted">Chart में zoom, scroll और timeframe controls TradingView widget के अनुसार उपलब्ध होंगे। Advanced features TradingView की अपनी service पर निर्भर हैं।</p>
+  <div class="grid">
+   <div class="stat"><small>Trading Mode</small><b id="dashMode">PAPER</b></div>
+   <div class="stat"><small>Paper Wallet</small><b id="dashWallet">₹1,00,000</b></div>
+   <div class="stat"><small>Open Trades</small><b id="dashTrades">0</b></div>
+   <div class="stat"><small>Risk Per Trade</small><b id="dashRisk">0.5%</b></div>
+  </div>
+  <p class="notice">Terminal तैयार है। Paper Trading और Research सुविधाएँ इस HTML में चलती हैं। वास्तविक Broker Trading के लिए सुरक्षित backend और broker API authentication जरूरी है।</p>
  </div>
 </section>
 
-<section class="page" id="scanner">
- <div class="card">
-  <h3>Live Crypto Market Scanner</h3>
-  <div class="row"><input id="coinSearch" placeholder="Search coin e.g. BTC, SOL..." oninput="renderCoins()"><button class="secondary" onclick="loadMarkets()">Refresh</button></div>
-  <div class="muted" style="margin:9px 0">USDT pairs • Binance public ticker • Auto refresh</div>
-  <div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Price USDT</th><th>24h %</th><th>Quote Volume</th><th>Action</th></tr></thead><tbody id="coinRows"><tr><td colspan="5">Loading market...</td></tr></tbody></table></div>
- </div>
- <div class="card"><h3>India Market Quick Links</h3><div class="links">
- <a href="https://www.nseindia.com/market-data/live-equity-market" target="_blank">NSE Live Equity</a>
- <a href="https://www.nseindia.com/market-data/most-active-equities" target="_blank">Most Active Stocks</a>
- <a href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank">Top Gainers / Losers</a>
- <a href="https://www.screener.in/screens/" target="_blank">Screener Stock Screens</a>
- <a href="https://www.tradingview.com/markets/stocks-india/market-movers-all-stocks/" target="_blank">All Indian Stocks</a>
- <a href="https://www.moneycontrol.com/stocks/marketstats/" target="_blank">Market Statistics</a>
- </div></div>
-</section>
-
-<section class="page" id="ict">
- <div class="card">
-  <h3>ICT / SMC Smart Money Engine</h3>
-  <div class="row">
-   <div><label>Symbol</label><select id="ictSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option></select></div>
-   <div><label>Timeframe</label><select id="ictTF"><option value="5m">5m</option><option value="15m">15m</option><option value="1h">1H</option><option value="4h">4H</option></select></div>
+<section id="chart">
+ <div class="panel">
+  <div class="head"><h2>📈 Live TradingView Chart</h2>
+   <a class="btn secondary" target="_blank" rel="noopener" href="https://www.tradingview.com/">Open Full Chart ↗</a>
   </div>
-  <button style="margin-top:10px" onclick="runICT()">Calculate ICT / SMC</button>
-  <div id="ictResults"><div class="signal">Select symbol and run calculation.</div></div>
- </div>
- <div class="card"><h3>ICT Modules</h3><div class="grid">
-  <div class="signal">BOS – Break of Structure</div><div class="signal">CHoCH – Change of Character</div>
-  <div class="signal">MSS – Market Structure Shift</div><div class="signal">Liquidity Sweep</div>
-  <div class="signal">FVG – Fair Value Gap</div><div class="signal">Order Block</div>
-  <div class="signal">Equal High / Equal Low</div><div class="signal">Premium / Discount</div>
-  <div class="signal">AMD – Market Phases</div><div class="signal">ATR Risk Levels</div>
- </div>
- <p class="muted">Calculations use the selected exchange candle history. These are rule-based approximations, not institutional order-flow data or a guarantee of future price direction.</p>
+  <iframe title="TradingView chart" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_widget&symbol=NSE%3ANIFTY&interval=15&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hideideas=1&studies=%5B%5D&locale=en" loading="lazy"></iframe>
+  <p class="muted">TradingView chart embed है। अपने indicators और broker orders के लिए अलग integration की आवश्यकता होगी।</p>
  </div>
 </section>
 
-<section class="page" id="algo">
- <div class="card">
-  <h3>Algo Indicator Laboratory</h3>
-  <div class="row">
-   <div><label>Symbol</label><select id="algoSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option></select></div>
-   <div><label>Timeframe</label><select id="algoTF"><option value="5m">5m</option><option value="15m">15m</option><option value="1h">1H</option><option value="4h">4H</option></select></div>
+<section id="scanner">
+ <div class="panel">
+  <div class="head"><h2>🔎 Market Research Shortcuts</h2></div>
+  <div class="cards">
+   <div class="card"><strong>TradingView Screener</strong><p>Stocks, crypto, forex charts और screeners.</p><a class="btn" target="_blank" rel="noopener" href="https://www.tradingview.com/screener/">Open Screener ↗</a></div>
+   <div class="card"><strong>Moneycontrol</strong><p>Indian market news and company research.</p><a class="btn" target="_blank" rel="noopener" href="https://www.moneycontrol.com/">Open ↗</a></div>
+   <div class="card"><strong>Forex Factory</strong><p>Forex economic calendar and news.</p><a class="btn" target="_blank" rel="noopener" href="https://www.forexfactory.com/calendar">Open Calendar ↗</a></div>
+   <div class="card"><strong>Screener.in</strong><p>Indian company fundamentals and stock screening.</p><a class="btn" target="_blank" rel="noopener" href="https://www.screener.in/">Open ↗</a></div>
+   <div class="card"><strong>NSE India</strong><p>Official exchange data and market information.</p><a class="btn" target="_blank" rel="noopener" href="https://www.nseindia.com/">Open ↗</a></div>
+   <div class="card"><strong>BSE India</strong><p>Official exchange information.</p><a class="btn" target="_blank" rel="noopener" href="https://www.bseindia.com/">Open ↗</a></div>
+   <div class="card"><strong>SEBI Investor</strong><p>Investor education, circulars and alerts.</p><a class="btn" target="_blank" rel="noopener" href="https://investor.sebi.gov.in/">Open ↗</a></div>
+   <div class="card"><strong>Economic Times Markets</strong><p>Market headlines and business updates.</p><a class="btn" target="_blank" rel="noopener" href="https://economictimes.indiatimes.com/markets">Open ↗</a></div>
   </div>
-  <button style="margin-top:10px" onclick="runAlgo()">Run Indicator Scan</button>
-  <div id="algoResults" class="signal">Waiting for scan...</div>
- </div>
- <div class="card"><h3>Included Strategy Library</h3>
- <div class="tablewrap"><table><thead><tr><th>Strategy</th><th>Logic</th><th>Use</th></tr></thead><tbody>
- <tr><td>EMA 20/50/200</td><td>Trend alignment</td><td>Trend filter</td></tr>
- <tr><td>RSI Divergence</td><td>Price vs RSI swing</td><td>Momentum warning</td></tr>
- <tr><td>MACD</td><td>Signal-line cross</td><td>Momentum</td></tr>
- <tr><td>Supertrend proxy</td><td>ATR direction</td><td>Trend following</td></tr>
- <tr><td>VWAP proxy</td><td>Volume weighted price</td><td>Intraday bias</td></tr>
- <tr><td>ADX / ATR</td><td>Trend strength / volatility</td><td>Sideways filter</td></tr>
- <tr><td>Breakout</td><td>Recent high / low close</td><td>Range break</td></tr>
- </tbody></table></div>
  </div>
 </section>
 
-<section class="page" id="paper">
- <div class="grid">
-  <div class="card"><div class="muted">Paper Wallet Balance</div><div class="metric" id="paperBalance">₹100,000</div></div>
-  <div class="card"><div class="muted">Realized P/L</div><div class="metric" id="realizedPL">₹0</div></div>
-  <div class="card"><div class="muted">Open Positions</div><div class="metric" id="openCount">0</div></div>
- </div>
- <div class="card">
-  <h3>Paper Order Terminal</h3>
-  <div class="notice">यह केवल simulation है। कोई वास्तविक exchange/broker order नहीं भेजा जाता। Crypto market order के लिए Binance public price उपयोग होती है।</div>
-  <div class="row">
-   <div><label>Symbol</label><select id="orderSymbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option></select></div>
-   <div><label>Order Type</label><select id="orderType"><option value="MARKET">Market</option><option value="LIMIT">Limit</option></select></div>
+<section id="strategy">
+ <div class="panel">
+  <div class="head"><h2>🧠 ICT / SMC Strategy Centre</h2></div>
+  <div class="cards">
+   <div class="card"><small>Market Structure</small><strong>BOS / CHoCH / MSS</strong><p>Trend structure, break of structure and change of character learning tools.</p></div>
+   <div class="card"><small>Liquidity</small><strong>Liquidity Sweep / EQH / EQL</strong><p>Equal highs, equal lows and liquidity concepts.</p></div>
+   <div class="card"><small>Institutional Zones</small><strong>Order Block / FVG</strong><p>Order block and fair value gap concepts.</p></div>
+   <div class="card"><small>Indicators</small><strong>EMA / RSI / MACD / VWAP</strong><p>Technical analysis indicator research.</p></div>
+   <div class="card"><small>Momentum</small><strong>ADX / ATR / Volume</strong><p>Momentum, volatility and volume analysis.</p></div>
+   <div class="card"><small>Price Action</small><strong>Heikin Ashi / Candlestick</strong><p>Price action and candle confirmation.</p></div>
   </div>
-  <div class="row">
-   <div><label>Side</label><select id="orderSide"><option value="BUY">BUY / LONG</option><option value="SELL">SELL / SHORT</option></select></div>
-   <div><label>Quantity</label><input id="orderQty" type="number" min="0.000001" step="any" value="0.001"></div>
-  </div>
-  <div class="row">
-   <div><label>Limit Price (USDT)</label><input id="limitPrice" type="number" step="any" placeholder="Only for Limit"></div>
-   <div><label>Leverage (simulation)</label><select id="leverage"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option><option>20</option></select></div>
-  </div>
-  <div class="row">
-   <div><label>Taker Fee %</label><input id="takerFee" type="number" value="0.10" step="0.01"></div>
-   <div><label>Maker Fee %</label><input id="makerFee" type="number" value="0.10" step="0.01"></div>
-  </div>
-  <button class="goldbtn" style="margin-top:12px" onclick="placePaperOrder()">Place Paper Order</button>
-  <button class="secondary" onclick="resetPaper()">Reset Paper Wallet</button>
- </div>
- <div class="card"><h3>Open Positions</h3><div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>Mark</th><th>Unrealized P/L</th><th>Action</th></tr></thead><tbody id="positionsRows"></tbody></table></div></div>
- <div class="card"><h3>Pending Limit Orders</h3><div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Limit</th><th>Action</th></tr></thead><tbody id="pendingRows"></tbody></table></div></div>
- <div class="card"><h3>Paper Order History</h3><div class="tablewrap"><table><thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Fee</th><th>Type</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
-</section>
-
-<section class="page" id="options">
- <div class="card">
-  <h3>VIP Option Chain & Expert Options</h3>
-  <div class="notice">नीचे दिए गए official / research portals में वास्तविक option chain खुलेगी। ऐप में लाइव OI, PCR, IV और Greeks दिखाने के लिए NSE-authorized या broker API आवश्यक है। बिना feed के कोई काल्पनिक OI/PCR नहीं दिखाया जाएगा।</div>
-  <div class="links" style="margin-top:12px">
-   <a href="https://www.nseindia.com/option-chain" target="_blank">🇮🇳 NSE Option Chain</a>
-   <a href="https://www.bseindia.com/markets/Derivatives/DeriReports/OptionChain.aspx" target="_blank">BSE Option Chain</a>
-   <a href="https://www.moneycontrol.com/india/stockpricequote/" target="_blank">Moneycontrol Stocks</a>
-   <a href="https://www. Sensibull.com/" target="_blank">Sensibull Options</a>
-   <a href="https://opstra.definedge.com/" target="_blank">Opstra Option Analytics</a>
-   <a href="https://www.niftytrader.in/" target="_blank">NiftyTrader</a>
-   <a href="https://www.indiainfoline.com/" target="_blank">IIFL Markets</a>
-  </div>
- </div>
- <div class="card"><h3>Option Analysis Toolkit</h3><div class="grid">
-  <div class="signal">PCR = Total Put OI ÷ Total Call OI</div>
-  <div class="signal">Max Pain – Highest option writer pain estimate</div>
-  <div class="signal">ATM Straddle – ATM CE + ATM PE premium</div>
-  <div class="signal">IV – Implied Volatility</div>
-  <div class="signal">OI Buildup – Long / Short buildup analysis</div>
-  <div class="signal">Greeks – Delta, Gamma, Theta, Vega</div>
- </div></div>
-</section>
-
-<section class="page" id="news">
- <div class="card"><h3>Live News & Economic Calendar</h3><div class="links">
-  <a href="https://www.forexfactory.com/calendar" target="_blank">🔴 Forex Factory Calendar</a>
-  <a href="https://www.investing.com/economic-calendar/" target="_blank">Investing Economic Calendar</a>
-  <a href="https://www.tradingview.com/economic-calendar/" target="_blank">TradingView Calendar</a>
-  <a href="https://www.moneycontrol.com/news/business/markets/" target="_blank">Indian Market News</a>
-  <a href="https://www.reuters.com/markets/" target="_blank">Reuters Markets</a>
-  <a href="https://www.cnbc.com/world/" target="_blank">CNBC World</a>
- </div></div>
- <div class="card"><h3>India Politics & Government Alerts</h3><div class="links">
-  <a href="https://pib.gov.in/" target="_blank">PIB Official News</a>
-  <a href="https://sansadtv.nic.in/" target="_blank">Sansad TV</a>
-  <a href="https://www.eci.gov.in/" target="_blank">Election Commission</a>
-  <a href="https://www.pmindia.gov.in/" target="_blank">PM India Updates</a>
-  <a href="https://www.presidentofindia.gov.in/" target="_blank">President of India</a>
-  <a href="https://www.prsindia.org/" target="_blank">PRS Legislative Research</a>
-  <a href="https://www.thehindu.com/news/national/" target="_blank">The Hindu India News</a>
-  <a href="https://indianexpress.com/section/india/" target="_blank">Indian Express India</a>
- </div></div>
- <div class="card"><h3>Browser Notifications</h3><p class="muted">इस ऐप के अपने alerts के लिए browser permission दें। यह permission दूसरी वेबसाइटों की notifications को अपने-आप ऐप में नहीं लाती।</p><button onclick="enableNotifications()">Enable App Notifications</button><button class="secondary" onclick="testNotification()">Test Alert</button><div id="notificationStatus" class="muted" style="margin-top:8px"></div></div>
-</section>
-
-<section class="page" id="websites">
- <div class="card"><h3>VIP Research Web Portal</h3><div class="links">
-  <a href="https://www.tradingview.com/" target="_blank">TradingView</a>
-  <a href="https://www.forexfactory.com/" target="_blank">Forex Factory</a>
-  <a href="https://in.investing.com/" target="_blank">Investing.com</a>
-  <a href="https://www.moneycontrol.com/" target="_blank">Moneycontrol</a>
-  <a href="https://www.screener.in/" target="_blank">Screener.in</a>
-  <a href="https://trendlyne.com/" target="_blank">Trendlyne</a>
-  <a href="https://www.tickertape.in/" target="_blank">Tickertape</a>
-  <a href="https://www.chartink.com/" target="_blank">Chartink Scanner</a>
-  <a href="https://www.nseindia.com/" target="_blank">NSE India</a>
-  <a href="https://www.bseindia.com/" target="_blank">BSE India</a>
-  <a href="https://www.mcxindia.com/" target="_blank">MCX India</a>
-  <a href="https://www.cmegroup.com/markets.html" target="_blank">CME Markets</a>
-  <a href="https://www.coinglass.com/" target="_blank">CoinGlass</a>
-  <a href="https://coinmarketcap.com/" target="_blank">CoinMarketCap</a>
-  <a href="https://www.coingecko.com/" target="_blank">CoinGecko</a>
-  <a href="https://www.binance.com/en/markets" target="_blank">Binance Markets</a>
-  <a href="https://www.delta.exchange/" target="_blank">Delta Exchange</a>
-  <a href="https://www.dhan.co/" target="_blank">Dhan</a>
-  <a href="https://www.angelone.in/" target="_blank">Angel One</a>
-  <a href="https://coinswitch.co/" target="_blank">CoinSwitch</a>
- </div></div>
-</section>
-
-<section class="page" id="brokers">
- <div class="card"><h3>Broker API Connection Centre</h3>
-  <div class="notice">Live Broker Trading अभी locked है। नीचे broker portals दिए गए हैं। API credentials को कभी भी इस HTML file या GitHub में न डालें। उन्हें सुरक्षित Cloudflare Worker secrets में रखना होगा।</div>
-  <div class="links" style="margin-top:12px">
-   <a href="https://dhan.co/" target="_blank">Dhan Broker</a>
-   <a href="https://dhanhq.co/" target="_blank">Dhan API Docs</a>
-   <a href="https://smartapi.angelone.in/" target="_blank">Angel One SmartAPI</a>
-   <a href="https://delta.exchange/" target="_blank">Delta Exchange</a>
-   <a href="https://coinswitch.co/" target="_blank">CoinSwitch</a>
-  </div>
-  <div class="signal" style="margin-top:12px"><b>Broker Connection Status</b><p>Dhan: <span class="red">Not Connected</span></p><p>Angel One: <span class="red">Not Connected</span></p><p>Delta Exchange: <span class="red">Not Connected</span></p><p>CoinSwitch: <span class="red">Not Connected</span></p></div>
-  <label>API Worker Health URL</label><input id="workerURL" value="https://surya-ai-trading-api.baghelsurya96691.workers.dev">
-  <button style="margin-top:10px" onclick="checkWorker()">Check API Worker</button>
-  <div id="workerStatus" class="muted" style="margin-top:8px">Not checked</div>
-  <p class="muted">API Worker online होना broker connected होने का प्रमाण नहीं है। Broker authentication, market data permissions, order APIs, risk limits और secure server-side execution अलग से configure करने होंगे।</p>
+  <p class="notice">यहाँ strategy modules की सूची है, स्वतः सत्यापित trading signals नहीं। Chart indicators को लागू करने के लिए TradingView Pine Script या data backend चाहिए।</p>
  </div>
 </section>
 
-<footer>SURYA AI TRADING MASTER VIP • Independent market research & paper trading terminal<br>Market risk applies. Verify all data and orders with official broker/exchange.</footer>
+<section id="paper">
+ <div class="panel">
+  <div class="head"><h2>💹 Paper Trading Terminal</h2><span class="badge">Virtual Money</span></div>
+  <div class="formgrid">
+   <div><label>Symbol</label><input id="symbol" value="NIFTY"></div>
+   <div><label>Side</label><select id="side"><option>BUY</option><option>SELL</option></select></div>
+   <div><label>Entry Price</label><input id="entry" type="number" value="100"></div>
+   <div><label>Quantity</label><input id="qty" type="number" min="1" value="1"></div>
+  </div>
+  <p><button id="paperBuy">Place Paper Trade</button> <button class="secondary" id="resetPaper">Reset Wallet</button></p>
+  <div class="grid">
+   <div class="stat"><small>Available Balance</small><b id="wallet">₹1,00,000</b></div>
+   <div class="stat"><small>Open Positions</small><b id="openCount">0</b></div>
+   <div class="stat"><small>Realized P&L</small><b id="pnl">₹0</b></div>
+  </div>
+  <div class="tablewrap" style="margin-top:12px">
+   <table><thead><tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>Close</th></tr></thead><tbody id="positions"></tbody></table>
+  </div>
+  <p class="muted">Paper orders केवल इस ब्राउज़र में virtual practice के लिए हैं।</p>
+ </div>
+</section>
+
+<section id="mutual">
+ <div class="panel">
+  <div class="head"><h2>💎 Mutual Fund Investment Centre</h2><a class="btn secondary" target="_blank" rel="noopener" href="https://www.amfiindia.com/">AMFI ↗</a></div>
+  <p class="muted">AMC और category के अनुसार फंड विकल्प खोजें। बटन संबंधित fund house की आधिकारिक वेबसाइट खोलता है।</p>
+  <div class="formgrid">
+   <div><label>Search Fund / AMC</label><input id="fundSearch" placeholder="SBI, Quant, Small Cap..."></div>
+   <div><label>Category</label><select id="fundCategory"><option value="all">All Categories</option></select></div>
+  </div>
+  <div class="pills" id="fundPills"></div>
+  <div class="head"><b id="fundCount">Fund options</b></div>
+  <div class="cards" id="fundCards"></div>
+  <hr>
+  <h3>Mutual Fund SIP Calculator</h3>
+  <div class="formgrid">
+   <div><label>Monthly SIP ₹</label><input id="sip" type="number" value="5000"></div>
+   <div><label>Expected Return % yearly</label><input id="rate" type="number" value="12"></div>
+   <div><label>Years</label><input id="years" type="number" value="10"></div>
+  </div>
+  <button id="calcSip">Calculate SIP</button>
+  <div class="grid" style="margin-top:10px">
+   <div class="stat"><small>Invested</small><b id="invested">₹0</b></div>
+   <div class="stat"><small>Estimated Value</small><b id="future">₹0</b></div>
+   <div class="stat"><small>Estimated Gain</small><b id="gain">₹0</b></div>
+  </div>
+  <p class="notice">Mutual Fund निवेश बाजार जोखिमों के अधीन हैं। यह सूची निवेश सलाह या प्रदर्शन रैंकिंग नहीं है। फंड का Riskometer, SID/KIM, expense ratio, exit load और वर्तमान NAV जाँचें।</p>
+ </div>
+</section>
+
+<section id="risk">
+ <div class="panel">
+  <div class="head"><h2>🛡️ Advanced Risk Manager</h2><span class="badge">Default 0.5%</span></div>
+  <div class="formgrid">
+   <div><label>Trading Capital ₹</label><input id="capital" type="number" value="100000"></div>
+   <div><label>Risk Per Trade %</label><input id="riskPercent" type="number" value="0.5" step="0.05"></div>
+   <div><label>Entry Price ₹</label><input id="riskEntry" type="number" value="100"></div>
+   <div><label>Stop Loss Price ₹</label><input id="riskSL" type="number" value="98"></div>
+  </div>
+  <button id="calcRisk">Calculate Position Size</button>
+  <div class="grid" style="margin-top:12px">
+   <div class="stat"><small>Maximum Risk Amount</small><b id="riskMoney">₹0</b></div>
+   <div class="stat"><small>Risk Per Unit</small><b id="riskUnit">₹0</b></div>
+   <div class="stat"><small>Suggested Quantity</small><b id="riskQty">0</b></div>
+  </div>
+  <p class="muted">Position sizing estimate; slippage, brokerage, taxes and gap risk can increase actual loss.</p>
+ </div>
+</section>
+
+<section id="brokers">
+ <div class="panel">
+  <div class="head"><h2>🏦 Broker Connect Centre</h2></div>
+  <div class="cards">
+   <div class="card"><strong>Dhan</strong><p>Official app and API documentation.</p><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.dhan.live">Dhan App ↗</a><a target="_blank" rel="noopener" href="https://docs.dhanhq.co/docs/api/dhanhq-api">API Documentation</a></div>
+   <div class="card"><strong>Angel One</strong><p>Official app and SmartAPI.</p><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.msf.angelmobile">Angel One App ↗</a><a target="_blank" rel="noopener" href="https://smartapi.angelone.in/docs">SmartAPI Docs</a></div>
+   <div class="card"><strong>Delta Exchange</strong><p>Crypto derivatives app and API.</p><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.deltaexchangeindia">Delta App ↗</a><a target="_blank" rel="noopener" href="https://docs.delta.exchange/">API Docs</a></div>
+   <div class="card"><strong>CoinSwitch</strong><p>Official app and trading API portal.</p><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.coinswitch.kuber">CoinSwitch App ↗</a><a target="_blank" rel="noopener" href="https://api-trading.coinswitch.co/get-started/introduction">API Docs</a></div>
+  </div>
+  <p class="notice">ये लिंक broker apps और documentation खोलते हैं। इस पेज से broker account अभी authenticate या real order execute नहीं होता। API secrets कभी इस HTML में न डालें। Secure backend integration अलग से बनाना होगा।</p>
+ </div>
+</section>
+
+<section id="settings">
+ <div class="panel">
+  <div class="head"><h2>⚙️ VIP Advanced Settings</h2><span class="badge">SAVED LOCALLY</span></div>
+  <div class="settingrow"><span>Trading Mode</span><select id="setMode" style="max-width:160px"><option>Paper Trading</option><option>Live Trading</option></select></div>
+  <div class="settingrow"><span>VIP Theme</span><select id="setTheme" style="max-width:160px"><option>Midnight Gold</option><option>Dark Blue</option><option>Black Platinum</option></select></div>
+  <div class="settingrow"><span>Risk per Trade (%)</span><input id="setRisk" type="number" min="0.1" max="5" step="0.05" value="0.5" style="max-width:100px"></div>
+  <div class="settingrow"><span>Sound Alerts</span><input id="setSound" type="checkbox" checked></div>
+  <div class="settingrow"><span>Live Order Confirmation</span><input id="setConfirm" type="checkbox" checked></div>
+  <div class="settingrow"><span>Price / Signal Alerts</span><input id="setAlerts" type="checkbox" checked></div>
+  <p><button id="saveSettings">Save VIP Settings</button> <button class="secondary" id="restoreSettings">Restore Defaults</button></p>
+  <p class="notice">Live Trading चुनने से वास्तविक broker orders सक्रिय नहीं होते। इसके लिए broker API और सुरक्षित server connection चाहिए। Confirmation setting को चालू रखना सुरक्षित है।</p>
+ </div>
+</section>
+
+<section>
+ <div class="panel">
+  <div class="head"><h2>📲 Android APK</h2></div>
+  <p class="muted">GitHub Releases में प्रकाशित APK उपलब्ध हो तो यहाँ से प्राप्त करें।</p>
+  <a class="btn green" target="_blank" rel="noopener" href="https://github.com/SuryaOnlineServices/Surya-AI-Trading-Master/releases">☝ DOWNLOAD ANDROID APK</a>
+ </div>
+</section>
+
 </main>
-<div id="toast"></div>
+<footer>
+ SURYA QUANT NEXUS • VIP TRADING TERMINAL<br>
+ Educational and research platform. Investments and trading involve risk.
+</footer>
 
 <script>
-"use strict";
 const $=id=>document.getElementById(id);
-const fmt=(n,d=2)=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:d});
-const money=n=>"₹"+fmt(n,2);
-const toast=m=>{let t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2800)};
-function openPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="chart")loadTV()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>openPage(b.dataset.page));
-function clock(){ $("clock").textContent=new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"medium"}); }
-setInterval(clock,1000);clock();
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function clock(){ $("clock").textContent=new Intl.DateTimeFormat("hi-IN",{dateStyle:"full",timeStyle:"medium",timeZone:"Asia/Kolkata"}).format(new Date())}
+clock();setInterval(clock,1000);
 
-let market=[],prices={};
-async function loadMarkets(){
- try{
-  const r=await fetch("https://api.binance.com/api/v3/ticker/24hr",{cache:"no-store"});
-  if(!r.ok)throw Error("HTTP "+r.status);
-  const data=await r.json();
-  market=data.filter(x=>x.symbol.endsWith("USDT")).sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume));
-  market.forEach(x=>prices[x.symbol]=Number(x.lastPrice));
-  $("feedStatus").textContent="● Binance Public Feed Connected";
-  $("feedStatus").style.color="#b6ffd8";
-  updateTopPrices();renderCoins();checkPending();
- }catch(e){$("feedStatus").textContent="Feed unavailable";$("feedStatus").style.color="#ffd1d1";toast("Public market feed unavailable. Try again later.");}
+/* VIP SETTINGS */
+const defaults={mode:"Paper Trading",theme:"Midnight Gold",risk:.5,sound:true,confirm:true,alerts:true};
+let settings={...defaults};
+try{settings={...defaults,...JSON.parse(localStorage.getItem("sqnSettings")||"{}")}}catch(e){}
+function loadSettings(){
+ $("setMode").value=settings.mode;$("setTheme").value=settings.theme;
+ $("setRisk").value=settings.risk;$("setSound").checked=settings.sound;
+ $("setConfirm").checked=settings.confirm;$("setAlerts").checked=settings.alerts;
+ $("dashMode").textContent=settings.mode==="Paper Trading"?"PAPER":"LIVE MODE";
+ $("dashRisk").textContent=settings.risk+"%";
 }
-function updateTopPrices(){
- ["BTCUSDT","ETHUSDT"].forEach((s,i)=>{let x=market.find(a=>a.symbol===s);if(x){$(i?"ethPrice":"btcPrice").textContent="$"+fmt(x.lastPrice,2);let el=$(i?"ethChange":"btcChange");el.textContent=fmt(x.priceChangePercent,2)+"% (24h)";el.className="small "+(Number(x.priceChangePercent)>=0?"green":"red")}});
- updatePaperUI();
+function saveSettings(){
+ settings={mode:$("setMode").value,theme:$("setTheme").value,risk:Math.max(.1,Math.min(5,Number($("setRisk").value)||.5)),sound:$("setSound").checked,confirm:$("setConfirm").checked,alerts:$("setAlerts").checked};
+ localStorage.setItem("sqnSettings",JSON.stringify(settings));applyTheme();loadSettings();notify("VIP Settings Saved");
 }
-function renderCoins(){
- let q=($("coinSearch")?.value||"").toUpperCase();
- let rows=market.filter(x=>x.symbol.includes(q)).slice(0,100);
- $("coinRows").innerHTML=rows.map(x=>`<tr><td><b>${x.symbol}</b></td><td>${fmt(x.lastPrice,6)}</td><td class="${Number(x.priceChangePercent)>=0?"green":"red"}">${fmt(x.priceChangePercent)}%</td><td>${fmt(Number(x.quoteVolume)/1e6,2)}M</td><td><button onclick="selectCoin('${x.symbol}')">Analyze</button></td></tr>`).join("")||'<tr><td colspan="5">No matching symbol</td></tr>';
+function applyTheme(){
+ const themes={
+ "Midnight Gold":["#080e19","#111d2d","#e8b957","#ffe1a0"],
+ "Dark Blue":["#061323","#10253b","#45b9e8","#a9e7ff"],
+ "Black Platinum":["#080808","#1b1b1b","#c7cbd1","#ffffff"]
+ };
+ const t=themes[settings.theme]||themes["Midnight Gold"];
+ document.documentElement.style.setProperty("--bg",t[0]);
+ document.documentElement.style.setProperty("--panel",t[1]);
+ document.documentElement.style.setProperty("--gold",t[2]);
+ document.documentElement.style.setProperty("--gold2",t[3]);
 }
-function selectCoin(s){$("mainSymbol").value=s;$("ictSymbol").value=s;$("algoSymbol").value=s;$("orderSymbol").value=s;openPage("home");refreshAnalysis()}
-function loadTV(){
- let s=$("tvSymbol").value,iv=$("tvInterval").value;
- $("tvbox").innerHTML=`<iframe title="TradingView chart" src="https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=${encodeURIComponent(s)}&interval=${iv}&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1" allowfullscreen></iframe>`;
+function notify(msg){
+ alert(msg);
+ if(settings.sound){try{const A=window.AudioContext||window.webkitAudioContext;if(A){const c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.07;o.start();o.stop(c.currentTime+.15)}}catch(e){}}
 }
-async function candles(symbol,tf){
- let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=250`);
- if(!r.ok)throw Error("Candle feed unavailable");
- return (await r.json()).map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}));
-}
-function ema(a,p){let k=2/(p+1),out=[],v=a[0];for(let x of a){v=x*k+v*(1-k);out.push(v)}return out}
-function rsi(a,p=14){let out=Array(a.length).fill(50);for(let i=p;i<a.length;i++){let g=0,l=0;for(let j=i-p+1;j<=i;j++){let d=a[j]-a[j-1];if(d>0)g+=d;else l-=d}let rs=(g/p)/((l/p)||.000001);out[i]=100-100/(1+rs)}return out}
-function atr(c,p=14){let tr=c.map((x,i)=>i?Math.max(x.h-x.l,Math.abs(x.h-c[i-1].c),Math.abs(x.l-c[i-1].c)):x.h-x.l);return ema(tr,p)}
-function adxApprox(c,p=14){let vals=[];for(let i=1;i<c.length;i++){let up=c[i].h-c[i-1].h,down=c[i-1].l-c[i].l;let tr=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));let plus=up>down&&up>0?up:0,minus=down>up&&down>0?down:0;vals.push(100*Math.abs(plus-minus)/(plus+minus||1))}return ema(vals,p)}
-function macd(a){let f=ema(a,12),s=ema(a,26),m=f.map((x,i)=>x-s[i]),sig=ema(m,9);return {m,sig}}
-function analysis(c){
- let close=c.map(x=>x.c),e20=ema(close,20),e50=ema(close,50),e200=ema(close,200),rr=rsi(close),aa=atr(c),dx=adxApprox(c),mc=macd(close),i=c.length-1;
- let side=e20[i]>e50[i]&&e50[i]>e200[i]?"BULLISH":e20[i]<e50[i]&&e50[i]<e200[i]?"BEARISH":"MIXED";
- let momentum=mc.m[i]>mc.sig[i]?"Bullish":"Bearish";
- let trend=dx[dx.length-1]>20?"Trending":"Possible Sideways";
- let signal=side==="BULLISH"&&rr[i]>50&&momentum==="Bullish"?"BUY":side==="BEARISH"&&rr[i]<50&&momentum==="Bearish"?"SELL":"WAIT";
- return {close:close[i],e20:e20[i],e50:e50[i],e200:e200[i],rsi:rr[i],atr:aa[i],adx:dx[dx.length-1],side,momentum,trend,signal,mc};
-}
-async function refreshAnalysis(){
- try{let s=$("mainSymbol").value,tf=$("mainTF").value,c=await candles(s,tf),a=analysis(c);showAnalysis($("homeSignal"),a,s,tf)}catch(e){$("homeSignal").textContent=e.message}
-}
-function showAnalysis(el,a,s,tf){
- el.className="signal "+(a.signal==="BUY"?"buy":a.signal==="SELL"?"sell":"");
- let sl=a.signal==="BUY"?a.close-a.atr*1.5:a.close+a.atr*1.5;
- let t1=a.signal==="BUY"?a.close+a.atr*2:a.close-a.atr*2;
- el.innerHTML=`<b>${s} • ${tf} • ${a.signal}</b><br>Price: ${fmt(a.close,5)}<br>Trend: ${a.side} | ${a.trend}<br>EMA20: ${fmt(a.e20,5)} | EMA50: ${fmt(a.e50,5)} | EMA200: ${fmt(a.e200,5)}<br>RSI: ${fmt(a.rsi)} | ADX approx: ${fmt(a.adx)} | MACD: ${a.momentum}<br>ATR-based reference SL: ${fmt(sl,5)} | Target 1: ${fmt(t1,5)}<br><small>Rule-based signal, not a guaranteed entry. Confirm candle close and risk before trading.</small>`;
-}
-async function runAlgo(){
- let el=$("algoResults");el.textContent="Calculating...";
- try{let s=$("algoSymbol").value,tf=$("algoTF").value,c=await candles(s,tf),a=analysis(c);el.className="signal "+(a.signal==="BUY"?"buy":a.signal==="SELL"?"sell":"");el.innerHTML=`<b>${s} / ${tf}: ${a.signal}</b><br>EMA20 ${fmt(a.e20,5)}<br>EMA50 ${fmt(a.e50,5)}<br>EMA200 ${fmt(a.e200,5)}<br>RSI(14): ${fmt(a.rsi)}<br>MACD: ${a.momentum}<br>ADX approx: ${fmt(a.adx)} (${a.trend})<br>ATR(14): ${fmt(a.atr,5)}<br>Volume latest candle: ${fmt(c.at(-1).v,2)}<br><small>ADX is an approximate directional-strength calculation, not a full Wilder ADX implementation.</small>`}catch(e){el.textContent=e.message}
-}
-async function runICT(){
- let el=$("ictResults");el.innerHTML="Loading candle data...";
- try{
-  let s=$("ictSymbol").value,tf=$("ictTF").value,c=await candles(s,tf),a=analysis(c),n=c.length;
-  let recent=c.slice(-20),prior=c.slice(-40,-20);
-  let ph=Math.max(...prior.map(x=>x.h)),pl=Math.min(...prior.map(x=>x.l)),last=c[n-1],prev=c[n-2];
-  let bosUp=last.c>ph,bosDown=last.c<pl;
-  let sweepHigh=last.h>ph&&last.c<ph,sweepLow=last.l<pl&&last.c>pl;
-  let fvgBull=c[n-1].l>c[n-3].h,fvgBear=c[n-1].h<c[n-3].l;
-  let swingHigh=Math.max(...recent.slice(0,-1).map(x=>x.h)),swingLow=Math.min(...recent.slice(0,-1).map(x=>x.l));
-  let eqh=Math.abs(swingHigh-Math.max(...recent.slice(-10).map(x=>x.h)))<a.atr*.15;
-  let eql=Math.abs(swingLow-Math.min(...recent.slice(-10).map(x=>x.l)))<a.atr*.15;
-  let mid=(ph+pl)/2,zone=last.c>mid?"Premium":"Discount";
-  let direction=bosUp||sweepLow?"Bullish":bosDown||sweepHigh?"Bearish":"No confirmed break";
-  let ob=direction==="Bullish"?[...c.slice(-8,-1)].reverse().find(x=>x.c<x.o):[...c.slice(-8,-1)].reverse().find(x=>x.c>x.o);
-  el.innerHTML=`<div class="signal ${direction==="Bullish"?"buy":direction==="Bearish"?"sell":""}"><b>${s} • ${tf} • ${direction}</b><br>EMA Trend: ${a.side}<br>Reference range high: ${fmt(ph,5)} | low: ${fmt(pl,5)}<br>Premium / Discount: ${zone}<br>ADX approx: ${fmt(a.adx)}</div>
-  <div class="grid">
-   <div class="signal ${bosUp?"buy":""}"><b>BOS Up</b><br>${bosUp?"Detected":"Not detected"}</div>
-   <div class="signal ${bosDown?"sell":""}"><b>BOS Down</b><br>${bosDown?"Detected":"Not detected"}</div>
-   <div class="signal ${sweepLow?"buy":""}"><b>Sell-side Sweep</b><br>${sweepLow?"Detected":"Not detected"}</div>
-   <div class="signal ${sweepHigh?"sell":""}"><b>Buy-side Sweep</b><br>${sweepHigh?"Detected":"Not detected"}</div>
-   <div class="signal ${fvgBull?"buy":""}"><b>Bullish FVG</b><br>${fvgBull?"Detected":"Not detected"}</div>
-   <div class="signal ${fvgBear?"sell":""}"><b>Bearish FVG</b><br>${fvgBear?"Detected":"Not detected"}</div>
-   <div class="signal"><b>Equal High</b><br>${eqh?"Possible":"Not detected"}</div>
-   <div class="signal"><b>Equal Low</b><br>${eql?"Possible":"Not detected"}</div>
-   <div class="signal"><b>Recent Order Block</b><br>${ob?fmt(ob.l,5)+" – "+fmt(ob.h,5):"Not identified"}</div>
-   <div class="signal"><b>CHoCH / MSS</b><br>${(bosUp&&prev.c<ph)||(bosDown&&prev.c>pl)?"Possible structure shift":"No fresh shift"}</div>
-  </div><p class="muted">Structure uses recent 20/40-candle ranges and simple three-candle FVG logic. Order block and CHoCH/MSS are heuristic approximations; manual chart validation is required.</p>`;
- }catch(e){el.textContent=e.message}
-}
+$("saveSettings").onclick=saveSettings;
+$("restoreSettings").onclick=()=>{settings={...defaults};localStorage.setItem("sqnSettings",JSON.stringify(settings));loadSettings();applyTheme();notify("Default VIP settings restored")};
+loadSettings();applyTheme();
 
-// Paper trading simulation
-const KEY="surya_ai_paper_v3";
-let paper=JSON.parse(localStorage.getItem(KEY)||"null")||{balance:100000,realized:0,positions:[],pending:[],history:[]};
-function savePaper(){localStorage.setItem(KEY,JSON.stringify(paper));updatePaperUI()}
-function feeRate(type){let v=Number(type==="LIMIT"?$("makerFee").value:$("takerFee").value);return Math.max(0,v||0)/100}
-function placePaperOrder(){
- let s=$("orderSymbol").value,side=$("orderSide").value,type=$("orderType").value,qty=Number($("orderQty").value),lev=Number($("leverage").value)||1,price=type==="LIMIT"?Number($("limitPrice").value):prices[s];
- if(!qty||qty<=0)return toast("Valid quantity enter karein");
- if(type==="LIMIT"&&(!price||price<=0))return toast("Limit price enter karein");
- if(type==="MARKET"&&(!price||price<=0))return toast("Is symbol ka live price available nahi");
- let order={id:Date.now(),symbol:s,side,type,qty,price,leverage:lev};
- if(type==="LIMIT"){paper.pending.push(order);savePaper();toast("Paper limit order placed");checkPending();return}
- fillPaper(order,price,"MARKET");
+/* PAPER TRADING */
+let paper={balance:100000,realized:0,trades:[]};
+try{const old=JSON.parse(localStorage.getItem("sqnPaper")||"null");if(old&&Number.isFinite(old.balance))paper=old}catch(e){}
+function drawPaper(){
+ $("wallet").textContent=money(paper.balance);$("dashWallet").textContent=money(paper.balance);
+ $("openCount").textContent=paper.trades.length;$("dashTrades").textContent=paper.trades.length;
+ $("pnl").textContent=money(paper.realized);
+ const body=$("positions");body.innerHTML="";
+ if(!paper.trades.length){body.innerHTML='<tr><td colspan="5">No open paper positions</td></tr>';return}
+ paper.trades.forEach(t=>{
+  const tr=document.createElement("tr");
+  [t.symbol,t.side,t.qty,money(t.price)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+  const td=document.createElement("td"),b=document.createElement("button");b.textContent="Close";
+  b.onclick=()=>closeTrade(t.id);td.appendChild(b);tr.appendChild(td);body.appendChild(tr);
+ });
 }
-function fillPaper(o,price,type){
- let notional=o.qty*price,margin=notional/o.leverage,fee=notional*feeRate(type);
- if(margin+fee>paper.balance)return toast("Insufficient paper wallet margin");
- paper.balance-=margin+fee;
- paper.positions.push({...o,entry:price,margin,openFee:fee});
- paper.history.unshift({time:new Date().toLocaleString("en-IN"),symbol:o.symbol,side:o.side,qty:o.qty,price,fee,type:"PAPER "+type});
- savePaper();toast("Paper order filled @ "+fmt(price,6));
+function savePaper(){localStorage.setItem("sqnPaper",JSON.stringify(paper));drawPaper()}
+$("paperBuy").onclick=()=>{
+ const symbol=$("symbol").value.trim().toUpperCase(),side=$("side").value;
+ const price=Number($("entry").value),qty=Math.floor(Number($("qty").value));
+ if(!symbol||price<=0||qty<=0){notify("Valid symbol, price and quantity भरें");return}
+ const margin=price*qty;
+ if(margin>paper.balance){notify("Insufficient virtual balance");return}
+ paper.balance-=margin;
+ paper.trades.push({id:Date.now()+Math.random(),symbol,side,price,qty,margin});
+ savePaper();notify("Paper trade placed");
+};
+function closeTrade(id){
+ const i=paper.trades.findIndex(t=>t.id===id);if(i<0)return;
+ const t=paper.trades[i];
+ const answer=prompt("Exit price दर्ज करें",String(t.price));
+ if(answer===null)return;
+ const exit=Number(answer);if(!(exit>0)){notify("Invalid exit price");return}
+ const pnl=(t.side==="BUY"?exit-t.price:t.price-exit)*t.qty;
+ paper.balance+=t.margin+pnl;paper.realized+=pnl;
+ paper.trades.splice(i,1);savePaper();notify("Paper position closed. P&L "+money(pnl));
 }
-function checkPending(){
- let remaining=[];
- paper.pending.forEach(o=>{let p=prices[o.symbol];if(p&&(o.side==="BUY"?p<=o.price:p>=o.price))fillPaper(o,o.price,"LIMIT");else remaining.push(o)});
- paper.pending=remaining;savePaper();
+$("resetPaper").onclick=()=>{if(confirm("Paper wallet reset करें?")){paper={balance:100000,realized:0,trades:[]};savePaper()}};
+drawPaper();
+
+/* RISK CALCULATOR */
+function calcRisk(){
+ const capital=Number($("capital").value),risk=Number($("riskPercent").value),entry=Number($("riskEntry").value),sl=Number($("riskSL").value);
+ const riskMoney=capital*risk/100,unit=Math.abs(entry-sl);
+ $("riskMoney").textContent=money(riskMoney);$("riskUnit").textContent=money(unit);
+ $("riskQty").textContent=unit>0?Math.floor(riskMoney/unit):0;
 }
-function closePosition(id){
- let p=paper.positions.find(x=>x.id===id);if(!p)return;
- let mark=prices[p.symbol]||p.entry, pnl=(p.side==="BUY"?mark-p.entry:p.entry-mark)*p.qty;
- let closeFee=p.qty*mark*feeRate("MARKET");
- paper.balance+=p.margin+pnl-closeFee;
- paper.realized+=pnl-p.closeFee-p.openFee;
- paper.history.unshift({time:new Date().toLocaleString("en-IN"),symbol:p.symbol,side:"CLOSE "+p.side,qty:p.qty,price:mark,fee:closeFee,type:"PAPER CLOSE"});
- paper.positions=paper.positions.filter(x=>x.id!==id);savePaper();toast("Paper position closed");
+$("calcRisk").onclick=calcRisk;calcRisk();
+
+/* SIP CALCULATOR */
+function calcSip(){
+ const p=Math.max(0,Number($("sip").value)),r=Math.max(0,Number($("rate").value))/1200,y=Math.max(0,Number($("years").value)),n=y*12;
+ const fv=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r),inv=p*n;
+ $("invested").textContent=money(inv);$("future").textContent=money(fv);$("gain").textContent=money(fv-inv);
 }
-function cancelPending(id){paper.pending=paper.pending.filter(x=>x.id!==id);savePaper()}
-function updatePaperUI(){
- if(!$("paperBalance"))return;
- $("paperBalance").textContent=money(paper.balance);$("walletMetric").textContent=money(paper.balance);
- $("realizedPL").textContent=money(paper.realized);$("openCount").textContent=paper.positions.length;$("positionMetric").textContent=paper.positions.length;
- $("positionsRows").innerHTML=paper.positions.map(p=>{let m=prices[p.symbol]||p.entry,pnl=(p.side==="BUY"?m-p.entry:p.entry-m)*p.qty;return `<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.qty}</td><td>${fmt(p.entry,6)}</td><td>${fmt(m,6)}</td><td class="${pnl>=0?"green":"red"}">${fmt(pnl,4)}</td><td><button class="danger" onclick="closePosition(${p.id})">Close</button></td></tr>`}).join("")||'<tr><td colspan="7">No open positions</td></tr>';
- $("pendingRows").innerHTML=paper.pending.map(p=>`<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.qty}</td><td>${fmt(p.price,6)}</td><td><button class="danger" onclick="cancelPending(${p.id})">Cancel</button></td></tr>`).join("")||'<tr><td colspan="5">No pending orders</td></tr>';
- $("historyRows").innerHTML=paper.history.slice(0,50).map(h=>`<tr><td>${h.time}</td><td>${h.symbol}</td><td>${h.side}</td><td>${h.qty}</td><td>${fmt(h.price,6)}</td><td>${fmt(h.fee,5)}</td><td>${h.type}</td></tr>`).join("")||'<tr><td colspan="7">No history yet</td></tr>';
+$("calcSip").onclick=calcSip;calcSip();
+
+/* MUTUAL FUND DIRECTORY */
+const amcs=[
+["SBI Mutual Fund","https://www.sbimf.com/"],
+["Quant Mutual Fund","https://www.quantmutual.com/"],
+["Axis Mutual Fund","https://www.axismf.com/"],
+["HDFC Mutual Fund","https://www.hdfcfund.com/"],
+["ICICI Prudential Mutual Fund","https://www.icicipruamc.com/"],
+["Nippon India Mutual Fund","https://mf.nipponindiaim.com/"],
+["Kotak Mutual Fund","https://www.kotakmf.com/"],
+["Motilal Oswal Mutual Fund","https://www.motilaloswalmf.com/"],
+["UTI Mutual Fund","https://www.utimf.com/"],
+["Mirae Asset Mutual Fund","https://www.miraeassetmf.co.in/"],
+["Parag Parikh / PPFAS","https://amc.ppfas.com/"],
+["DSP Mutual Fund","https://www.dspim.com/"],
+["Tata Mutual Fund","https://www.tatamutualfund.com/"],
+["Aditya Birla Sun Life","https://mutualfund.adityabirlacapital.com/"],
+["Franklin Templeton","https://www.franklintempletonindia.com/"],
+["Canara Robeco","https://www.canararobeco.com/"],
+["Edelweiss Mutual Fund","https://www.edelweissmf.com/"],
+["Bandhan Mutual Fund","https://bandhanmutual.com/"],
+["HSBC Mutual Fund","https://www.assetmanagement.hsbc.co.in/"],
+["Invesco Mutual Fund","https://www.invescomutualfund.com/"],
+["LIC Mutual Fund","https://www.licmf.com/"],
+["PGIM India","https://www.pgimindiamf.com/"],
+["Sundaram Mutual Fund","https://www.sundarammutual.com/"],
+["Union Mutual Fund","https://www.unionmf.com/"],
+["Navi Mutual Fund","https://navi.com/mutual-fund"]
+];
+const fundData=[];
+function add(amc,items){items.forEach(x=>fundData.push({amc,name:x[0],cat:x[1]}))}
+add("SBI Mutual Fund",[["SBI Flexicap Fund","Flexi Cap"],["SBI Multicap Fund","Multi Cap"],["SBI Large Cap Fund","Large Cap"],["SBI Large & Midcap Fund","Large & Mid Cap"],["SBI Magnum Midcap Fund","Mid Cap"],["SBI Small Cap Fund","Small Cap"],["SBI Focused Fund","Focused"],["SBI Long Term Equity Fund","ELSS"],["SBI Nifty Index Fund","Index"],["SBI Equity Hybrid Fund","Hybrid"],["SBI Liquid Fund","Debt"]]);
+add("Quant Mutual Fund",[["quant Flexi Cap Fund","Flexi Cap"],["quant Multi Asset Fund","Hybrid"],["quant Mid Cap Fund","Mid Cap"],["quant Small Cap Fund","Small Cap"],["quant Large Cap Fund","Large Cap"],["quant ELSS Tax Saver Fund","ELSS"],["quant Business Cycle Fund","Thematic"],["quant Liquid Fund","Debt"]]);
+add("Axis Mutual Fund",[["Axis Flexi Cap Fund","Flexi Cap"],["Axis Multicap Fund","Multi Cap"],["Axis Bluechip Fund","Large Cap"],["Axis Midcap Fund","Mid Cap"],["Axis Small Cap Fund","Small Cap"],["Axis Focused 25 Fund","Focused"],["Axis Long Term Equity Fund","ELSS"],["Axis Nifty 50 Index Fund","Index"],["Axis Equity Hybrid Fund","Hybrid"]]);
+add("HDFC Mutual Fund",[["HDFC Flexi Cap Fund","Flexi Cap"],["HDFC Multi Cap Fund","Multi Cap"],["HDFC Top 100 Fund","Large Cap"],["HDFC Large and Mid Cap Fund","Large & Mid Cap"],["HDFC Mid Cap Opportunities Fund","Mid Cap"],["HDFC Small Cap Fund","Small Cap"],["HDFC Focused 30 Fund","Focused"],["HDFC ELSS Tax Saver","ELSS"],["HDFC Balanced Advantage Fund","Hybrid"],["HDFC Liquid Fund","Debt"]]);
+add("ICICI Prudential Mutual Fund",[["ICICI Prudential Flexicap Fund","Flexi Cap"],["ICICI Prudential Multicap Fund","Multi Cap"],["ICICI Prudential Bluechip Fund","Large Cap"],["ICICI Prudential Large & Mid Cap Fund","Large & Mid Cap"],["ICICI Prudential Midcap Fund","Mid Cap"],["ICICI Prudential Smallcap Fund","Small Cap"],["ICICI Prudential Focused Equity Fund","Focused"],["ICICI Prudential ELSS Tax Saver","ELSS"],["ICICI Prudential Equity & Debt Fund","Hybrid"]]);
+add("Nippon India Mutual Fund",[["Nippon India Flexi Cap Fund","Flexi Cap"],["Nippon India Multi Cap Fund","Multi Cap"],["Nippon India Large Cap Fund","Large Cap"],["Nippon India Growth Mid Cap Fund","Mid Cap"],["Nippon India Small Cap Fund","Small Cap"],["Nippon India ETF Nifty 50","Index"],["Nippon India Tax Saver","ELSS"]]);
+add("Kotak Mutual Fund",[["Kotak Flexicap Fund","Flexi Cap"],["Kotak Multicap Fund","Multi Cap"],["Kotak Large Cap Fund","Large Cap"],["Kotak Midcap Fund","Mid Cap"],["Kotak Small Cap Fund","Small Cap"],["Kotak ELSS Tax Saver","ELSS"],["Kotak Equity Hybrid Fund","Hybrid"]]);
+add("Motilal Oswal Mutual Fund",[["Motilal Oswal Flexi Cap Fund","Flexi Cap"],["Motilal Oswal Midcap Fund","Mid Cap"],["Motilal Oswal Small Cap Fund","Small Cap"],["Motilal Oswal Large Cap Fund","Large Cap"],["Motilal Oswal Nifty 50 Index Fund","Index"],["Motilal Oswal Nasdaq 100 FOF","International"]]);
+add("UTI Mutual Fund",[["UTI Flexi Cap Fund","Flexi Cap"],["UTI Multi Cap Fund","Multi Cap"],["UTI Mastershare Unit Scheme","Large Cap"],["UTI Mid Cap Fund","Mid Cap"],["UTI Small Cap Fund","Small Cap"],["UTI Nifty 50 Index Fund","Index"],["UTI ELSS Tax Saver","ELSS"]]);
+add("Mirae Asset Mutual Fund",[["Mirae Asset Flexi Cap Fund","Flexi Cap"],["Mirae Asset Large Cap Fund","Large Cap"],["Mirae Asset Midcap Fund","Mid Cap"],["Mirae Asset Small Cap Fund","Small Cap"],["Mirae Asset Tax Saver Fund","ELSS"],["Mirae Asset Hybrid Equity Fund","Hybrid"]]);
+add("Parag Parikh / PPFAS",[["Parag Parikh Flexi Cap Fund","Flexi Cap"],["Parag Parikh ELSS Tax Saver Fund","ELSS"],["Parag Parikh Conservative Hybrid Fund","Hybrid"]]);
+add("DSP Mutual Fund",[["DSP Flexi Cap Fund","Flexi Cap"],["DSP Multicap Fund","Multi Cap"],["DSP Large Cap Fund","Large Cap"],["DSP Midcap Fund","Mid Cap"],["DSP Small Cap Fund","Small Cap"],["DSP ELSS Tax Saver Fund","ELSS"],["DSP Nifty 50 Index Fund","Index"]]);
+add("Tata Mutual Fund",[["Tata Flexi Cap Fund","Flexi Cap"],["Tata Large Cap Fund","Large Cap"],["Tata Mid Cap Growth Fund","Mid Cap"],["Tata Small Cap Fund","Small Cap"],["Tata India Tax Savings Fund","ELSS"],["Tata Balanced Advantage Fund","Hybrid"]]);
+add("Aditya Birla Sun Life",[["ABSL Flexi Cap Fund","Flexi Cap"],["ABSL Multi Cap Fund","Multi Cap"],["ABSL Large Cap Fund","Large Cap"],["ABSL Mid Cap Fund","Mid Cap"],["ABSL Small Cap Fund","Small Cap"],["ABSL ELSS Tax Relief","ELSS"]]);
+add("Franklin Templeton",[["Franklin India Flexi Cap Fund","Flexi Cap"],["Franklin India Large Cap Fund","Large Cap"],["Franklin India Mid Cap Fund","Mid Cap"],["Franklin India Smaller Companies Fund","Small Cap"]]);
+add("Canara Robeco",[["Canara Robeco Flexi Cap Fund","Flexi Cap"],["Canara Robeco Large Cap Fund","Large Cap"],["Canara Robeco Emerging Equities","Mid Cap"],["Canara Robeco Small Cap Fund","Small Cap"]]);
+add("Edelweiss Mutual Fund",[["Edelweiss Flexi Cap Fund","Flexi Cap"],["Edelweiss Large & Mid Cap Fund","Large & Mid Cap"],["Edelweiss Mid Cap Fund","Mid Cap"],["Edelweiss Small Cap Fund","Small Cap"]]);
+add("Bandhan Mutual Fund",[["Bandhan Flexi Cap Fund","Flexi Cap"],["Bandhan Large Cap Fund","Large Cap"],["Bandhan Midcap Fund","Mid Cap"],["Bandhan Small Cap Fund","Small Cap"]]);
+add("HSBC Mutual Fund",[["HSBC Flexi Cap Fund","Flexi Cap"],["HSBC Large Cap Fund","Large Cap"],["HSBC Midcap Fund","Mid Cap"],["HSBC Small Cap Fund","Small Cap"]]);
+add("Invesco Mutual Fund",[["Invesco India Flexi Cap Fund","Flexi Cap"],["Invesco India Largecap Fund","Large Cap"],["Invesco India Midcap Fund","Mid Cap"],["Invesco India Smallcap Fund","Small Cap"]]);
+add("LIC Mutual Fund",[["LIC MF Flexi Cap Fund","Flexi Cap"],["LIC MF Large Cap Fund","Large Cap"],["LIC MF Midcap Fund","Mid Cap"],["LIC MF Small Cap Fund","Small Cap"]]);
+add("PGIM India",[["PGIM India Flexi Cap Fund","Flexi Cap"],["PGIM India Large Cap Fund","Large Cap"],["PGIM India Midcap Opportunities Fund","Mid Cap"],["PGIM India Small Cap Fund","Small Cap"]]);
+add("Sundaram Mutual Fund",[["Sundaram Flexi Cap Fund","Flexi Cap"],["Sundaram Large Cap Fund","Large Cap"],["Sundaram Mid Cap Fund","Mid Cap"],["Sundaram Small Cap Fund","Small Cap"]]);
+add("Union Mutual Fund",[["Union Flexi Cap Fund","Flexi Cap"],["Union Large Cap Fund","Large Cap"],["Union Midcap Fund","Mid Cap"],["Union Small Cap Fund","Small Cap"]]);
+add("Navi Mutual Fund",[["Navi Flexi Cap Fund","Flexi Cap"],["Navi Nifty 50 Index Fund","Index"],["Navi US Total Stock Market FoF","International"],["Navi Liquid Fund","Debt"]]);
+
+const categories=["Flexi Cap","Multi Cap","Large Cap","Large & Mid Cap","Mid Cap","Small Cap","Focused","ELSS","Index","Thematic","Hybrid","Debt","International"];
+categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("fundCategory").appendChild(o)});
+categories.forEach(c=>{const b=document.createElement("button");b.className="pill";b.textContent=c;b.onclick=()=>{$("fundCategory").value=c;renderFunds()};$("fundPills").appendChild(b)});
+function renderFunds(){
+ const q=$("fundSearch").value.toLowerCase(),cat=$("fundCategory").value;
+ const found=fundData.filter(f=>(cat==="all"||f.cat===cat)&&(f.name+" "+f.amc+" "+f.cat).toLowerCase().includes(q));
+ $("fundCount").textContent=found.length+" fund options";
+ const host=$("fundCards");host.innerHTML="";
+ found.forEach(f=>{
+  const url=amcs.find(a=>a[0]===f.amc)?.[1]||"https://www.amfiindia.com/";
+  const d=document.createElement("div");d.className="card";
+  const small=document.createElement("small");small.textContent=f.cat;
+  const title=document.createElement("strong");title.textContent=f.name;
+  const desc=document.createElement("p");desc.textContent=f.amc+" • Official AMC website";
+  const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.href=url;a.textContent="Official Fund Page ↗";
+  d.append(small,title,desc,a);host.appendChild(d);
+ });
+ if(!found.length)host.textContent="No matching funds found.";
 }
-function resetPaper(){if(!confirm("Reset all paper wallet, positions and history?"))return;paper={balance:100000,realized:0,positions:[],pending:[],history:[]};savePaper();toast("Paper wallet reset")}
-async function enableNotifications(){
- if(!("Notification"in window))return toast("Browser notifications supported nahi hain");
- let p=await Notification.requestPermission();$("notificationStatus").textContent="Notification permission: "+p;toast("Notification permission: "+p);
-}
-function testNotification(){if(!("Notification"in window)||Notification.permission!=="granted")return toast("Pehle notification permission enable karein");new Notification("SURYA AI TRADING MASTER",{body:"Test notification successful."})}
-async function checkWorker(){
- let url=$("workerURL").value.trim().replace(/\/$/,"");
- try{let r=await fetch(url+"/api/health");let d=await r.json();$("workerStatus").textContent="Worker response: "+JSON.stringify(d);toast("Worker replied. Broker connection is separate.")}catch(e){$("workerStatus").textContent="Worker health check failed: "+e.message}
-}
-loadTV();loadMarkets();refreshAnalysis();updatePaperUI();
-setInterval(loadMarkets,15000);
-setInterval(()=>{if($("home").classList.contains("active"))refreshAnalysis()},60000);
+$("fundSearch").addEventListener("input",renderFunds);
+$("fundCategory").addEventListener("change",renderFunds);
+renderFunds();
 </script>
 </body>
 </html>
