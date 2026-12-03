@@ -11,10 +11,11 @@ permissions:
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -28,8 +29,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: platform-tools
 
       - name: Install Capacitor
         run: |
@@ -41,28 +46,24 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
 
-      - name: Initialize Capacitor
+      - name: Initialize Android App
         run: |
           npx cap init "SURYA QUANT NEXUS" "com.surya.quantnexus" --web-dir www
           npx cap add android
           npx cap sync android
 
-      - name: Configure Android App
-        run: |
-          sed -i 's/<string>.*<\/string>/<string>SURYA QUANT NEXUS VIP<\/string>/' android/app/src/main/res/values/strings.xml || true
-
-      - name: Build Release APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Rename APK
+      - name: Prepare APK
         run: |
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk release/SURYA-QUANT-NEXUS-VIP.apk
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SURYA-QUANT-NEXUS-VIP-APK
