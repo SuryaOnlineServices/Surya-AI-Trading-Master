@@ -1677,5 +1677,239 @@ $('editProfile').onclick=()=>{
 
 })();
 </script>
+
+<style>
+#sqn-vip-center{font-family:Arial,sans-serif;background:#101827;color:#f4f1e8;padding:14px;border-radius:18px;margin:12px 0}
+#sqn-vip-center .sqn-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#sqn-vip-center h2{margin:4px 0;color:#e9c778}
+#sqn-vip-center .sqn-tabs,#sqn-vip-center .sqn-assets,#sqn-vip-center .sqn-times{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#sqn-vip-center button,#sqn-vip-center select,#sqn-vip-center input{background:linear-gradient(145deg,#26364d,#111a29);color:#ffe3a0;border:1px solid #a9823b;border-radius:11px;padding:11px 13px;font-weight:700}
+#sqn-vip-center button{box-shadow:4px 4px 8px #080d16,-2px -2px 6px #34445b;cursor:pointer}
+#sqn-vip-center button.active{background:linear-gradient(145deg,#e9c778,#94651d);color:#171717}
+#sqn-vip-center button:active{transform:translateY(2px)}
+#sqn-vip-center .sqn-chart{height:490px;border:1px solid #b58b42;border-radius:14px;overflow:hidden;background:#080d16}
+#sqn-vip-center iframe{width:100%;height:100%;border:0}
+#sqn-vip-center .sqn-note{font-size:12px;color:#b8c4d5;line-height:1.5}
+#sqn-vip-center .sqn-panel{background:#192538;border:1px solid #34445b;border-radius:13px;padding:12px;margin-top:12px}
+#sqn-vip-center .sqn-label{font-size:12px;color:#e9c778;margin:8px 0 4px}
+@media(max-width:600px){#sqn-vip-center .sqn-chart{height:420px}#sqn-vip-center button{padding:10px;font-size:12px}}
+</style>
+
+<section id="sqn-vip-center">
+  <div class="sqn-head">
+    <div>
+      <h2>✦ SURYA QUANT NEXUS</h2>
+      <div class="sqn-note">VIP MULTI-MARKET TRADING TERMINAL</div>
+    </div>
+    <div id="sqn-market-label">CRYPTO FUTURES</div>
+  </div>
+
+  <div class="sqn-tabs">
+    <button class="active" data-market="binance">BINANCE PERPETUAL</button>
+    <button data-market="delta">DELTA EXCHANGE</button>
+    <button data-market="spot">CRYPTO SPOT</button>
+    <button data-market="india">INDIA SCALPING</button>
+  </div>
+
+  <div class="sqn-panel">
+    <div class="sqn-label">SELECT INSTRUMENT</div>
+    <select id="sqn-symbol" style="width:100%"></select>
+
+    <div class="sqn-label">TIMEFRAME</div>
+    <div class="sqn-times" id="sqn-times">
+      <button data-tf="1">1m</button>
+      <button data-tf="3">3m</button>
+      <button data-tf="5" class="active">5m</button>
+      <button data-tf="15">15m</button>
+      <button data-tf="30">30m</button>
+      <button data-tf="60">1H</button>
+      <button data-tf="240">4H</button>
+      <button data-tf="D">1D</button>
+      <button data-tf="W">1W</button>
+    </div>
+
+    <div class="sqn-assets" id="sqn-quick"></div>
+  </div>
+
+  <div class="sqn-chart">
+    <iframe id="sqn-tv-chart" allowfullscreen
+      src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT.P&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=101827&theme=dark&style=1&timezone=Asia%2FKolkata">
+    </iframe>
+  </div>
+
+  <div class="sqn-panel">
+    <b>⚡ MARKET MODE SETTINGS</b>
+    <div class="sqn-note" id="sqn-mode-note">Crypto Futures: अलग Crypto risk और scalping setup.</div>
+    <div class="sqn-label">RISK PER TRADE (%)</div>
+    <input id="sqn-risk" type="number" value="0.5" min="0.1" max="5" step="0.1">
+    <div class="sqn-label">TRADING CAPITAL (₹)</div>
+    <input id="sqn-capital" type="number" value="10000" min="1">
+    <div class="sqn-label">STOP LOSS DISTANCE (%)</div>
+    <input id="sqn-sl" type="number" value="0.5" min="0.01" step="0.05">
+    <p id="sqn-risk-result" class="sqn-note">Risk amount: ₹50 | Estimated position value: ₹10,000</p>
+    <button id="sqn-calc">CALCULATE RISK</button>
+  </div>
+
+  <div class="sqn-tabs">
+    <button id="sqn-open-tv">OPEN FULL TRADINGVIEW</button>
+    <button id="sqn-open-delta">OPEN DELTA EXCHANGE</button>
+  </div>
+  <p class="sqn-note">
+    Chart prices come from the selected exchange feed. Trading orders require
+    your exchange account connection. Risk calculator is an estimate, not an order.
+  </p>
+</section>
+
+<script>
+(()=>{
+const root=document.getElementById('sqn-vip-center');
+if(!root || root.dataset.ready) return;
+root.dataset.ready='1';
+
+const markets={
+ binance:{
+  label:'BINANCE PERPETUAL FUTURES',
+  note:'Binance USDT Perpetual contracts. Futures symbols end with .P.',
+  list:[
+   ['BTCUSDT.P','BTC Perpetual'],['ETHUSDT.P','ETH Perpetual'],
+   ['BNBUSDT.P','BNB Perpetual'],['SOLUSDT.P','SOL Perpetual'],
+   ['XRPUSDT.P','XRP Perpetual'],['DOGEUSDT.P','DOGE Perpetual'],
+   ['ADAUSDT.P','ADA Perpetual'],['AVAXUSDT.P','AVAX Perpetual'],
+   ['LINKUSDT.P','LINK Perpetual'],['LTCUSDT.P','LTC Perpetual']
+  ],
+  prefix:'BINANCE:'
+ },
+ delta:{
+  label:'DELTA EXCHANGE INDIA PERPETUAL',
+  note:'Delta Exchange India feed. BTC और ETH के verified perpetual symbols उपलब्ध हैं।',
+  list:[
+   ['BTCUSD.P','BTCUSD Perpetual'],
+   ['ETHUSD.P','ETHUSD Perpetual']
+  ],
+  prefix:'DELTAIN:'
+ },
+ spot:{
+  label:'CRYPTO SPOT MARKET',
+  note:'Spot market अलग है; यहां perpetual contracts नहीं दिखाए जाते।',
+  list:[
+   ['BTCUSDT','BTC Spot'],['ETHUSDT','ETH Spot'],
+   ['BNBUSDT','BNB Spot'],['SOLUSDT','SOL Spot'],
+   ['XRPUSDT','XRP Spot'],['DOGEUSDT','DOGE Spot'],
+   ['ADAUSDT','ADA Spot'],['AVAXUSDT','AVAX Spot'],
+   ['LINKUSDT','LINK Spot'],['LTCUSDT','LTC Spot']
+  ],
+  prefix:'BINANCE:'
+ },
+ india:{
+  label:'INDIA MARKET SCALPING',
+  note:'Indian indices और NSE/BSE stocks. Crypto risk settings से अलग market.',
+  list:[
+   ['NIFTY','NIFTY 50'],['BANKNIFTY','BANK NIFTY'],
+   ['SENSEX','SENSEX'],['FINNIFTY','FIN NIFTY'],
+   ['RELIANCE','RELIANCE'],['HDFCBANK','HDFC BANK'],
+   ['ICICIBANK','ICICI BANK'],['SBIN','SBI'],
+   ['INFY','INFOSYS'],['TCS','TCS']
+  ],
+  prefix:'NSE:'
+ }
+};
+
+let market='binance',tf='5',symbol='BTCUSDT.P';
+const select=root.querySelector('#sqn-symbol');
+const frame=root.querySelector('#sqn-tv-chart');
+const label=root.querySelector('#sqn-market-label');
+const quick=root.querySelector('#sqn-quick');
+const note=root.querySelector('#sqn-mode-note');
+
+function chartUrl(){
+ const full=markets[market].prefix+symbol;
+ return 'https://www.tradingview.com/widgetembed/?symbol='+
+ encodeURIComponent(full)+'&interval='+tf+
+ '&hidesidetoolbar=0&symboledit=1&saveimage=1'+
+ '&toolbarbg=101827&theme=dark&style=1&timezone=Asia%2FKolkata';
+}
+function loadChart(){
+ frame.src=chartUrl();
+ localStorage.setItem('sqn_market',market);
+ localStorage.setItem('sqn_symbol',symbol);
+ localStorage.setItem('sqn_tf',tf);
+}
+function render(){
+ const data=markets[market];
+ label.textContent=data.label;
+ note.textContent=data.note;
+ select.innerHTML='';
+ data.list.forEach(([value,name])=>{
+  const op=document.createElement('option');
+  op.value=value;op.textContent=name;
+  select.appendChild(op);
+ });
+ if(!data.list.some(x=>x[0]===symbol)) symbol=data.list[0][0];
+ select.value=symbol;
+ quick.innerHTML='';
+ data.list.slice(0,6).forEach(([value,name])=>{
+  const b=document.createElement('button');
+  b.textContent=name;
+  if(value===symbol)b.classList.add('active');
+  b.onclick=()=>{symbol=value;select.value=value;renderQuick();loadChart();};
+  quick.appendChild(b);
+ });
+ root.querySelectorAll('[data-market]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.market===market);
+ });
+ root.querySelectorAll('[data-tf]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.tf===tf);
+ });
+ loadChart();
+}
+function renderQuick(){
+ quick.querySelectorAll('button').forEach(b=>{
+  b.classList.toggle('active',b.textContent===
+   (markets[market].list.find(x=>x[0]===symbol)||[])[1]);
+ });
+}
+root.querySelectorAll('[data-market]').forEach(b=>{
+ b.addEventListener('click',()=>{
+  market=b.dataset.market;
+  symbol=markets[market].list[0][0];
+  render();
+ });
+});
+select.addEventListener('change',()=>{
+ symbol=select.value;renderQuick();loadChart();
+});
+root.querySelectorAll('[data-tf]').forEach(b=>{
+ b.addEventListener('click',()=>{
+  tf=b.dataset.tf;
+  root.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));
+  loadChart();
+ });
+});
+root.querySelector('#sqn-open-tv').onclick=()=>{
+ window.open('https://www.tradingview.com/chart/?symbol='+
+ encodeURIComponent(markets[market].prefix+symbol),'_blank');
+};
+root.querySelector('#sqn-open-delta').onclick=()=>{
+ window.open('https://www.delta.exchange/','_blank');
+};
+root.querySelector('#sqn-calc').onclick=()=>{
+ const capital=Math.max(0,Number(root.querySelector('#sqn-capital').value)||0);
+ const risk=Math.max(0,Number(root.querySelector('#sqn-risk').value)||0);
+ const sl=Math.max(0.001,Number(root.querySelector('#sqn-sl').value)||0.5);
+ const amount=capital*risk/100;
+ const position=amount/(sl/100);
+ root.querySelector('#sqn-risk-result').textContent=
+ 'Risk amount: ₹'+amount.toFixed(2)+
+ ' | Estimated position value: ₹'+position.toFixed(2);
+};
+const savedMarket=localStorage.getItem('sqn_market');
+if(savedMarket && markets[savedMarket]) market=savedMarket;
+tf=localStorage.getItem('sqn_tf')||'5';
+symbol=localStorage.getItem('sqn_symbol')||markets[market].list[0][0];
+render();
+document.querySelector('#chart')?.setAttribute('hidden','');
+})();
+</script>
+</body>
 </body>
 </html>
