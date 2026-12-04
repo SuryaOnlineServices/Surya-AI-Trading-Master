@@ -34,4 +34,37 @@ const amcs=[['SBI Mutual Fund','https://www.sbimf.com/'],['Quant Mutual Fund','h
 const cats=['Flexi Cap','Multi Cap','Large Cap','Large & Mid Cap','Mid Cap','Small Cap','Focused','ELSS','Index','Hybrid','Debt','Thematic','International'];let funds=amcs.map(a=>({amc:a[0],url:a[1],cat:'All Schemes',name:a[0]+' · Scheme Directory'}));let fundWatch=JSON.parse(localStorage.getItem('sqnFundWatch')||'[]'),watchOnly=false;cats.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('fundCategory').appendChild(o);let b=document.createElement('button');b.className='pill';b.textContent=c;b.onclick=()=>{$('fundCategory').value=c;renderFunds()};$('fundFilters').appendChild(b)});function renderFunds(){let q=$('fundSearch').value.toLowerCase(),cat=$('fundCategory').value,arr=funds.filter(f=>(!watchOnly||fundWatch.includes(f.name))&&(f.name+' '+f.amc+' '+cat).toLowerCase().includes(q));$('fundCount').textContent=arr.length+' schemes';$('fundCards').innerHTML='';arr.forEach(f=>{let d=document.createElement('div');d.className='card';let s=document.createElement('small');s.textContent=cat==='all'?'AMC SCHEME DIRECTORY':cat.toUpperCase()+' · CHECK AVAILABLE SCHEMES';let n=document.createElement('strong');n.textContent=f.name;let p=document.createElement('p');p.textContent='Browse current '+(cat==='all'?'all categories':cat)+' schemes, factsheets, NAV and official purchase options on the AMC website.';let row=document.createElement('div');row.className='row';let a=document.createElement('a');a.className='btn';a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent='Open Scheme List ↗';let w=document.createElement('button');w.className='light';w.textContent=fundWatch.includes(f.name)?'♥ Saved':'♡ Watch';w.onclick=()=>{if(fundWatch.includes(f.name))fundWatch=fundWatch.filter(x=>x!==f.name);else fundWatch.push(f.name);localStorage.setItem('sqnFundWatch',JSON.stringify(fundWatch));renderFunds()};row.append(a,w);d.append(s,n,p,row);$('fundCards').appendChild(d)})} $('fundSearch').oninput=renderFunds;$('fundCategory').onchange=renderFunds;$('showFundWatch').onclick=()=>{watchOnly=!watchOnly;$('showFundWatch').textContent=watchOnly?'Show All Funds':'♥ My Fund Watchlist';renderFunds()};renderFunds();
 function sip(){let p=Math.max(0,+$('sip').value),r=Math.max(0,+$('rate').value)/1200,n=Math.max(0,+$('years').value)*12,inv=p*n,fv=r? p*((Math.pow(1+r,n)-1)/r)*(1+r):inv;$('invested').textContent=fmt(inv);$('future').textContent=fmt(fv);$('gain').textContent=fmt(fv-inv)}$('calcSip').onclick=sip;sip();
 let st={theme:'Premium White',risk:.5,sound:true,confirm:true};try{st={...st,...JSON.parse(localStorage.getItem('sqnProSettings')||'{}')}}catch(e){}function applySettings(){ $('theme').value=st.theme;$('risk').value=st.risk;$('sound').checked=st.sound;$('confirm').checked=st.confirm;document.body.style.background=st.theme==='Midnight Gold'?'#0b1422':'#f4f7fb';document.body.style.color=st.theme==='Midnight Gold'?'#edf3fa':'#142238';document.querySelectorAll('.panel').forEach(p=>{p.style.background=st.theme==='Midnight Gold'?'#121f31':'';p.style.borderColor=st.theme==='Midnight Gold'?'#2b3d55':''});$('riskView').textContent=st.risk+'%'}applySettings();$('saveSettings').onclick=()=>{st={theme:$('theme').value,risk:Math.max(.1,Math.min(5,+$('risk').value||.5)),sound:$('sound').checked,confirm:$('confirm').checked};localStorage.setItem('sqnProSettings',JSON.stringify(st));applySettings();alert('VIP settings saved')};$('editProfile').onclick=()=>{let n=prompt('Profile display name',$('profileName').value);if(n!==null)$('profileName').value=n};
-</script></body></html>
+</script>
+<div id="surya-api-status" style="
+position:fixed;bottom:12px;right:12px;z-index:99999;
+background:#111827;color:#facc15;padding:10px 14px;
+border:1px solid #b88a35;border-radius:12px;
+font:600 12px Arial;box-shadow:0 4px 15px #0006;">
+  SURYA API: Connecting...
+</div>
+
+<script>
+(async function () {
+  const badge = document.getElementById("surya-api-status");
+  const API_BASE = "https://surya-quant-nexus-api.baghelsurya96691.workers.dev";
+
+  try {
+    const response = await fetch(API_BASE + "/api/health");
+    const data = await response.json();
+
+    if (response.ok && data.ok) {
+      badge.textContent = "● SURYA API: ONLINE";
+      badge.style.color = "#4ade80";
+    } else {
+      badge.textContent = "● SURYA API: ERROR";
+      badge.style.color = "#f87171";
+    }
+  } catch (error) {
+    badge.textContent = "● SURYA API: OFFLINE";
+    badge.style.color = "#f87171";
+  }
+})();
+</script>
+</body>
+</html>
+</body></html>
