@@ -757,6 +757,446 @@ $('editProfile').onclick=()=>{
   badge.style.color='#f87171';
  }
 })();
+ 
+/* =====================================================
+   SURYA QUANT NEXUS VIP UPDATE
+   Chart Save + Indicator Presets + Delta India
+   ===================================================== */
+
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+
+  // 1. RESTORE SAVED CHART SETTINGS
+  const CHART_KEY = 'sqn_vip_chart_v2';
+
+  let savedChart = {};
+  try {
+    savedChart = JSON.parse(localStorage.getItem(CHART_KEY) || '{}');
+  } catch (e) {}
+
+  if (savedChart.symbol && $('symbolSelect')) {
+    let exists = [...$('symbolSelect').options]
+      .some(o => o.value === savedChart.symbol);
+
+    if (!exists) {
+      $('symbolSelect').add(new Option(savedChart.symbol, savedChart.symbol));
+    }
+
+    $('symbolSelect').value = savedChart.symbol;
+  }
+
+  if (savedChart.tf) tf = savedChart.tf;
+  if (savedChart.style) $('chartStyle').value = savedChart.style;
+  if (savedChart.theme) $('chartTheme').value = savedChart.theme;
+
+  function saveChartSettings() {
+    const data = {
+      symbol: $('symbolSelect').value,
+      tf: tf,
+      style: $('chartStyle').value,
+      theme: $('chartTheme').value,
+      savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(CHART_KEY, JSON.stringify(data));
+    showUpdateMessage('Chart settings saved on this device');
+  }
+
+  // Save chart settings whenever user changes chart
+  ['symbolSelect', 'chartStyle', 'chartTheme'].forEach(id => {
+    $(id).addEventListener('change', saveChartSettings);
+  });
+
+  document.querySelectorAll('[data-tf]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTimeout(saveChartSettings, 100);
+    });
+  });
+
+  // 2. ADD CHART SAVE / LOAD BUTTONS
+  const chartToolbar = document.querySelector('#chart .toolbar');
+
+  if (chartToolbar) {
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'gold';
+    saveBtn.textContent = '★ Save Chart';
+    saveBtn.onclick = saveChartSettings;
+    chartToolbar.appendChild(saveBtn);
+
+    const loadBtn = document.createElement('button');
+    loadBtn.className = 'light';
+    loadBtn.textContent = '↺ Load Saved Chart';
+    loadBtn.onclick = () => {
+      try {
+        const data = JSON.parse(localStorage.getItem(CHART_KEY) || 'null');
+        if (!data) return alert('No saved chart found');
+
+        let opt = [...$('symbolSelect').options]
+          .find(o => o.value === data.symbol);
+
+        if (!opt) $('symbolSelect').add(new Option(data.symbol, data.symbol));
+
+        $('symbolSelect').value = data.symbol;
+        $('chartStyle').value = data.style || '1';
+        $('chartTheme').value = data.theme || 'light';
+        tf = data.tf || 'D';
+
+        loadChart();
+        showUpdateMessage('Saved chart loaded');
+      } catch (e) {
+        alert('Saved chart could not be loaded');
+      }
+    };
+    chartToolbar.appendChild(loadBtn);
+  }
+
+  // 3. INDICATOR PRESET LIBRARY
+  const indicatorBox = document.createElement('section');
+  indicatorBox.className = 'panel';
+  indicatorBox.id = 'sqnIndicators';
+
+  indicatorBox.innerHTML = `
+    <div class="row">
+      <div>
+        <div class="title">SURYA QUANT · Indicator Presets</div>
+        <div class="muted">Save your preferred research indicator combinations</div>
+      </div>
+      <button class="gold" id="saveIndicators">Save Preset</button>
+    </div>
+
+    <div class="pills" id="sqnIndicatorList">
+      ${[
+        'EMA 9','EMA 20','EMA 50','EMA 200','VWAP',
+        'RSI','MACD','ADX','Supertrend','Bollinger Bands',
+        'Volume','ATR','Ichimoku','Pivot Points',
+        'BOS','CHoCH','MSS','Liquidity Sweep',
+        'Order Block','FVG'
+      ].map(x => `<button class="pill" data-indicator="${x}">${x}</button>`).join('')}
+    </div>
+
+    <div class="formgrid">
+      <div>
+        <label>Preset Name</label>
+        <input id="indicatorPresetName" value="SURYA VIP SETUP">
+      </div>
+      <div>
+        <label>Saved Presets</label>
+        <select id="indicatorPresetSelect">
+          <option value="">Select saved preset</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button class="light" id="loadIndicators">Load Preset</button>
+      <button class="red" id="deleteIndicators">Delete Preset</button>
+    </div>
+
+    <p class="notice">
+      यह आपके indicator selections को सेव करता है। TradingView iframe में
+      indicators अपने आप install नहीं होते। उन्हें Full Chart में manually
+      add करना होगा।
+    </p>
+  `;
+
+  $('chart').after(indicatorBox);
+
+  const IND_KEY = 'sqn_indicator_presets_v2';
+
+  function getPresets() {
+    try {
+      return JSON.parse(localStorage.getItem(IND_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function updatePresetList() {
+    const presets = getPresets();
+    const select = $('indicatorPresetSelect');
+    select.innerHTML = '<option value="">Select saved preset</option>';
+
+    Object.keys(presets).forEach(name => {
+      select.add(new Option(name, name));
+    });
+  }
+
+  function selectedIndicators() {
+    return [...document.querySelectorAll('[data-indicator].active')]
+      .map(b => b.dataset.indicator);
+  }
+
+  $('sqnIndicatorList').querySelectorAll('[data-indicator]').forEach(btn => {
+    btn.onclick = () => btn.classList.toggle('active');
+  });
+
+  $('saveIndicators').onclick = () => {
+    const name = $('indicatorPresetName').value.trim();
+    if (!name) return alert('Preset name enter karein');
+
+    const presets = getPresets();
+    presets[name] = selectedIndicators();
+
+    localStorage.setItem(IND_KEY, JSON.stringify(presets));
+    updatePresetList();
+    $('indicatorPresetSelect').value = name;
+
+    showUpdateMessage('Indicator preset saved');
+  };
+
+  $('loadIndicators').onclick = () => {
+    const name = $('indicatorPresetSelect').value;
+    const preset = getPresets()[name];
+
+    if (!preset) return alert('Please select a saved preset');
+
+    document.querySelectorAll('[data-indicator]').forEach(btn => {
+      btn.classList.toggle(
+        'active',
+        preset.includes(btn.dataset.indicator)
+      );
+    });
+  };
+
+  $('deleteIndicators').onclick = () => {
+    const name = $('indicatorPresetSelect').value;
+    if (!name) return alert('Select a preset first');
+    if (!confirm('Delete this indicator preset?')) return;
+
+    const presets = getPresets();
+    delete presets[name];
+
+    localStorage.setItem(IND_KEY, JSON.stringify(presets));
+    updatePresetList();
+    showUpdateMessage('Preset deleted');
+  };
+
+  updatePresetList();
+
+  // 4. DELTA EXCHANGE INDIA TERMINAL
+  const deltaBox = document.createElement('section');
+  deltaBox.className = 'panel';
+  deltaBox.id = 'deltaIndia';
+
+  deltaBox.innerHTML = `
+    <div class="row">
+      <div>
+        <div class="title">DELTA EXCHANGE INDIA</div>
+        <div class="muted">BTC / ETH Futures · External trading account</div>
+      </div>
+      <span class="muted">Market reference mode</span>
+    </div>
+
+    <div class="cards" style="margin-top:12px">
+      <div class="card">
+        <strong>BTC / USDT</strong>
+        <p>Bitcoin reference chart. Actual Delta contract and price may differ.</p>
+        <button class="gold" id="deltaBTC">Open BTC Chart</button>
+      </div>
+
+      <div class="card">
+        <strong>ETH / USDT</strong>
+        <p>Ethereum reference chart. Actual Delta contract and price may differ.</p>
+        <button class="gold" id="deltaETH">Open ETH Chart</button>
+      </div>
+
+      <div class="card">
+        <strong>Delta Exchange India</strong>
+        <p>Open the official exchange website for account and trading access.</p>
+        <a class="btn" href="https://www.delta.exchange/" target="_blank" rel="noopener">
+          Open Exchange ↗
+        </a>
+      </div>
+
+      <div class="card">
+        <strong>Delta API Documentation</strong>
+        <p>Official API documentation for market data and account integration.</p>
+        <a class="btn" href="https://docs.delta.exchange/" target="_blank" rel="noopener">
+          API Documentation ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="chartnote">
+      BTC/ETH charts here are TradingView reference charts, not verified Delta
+      order-book prices. Real wallet, positions and orders are not connected.
+      Never enter API Secret in this HTML file.
+    </div>
+  `;
+
+  $('chart').after(deltaBox);
+
+  $('deltaBTC').onclick = () => {
+    selectChartSymbol('BINANCE:BTCUSDT');
+  };
+
+  $('deltaETH').onclick = () => {
+    selectChartSymbol('BINANCE:ETHUSDT');
+  };
+
+  function selectChartSymbol(symbol) {
+    const select = $('symbolSelect');
+
+    if (![...select.options].some(o => o.value === symbol)) {
+      select.add(new Option(symbol, symbol));
+    }
+
+    select.value = symbol;
+    loadChart();
+    saveChartSettings();
+    $('chart').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // 5. ADD DELTA AND ADVANCED SCREENER LINKS
+  const extraLinks = [
+    {
+      name: 'Delta Exchange',
+      url: 'https://www.delta.exchange/',
+      desc: 'Crypto derivatives exchange'
+    },
+    {
+      name: 'TradingView Technical Screener',
+      url: 'https://www.tradingview.com/screener/',
+      desc: 'Stocks and technical filters'
+    },
+    {
+      name: 'TradingView Crypto Screener',
+      url: 'https://www.tradingview.com/crypto-coins-screener/',
+      desc: 'Crypto market research'
+    },
+    {
+      name: 'Chartink Intraday Scans',
+      url: 'https://chartink.com/',
+      desc: 'Indian technical scans'
+    },
+    {
+      name: 'Forex Factory Calendar',
+      url: 'https://www.forexfactory.com/calendar',
+      desc: 'Forex economic events'
+    }
+  ];
+
+  const extraGrid = document.createElement('div');
+  extraGrid.className = 'cards';
+  extraGrid.style.marginTop = '12px';
+
+  extraLinks.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const title = document.createElement('strong');
+    title.textContent = item.name;
+
+    const desc = document.createElement('p');
+    desc.textContent = item.desc;
+
+    const link = document.createElement('a');
+    link.className = 'btn';
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open ↗';
+
+    card.append(title, desc, link);
+    extraGrid.appendChild(card);
+  });
+
+  $('screener').appendChild(extraGrid);
+
+  // 6. IMPROVED TRAILING SL: SAVE LAST CALCULATED VALUE
+  const TRAIL_KEY = 'sqn_trailing_sl_v2';
+
+  function saveTrailState() {
+    const data = {
+      side: $('tsSide').value,
+      mode: $('tsMode').value,
+      entry: $('tsEntry').value,
+      price: $('tsPrice').value,
+      percent: $('tsPercent').value,
+      atr: $('tsATR').value,
+      multiplier: $('tsMult').value,
+      tp1: $('tsTP1').value,
+      breakEven: $('tsBE').checked,
+      lastSL: lastTrailSL,
+      lastSide: lastTrailSide
+    };
+
+    localStorage.setItem(TRAIL_KEY, JSON.stringify(data));
+  }
+
+  function restoreTrailState() {
+    try {
+      const data = JSON.parse(localStorage.getItem(TRAIL_KEY) || 'null');
+      if (!data) return;
+
+      $('tsSide').value = data.side || 'BUY';
+      $('tsMode').value = data.mode || 'both';
+      $('tsEntry').value = data.entry || 100;
+      $('tsPrice').value = data.price || 105;
+      $('tsPercent').value = data.percent || 1;
+      $('tsATR').value = data.atr || 2;
+      $('tsMult').value = data.multiplier || 2;
+      $('tsTP1').value = data.tp1 || 110;
+      $('tsBE').checked = data.breakEven !== false;
+
+      if (Number.isFinite(data.lastSL)) lastTrailSL = data.lastSL;
+      lastTrailSide = data.lastSide || null;
+    } catch (e) {}
+  }
+
+  restoreTrailState();
+
+  const oldCalculateTrail = calculateTrail;
+
+  $('calcTrail').onclick = () => {
+    oldCalculateTrail();
+    saveTrailState();
+  };
+
+  $('resetTrail').addEventListener('click', () => {
+    localStorage.removeItem(TRAIL_KEY);
+  });
+
+  // 7. BETTER CHART STARTUP
+  // Restore settings first, then load chart automatically.
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loadChart();
+      saveChartSettings();
+    }, 300);
+  });
+
+  // 8. STATUS MESSAGE
+  function showUpdateMessage(message) {
+    let box = $('sqnUpdateMessage');
+
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'sqnUpdateMessage';
+      box.style.cssText =
+        'position:fixed;bottom:60px;right:12px;z-index:99999;' +
+        'background:#102b50;color:white;padding:11px 15px;' +
+        'border:1px solid #c99a3b;border-radius:10px;' +
+        'font:600 12px Arial;box-shadow:0 4px 15px #0004';
+
+      document.body.appendChild(box);
+    }
+
+    box.textContent = message;
+    box.style.display = 'block';
+
+    clearTimeout(window.sqnMessageTimer);
+    window.sqnMessageTimer = setTimeout(() => {
+      box.style.display = 'none';
+    }, 2500);
+  }
+
+  // 9. UPDATE WATCHLIST COUNT
+  if (typeof drawWatch === 'function') drawWatch();
+
+})();
 </script>
 </body>
 </html>
