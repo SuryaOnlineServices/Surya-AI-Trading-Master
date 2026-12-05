@@ -1,153 +1,93 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101522">
-<title>SURYA QUANT NEXUS | VIP Broker Terminal</title>
+<meta name="theme-color" content="#0b1020">
+<title>SURYA QUANT NEXUS VIP</title>
 <style>
-:root{
---bg:#0b1020;--panel:#141d30;--line:#30415d;
---txt:#eef3ff;--muted:#98a9c4;--gold:#f2c66d;
---green:#20d99a;--red:#ff617d;--cyan:#59d9ee;
-}
+:root{--bg:#090f1d;--p:#152239;--line:#344963;--txt:#eef4ff;--muted:#9aabc5;--gold:#f2c66d;--green:#20d99a;--red:#ff617d}
 *{box-sizing:border-box}
-body{
-margin:0;color:var(--txt);
-font:14px system-ui,sans-serif;
-background:radial-gradient(ellipse at 12% 0,#233354,transparent 35%),
-linear-gradient(145deg,#080d19,#101a2c 60%,#0a1020)
-}
+body{margin:0;background:radial-gradient(ellipse at top,#263a5b,#090f1d 65%);color:var(--txt);font:14px system-ui,sans-serif}
 button,input,select{font:inherit}
-button{
-cursor:pointer;color:white;border:1px solid #667b98;
-border-radius:11px;padding:10px 13px;
-background:linear-gradient(145deg,#526987,#17263e);
-box-shadow:inset 0 2px 3px #ffffff50,inset 0 -4px 7px #0009,0 5px 0 #070c16,0 8px 13px #0008;
-transition:.15s
-}
-button:hover{transform:translateY(-3px);filter:brightness(1.2);border-color:var(--gold)}
-button:active{transform:translateY(3px);box-shadow:inset 0 3px 7px #0009}
-.gold{background:linear-gradient(145deg,#fff0b5,#d59a35,#70470e);color:#281a05;font-weight:900}
+button{cursor:pointer;color:white;border:1px solid #657c9c;border-radius:10px;padding:10px;background:linear-gradient(145deg,#526987,#17263e);box-shadow:inset 0 2px 3px #ffffff40,inset 0 -4px 7px #0009,0 4px 0 #060b14;transition:.15s}
+button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.gold{background:linear-gradient(145deg,#fff0b5,#d59a35,#70470e);color:#261900;font-weight:900}
 .green{background:linear-gradient(145deg,#65ffd0,#078b65,#034b40);font-weight:900}
 .red{background:linear-gradient(145deg,#ffabb8,#d12f55,#71152e);font-weight:900}
 .blue{background:linear-gradient(145deg,#91caff,#3474cb,#17345e)}
 .purple{background:linear-gradient(145deg,#e0c7ff,#8856d0,#42236d)}
 .cyan{background:linear-gradient(145deg,#9af6ff,#159bb6,#075269)}
-.vipbtn{
-width:100%;min-height:49px;padding:11px 8px;
-font-size:11px;font-weight:900;color:white;
-border:1px solid #ffffff65;border-radius:12px;
-box-shadow:inset 0 2px 3px #ffffff55,inset 0 -4px 7px #0009,0 5px 0 #070c16,0 8px 14px #0009
-}
-.vipbtn:hover{transform:translateY(-3px);filter:brightness(1.25);border-color:#ffe3a0}
-.vip-gold{background:linear-gradient(145deg,#ffe6a0,#c58a29,#67400d);color:#201400}
-.vip-green{background:linear-gradient(145deg,#57ffc0,#078b65,#034b40)}
-.vip-red{background:linear-gradient(145deg,#ff9cac,#d12f55,#71152e)}
-.vip-blue{background:linear-gradient(145deg,#91caff,#3474cb,#17345e)}
-.vip-purple{background:linear-gradient(145deg,#e0c7ff,#8856d0,#42236d)}
-.vip-cyan{background:linear-gradient(145deg,#9af6ff,#159bb6,#075269)}
-input,select{
-background:#0b1425;color:white;border:1px solid #3b4d68;
-border-radius:9px;padding:10px;width:100%;min-width:0
-}
-label{color:var(--muted);font-size:11px;display:block;margin-bottom:5px}
-a{color:#9bdfff;text-decoration:none}
-.app{max-width:1700px;margin:auto;padding:12px}
-.header{
-display:flex;justify-content:space-between;align-items:center;
-gap:12px;flex-wrap:wrap;padding:13px 16px;
-border:1px solid #435673;border-radius:17px;
-background:linear-gradient(120deg,#1e2b42,#101a2d);
-box-shadow:0 12px 28px #0008
-}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
-height:48px;width:48px;border-radius:14px;display:grid;
-place-items:center;font-weight:1000;font-size:20px;color:#2a1c06;
-background:linear-gradient(145deg,#fff0b5,#bd842b 55%,#6c4816);
-box-shadow:inset 0 2px 4px #fff9,inset 0 -4px 7px #543500,0 5px 12px #0009
-}
-.brand h1{margin:0;font-size:18px;letter-spacing:1px}
-.brand small{color:var(--muted)}
+.vip{width:100%;font-weight:850;font-size:12px;min-height:43px}
+input,select{background:#0b1425;color:white;border:1px solid #3b4d68;border-radius:9px;padding:10px;width:100%;min-width:0}
+label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}
+a{color:#a8ddff;text-decoration:none}
+.app{max-width:1800px;margin:auto;padding:10px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px;border:1px solid #435673;border-radius:16px;background:linear-gradient(120deg,#1e2b42,#101a2d)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:49px;height:49px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:1000;color:#281b05;background:linear-gradient(145deg,#fff0b5,#bd842b,#6c4816);box-shadow:inset 0 3px 5px #fff9,0 5px 12px #0009}
+h1{font-size:17px;letter-spacing:1px;margin:0}
+small,.muted{color:var(--muted);font-size:11px}
 .headright{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.chip{font-size:11px;border:1px solid #40516b;border-radius:30px;padding:7px 10px;background:#0c1627}
-.ticker{display:flex;gap:8px;overflow:auto;padding:10px 1px}
-.tick{min-width:125px;padding:9px;border-radius:10px;border:1px solid #34445e;background:#1c2a40}
-.tick b{display:block;font-size:12px}
-.tick small{color:var(--muted)}
-.up{color:var(--green)}.down{color:var(--red)}
-.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:12px}
-.sidebar{align-self:start;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+.chip{padding:7px 10px;border:1px solid #40516b;border-radius:30px;background:#0c1627;font-size:11px}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:12px;margin-top:12px}
+.sidebar{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 16px);overflow:auto}
 .main{min-width:0}
-.panel{
-border:1px solid var(--line);border-radius:15px;padding:13px;
-background:linear-gradient(150deg,#18243a,#101a2b);
-box-shadow:0 8px 24px #0006;margin-bottom:12px
-}
-.panel h2{font-size:15px;margin:0 0 11px;color:#ffe0a0}
-.panel h3{font-size:13px;margin:0 0 9px;color:#a9dfff}
-.sidebtn{display:block;width:100%;text-align:left;margin:6px 0;padding:11px;font-size:12px}
-.sidegroup{font-size:10px;color:#8296b4;letter-spacing:1px;margin:14px 3px 5px}
-.mainnav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
-.mainnav button{white-space:nowrap;font-size:11px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:13px;background:linear-gradient(150deg,#18243a,#101a2b);margin-bottom:12px;box-shadow:0 8px 24px #0006}
+h2{font-size:15px;color:#ffe0a0;margin:0 0 12px}
+h3{font-size:13px;color:#a9dfff;margin:12px 0 8px}
+.sidebtn{width:100%;text-align:left;margin:4px 0;font-size:12px}
+details{border:1px solid #354963;border-radius:10px;margin:7px 0;background:#111e32;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:12px;font-weight:850;font-size:12px;background:linear-gradient(110deg,#263c59,#17263d)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;color:var(--gold)}
+details[open]>summary:after{content:"−"}
+.detailbody{padding:10px;display:grid;gap:7px}
 .section{scroll-margin-top:10px}
-.chartgrid{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:10px}
-.charthead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.chartframe{height:520px;border:1px solid #3a4b66;border-radius:12px;overflow:hidden;background:#070d18}
+.nav{display:flex;gap:6px;overflow:auto;padding:3px 0 12px}
+.nav button{white-space:nowrap;font-size:11px}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.charttools{display:flex;gap:7px;flex-wrap:wrap}
+.charttools select{width:auto;min-width:130px}
+.chartframe{width:100%;height:720px;border:1px solid #405574;border-radius:12px;overflow:hidden;background:#070d18}
 .chartframe iframe{width:100%;height:100%;border:0}
-.chartquick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.chartquick button{padding:13px 5px}
-.smallbtn{font-size:11px;padding:7px 9px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{font-size:11px;padding:7px 10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.pattern-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.stat{padding:11px;border:1px solid #344760;border-radius:11px;background:linear-gradient(145deg,#1b2a42,#0d1728)}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:17px;margin-top:3px}
-.field{margin-bottom:9px}
+.stat{border:1px solid #344760;border-radius:10px;padding:11px;background:linear-gradient(145deg,#1b2a42,#0d1728)}
+.stat strong{display:block;font-size:15px;margin-top:5px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
-.tablewrap{overflow:auto;border:1px solid #34445e;border-radius:10px;max-height:360px}
+.field{margin-bottom:10px}
+.tablewrap{overflow:auto;border:1px solid #34445e;border-radius:10px;max-height:380px}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}
-th,td{padding:9px 10px;border-bottom:1px solid #2b3b54;text-align:left}
+th,td{padding:9px;border-bottom:1px solid #2b3b54;text-align:left}
 th{position:sticky;top:0;background:#1d2c43;color:#ffe0a0}
-tr:hover td{background:#ffffff08}
-.badge{font-size:10px;border-radius:20px;padding:3px 7px;background:#2a3d58}
-.badge.buy{background:#104c3b;color:#8dffce}
-.badge.sell{background:#55283a;color:#ffb0c0}
-.notice{font-size:11px;padding:10px;border:1px solid #76602d;border-radius:10px;background:#342a19;color:#ffe1a0}
-.muted{color:var(--muted);font-size:11px}
-.hidden{display:none!important}
-.linkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.badge{border-radius:20px;padding:3px 7px;background:#29405d}
+.buy{color:#8dffce;background:#104c3b}
+.sell{color:#ffb0c0;background:#55283a}
+.ticker{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.tick{min-width:125px;padding:10px;border-radius:10px;border:1px solid #34445e;background:#1c2a40}
+.tick b{display:block;font-size:12px}
+.up{color:var(--green)}.down{color:var(--red)}
+.patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .linkgrid a{padding:10px;border:1px solid #354964;border-radius:9px;background:#172b43;font-size:11px;text-align:center}
-.modal{position:fixed;inset:0;background:#000c;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modalbox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#17243a;border:1px solid #637896;border-radius:16px;padding:17px;box-shadow:0 20px 60px #000}
-.modalbox h2{margin-top:0;color:var(--gold)}
-.footer{text-align:center;color:#7487a5;padding:18px;font-size:10px}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;background:#203653;border:1px solid #f2c66d;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #000;display:none;max-width:90%;text-align:center}
+.footer{text-align:center;padding:18px;color:#8394ad;font-size:10px}
 @media(max-width:900px){
 .layout{grid-template-columns:1fr}
 .sidebar{position:static;max-height:none}
-.sidebar .sideitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.sidebtn{margin:2px 0}
-.chartgrid{grid-template-columns:1fr}
-.chartquick{grid-template-columns:repeat(4,1fr)}
+.chartframe{height:600px}
 .grid4{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
-.app{padding:7px}
-.header{padding:10px}
-.brand h1{font-size:14px}
-.chartframe{height:390px}
+.app{padding:6px}.header{padding:10px}
+h1{font-size:14px}
+.chartframe{height:570px}
 .grid2,.grid3{grid-template-columns:1fr}
-.pattern-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.linkgrid{grid-template-columns:repeat(2,1fr)}
-.chartquick{grid-template-columns:repeat(2,1fr)}
+.patterns{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -163,500 +103,457 @@ tr:hover td{background:#ffffff08}
   <span class="chip" id="clock">--</span>
   <span class="chip">PAPER TRADING</span>
   <span class="chip" id="connection">WORKER: CHECKING</span>
-  <button class="gold" id="sound">🔔 SOUND ON</button>
+  <button class="gold" id="soundBtn">🔔 SOUND ON</button>
   <button class="blue" id="accountOpen">👤 MY ACCOUNT</button>
  </div>
 </header>
 
 <div class="ticker" id="ticker">
- <div class="tick"><b>NIFTY 50</b><small>Market data pending</small></div>
- <div class="tick"><b>BANKNIFTY</b><small>Market data pending</small></div>
- <div class="tick"><b>BTC PERP</b><small>Market data pending</small></div>
- <div class="tick"><b>ETH PERP</b><small>Market data pending</small></div>
+ <div class="tick"><b>BTC PERPETUAL</b><small>Loading...</small></div>
+ <div class="tick"><b>ETH PERPETUAL</b><small>Loading...</small></div>
+ <div class="tick"><b>NIFTY 50</b><small>Loading...</small></div>
+ <div class="tick"><b>BANK NIFTY</b><small>Loading...</small></div>
 </div>
 
 <div class="layout">
+
+<!-- LEFT SIDEBAR: ALL TOOLS IN SINGLE BUTTONS -->
 <aside class="sidebar">
-
  <div class="panel">
-  <h2>👤 MY ACCOUNT</h2>
-  <button class="sidebtn gold" id="profileBtn">👤 OPEN MY ACCOUNT</button>
-  <div class="sidegroup">TRADING TERMINAL</div>
-  <div class="sideitems">
-   <button class="sidebtn" data-target="chart">📈 Advanced Chart</button>
-   <button class="sidebtn" data-target="india">🇮🇳 India Scalping</button>
-   <button class="sidebtn" data-target="scanx">🔍 Dhan ScanX</button>
-   <button class="sidebtn" data-target="orders">📋 Orders / Positions</button>
-   <button class="sidebtn" data-target="strategies">🤖 Strategy & Algo</button>
-   <button class="sidebtn" data-target="watchlist">⭐ Watchlist</button>
-   <button class="sidebtn" data-target="funds">📊 Mutual Funds</button>
-   <button class="sidebtn" data-target="settings">⚙ VIP Settings</button>
-  </div>
- </div>
+  <h2>⚡ VIP TOOL CENTRE</h2>
+  <button class="sidebtn gold" data-go="chart">📈 ADVANCED CHART</button>
 
- <div class="panel">
-  <h3>QUICK WATCHLIST</h3>
-  <div id="watchMini" class="muted">Loading...</div>
-  <button class="smallbtn blue" style="width:100%;margin-top:8px" data-target="watchlist">MANAGE WATCHLIST</button>
- </div>
+  <details>
+   <summary>🇮🇳 INDIA MARKET TOOLS</summary>
+   <div class="detailbody">
+    <button data-go="india">India Scalping Screener</button>
+    <button data-symbol="NSE:NIFTY">NIFTY Chart</button>
+    <button data-symbol="NSE:BANKNIFTY">BANKNIFTY Chart</button>
+    <button data-symbol="BSE:SENSEX">SENSEX Chart</button>
+    <button data-symbol="MCX:GOLD1!">GOLD Chart</button>
+    <button data-go="watchlist">Indian Stock Watchlist</button>
+   </div>
+  </details>
 
- <div class="panel">
-  <h3>RISK MONITOR</h3>
-  <div class="stat"><small>Risk per trade</small><strong>0.5%</strong></div>
-  <div class="stat" style="margin-top:7px"><small>Execution mode</small><strong class="up">PAPER ONLY</strong></div>
+  <details>
+   <summary>🔍 SCREENER & PATTERNS</summary>
+   <div class="detailbody">
+    <button data-go="scanx">Open Screener & Patterns</button>
+    <a href="https://www.tradingview.com/screener/" target="_blank" rel="noopener">TradingView Stock Screener ↗</a>
+    <a href="https://www.tradingview.com/crypto-coins-screener/" target="_blank" rel="noopener">Crypto Screener ↗</a>
+    <a href="https://dhan.co/" target="_blank" rel="noopener">Dhan Official Website ↗</a>
+   </div>
+  </details>
+
+  <details>
+   <summary>🤖 ALL STRATEGIES & ALGO</summary>
+   <div class="detailbody">
+    <button data-go="strategies">Strategy Studio</button>
+    <button data-strategy="EMA 20/50/200 Trend">EMA 20/50/200</button>
+    <button data-strategy="RSI + MACD Momentum">RSI + MACD</button>
+    <button data-strategy="VWAP + Volume Breakout">VWAP Breakout</button>
+    <button data-strategy="ICT / SMC BOS-CHoCH">ICT / SMC</button>
+    <button data-strategy="Liquidity Sweep + FVG">Liquidity Sweep + FVG</button>
+    <button data-strategy="Heikin Ashi Reversal">Heikin Ashi</button>
+    <button data-strategy="Opening Range Breakout">Opening Range Breakout</button>
+    <button data-strategy="ADX Trend Filter">ADX Filter</button>
+    <button data-strategy="Supertrend + ATR">Supertrend + ATR</button>
+   </div>
+  </details>
+
+  <details>
+   <summary>📊 ALL MUTUAL FUNDS</summary>
+   <div class="detailbody">
+    <button data-go="funds">Mutual Fund Discovery</button>
+    <button data-fund="Large Cap">Large Cap</button>
+    <button data-fund="Mid Cap">Mid Cap</button>
+    <button data-fund="Small Cap">Small Cap</button>
+    <button data-fund="Index">Index Funds</button>
+    <button data-fund="Flexi Cap">Flexi Cap</button>
+    <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI Official NAV ↗</a>
+   </div>
+  </details>
+
+  <details>
+   <summary>⭐ WATCHLIST</summary>
+   <div class="detailbody">
+    <button data-go="watchlist">Manage Watchlist</button>
+    <div id="watchMini" class="muted"></div>
+   </div>
+  </details>
+
+  <details>
+   <summary>📋 ORDERS & POSITIONS</summary>
+   <div class="detailbody">
+    <button data-go="orders">Paper Order Book</button>
+   </div>
+  </details>
+
+  <button class="sidebtn blue" data-go="settings">⚙ GENERAL SETTINGS</button>
  </div>
 </aside>
 
 <main class="main">
 
-<nav class="mainnav">
- <button class="gold" data-target="chart">CHART</button>
- <button data-target="india">INDIA</button>
- <button data-target="scanx">SCANX</button>
- <button data-target="orders">ORDERS</button>
- <button data-target="strategies">ALGO</button>
- <button data-target="watchlist">WATCHLIST</button>
- <button data-target="funds">FUNDS</button>
- <button data-target="settings">SETTINGS</button>
+<nav class="nav">
+ <button class="gold" data-go="chart">MAIN CHART</button>
+ <button data-go="india">INDIA</button>
+ <button data-go="scanx">SCREENER</button>
+ <button data-go="orders">ORDERS</button>
+ <button data-go="strategies">ALGO</button>
+ <button data-go="watchlist">WATCHLIST</button>
+ <button data-go="funds">FUNDS</button>
 </nav>
 
-<!-- SINGLE ADVANCED CHART -->
-<section class="section panel" id="chart">
+<!-- ONE LARGE ADVANCED CHART -->
+<section class="panel section" id="chart">
  <div class="charthead">
   <div>
    <h2 style="margin:0">⚡ MAIN VIP ADVANCED CHART</h2>
-   <span class="muted">Single TradingView chart • Market • Timeframe • Indicators</span>
+   <small>TradingView Advanced Chart • Saved Symbol • Saved Timeframe</small>
   </div>
-  <div class="row" style="max-width:520px">
+  <div class="charttools">
    <select id="mainMarket">
-    <option value="NSE:NIFTY">NIFTY 50</option>
-    <option value="NSE:BANKNIFTY">BANK NIFTY</option>
-    <option value="NSE:FINNIFTY">FIN NIFTY</option>
-    <option value="BSE:SENSEX">SENSEX</option>
-    <option value="NSE:RELIANCE">RELIANCE</option>
-    <option value="NSE:HDFCBANK">HDFC BANK</option>
-    <option value="NSE:ICICIBANK">ICICI BANK</option>
-    <option value="NSE:SBIN">SBI</option>
-    <option value="NSE:INFY">INFOSYS</option>
-    <option value="DELTAIN:BTCUSD.P">DELTA BTC PERPETUAL</option>
-    <option value="DELTAIN:ETHUSD.P">DELTA ETH PERPETUAL</option>
+    <optgroup label="DELTA EXCHANGE PERPETUAL">
+     <option value="DELTAIN:BTCUSD.P">BTC PERPETUAL</option>
+     <option value="DELTAIN:ETHUSD.P">ETH PERPETUAL</option>
+    </optgroup>
+    <optgroup label="INDIAN INDICES">
+     <option value="NSE:NIFTY">NIFTY 50</option>
+     <option value="NSE:BANKNIFTY">BANK NIFTY</option>
+     <option value="NSE:FINNIFTY">FIN NIFTY</option>
+     <option value="BSE:SENSEX">SENSEX</option>
+    </optgroup>
+    <optgroup label="INDIAN STOCKS">
+     <option value="NSE:RELIANCE">RELIANCE</option>
+     <option value="NSE:HDFCBANK">HDFC BANK</option>
+     <option value="NSE:ICICIBANK">ICICI BANK</option>
+     <option value="NSE:SBIN">SBI</option>
+     <option value="NSE:INFY">INFOSYS</option>
+     <option value="NSE:TCS">TCS</option>
+     <option value="NSE:ITC">ITC</option>
+     <option value="NSE:LT">L&T</option>
+    </optgroup>
+    <optgroup label="MCX">
+     <option value="MCX:GOLD1!">GOLD</option>
+     <option value="MCX:SILVER1!">SILVER</option>
+    </optgroup>
    </select>
    <select id="tf">
-    <option value="1">1m</option>
-    <option value="3">3m</option>
-    <option value="5">5m</option>
-    <option value="15" selected>15m</option>
-    <option value="30">30m</option>
-    <option value="60">1H</option>
-    <option value="240">4H</option>
-    <option value="D">1D</option>
+    <option value="1">1 Minute</option>
+    <option value="3">3 Minutes</option>
+    <option value="5">5 Minutes</option>
+    <option value="15" selected>15 Minutes</option>
+    <option value="30">30 Minutes</option>
+    <option value="60">1 Hour</option>
+    <option value="240">4 Hours</option>
+    <option value="D">1 Day</option>
+    <option value="W">1 Week</option>
    </select>
-   <button class="gold" id="loadMain">LOAD</button>
+   <button class="gold" id="loadChart">LOAD CHART</button>
   </div>
  </div>
 
- <div class="chartgrid">
-  <div class="chartframe">
-   <iframe id="mainChart" title="SURYA Main Advanced Chart"
-   src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=15&theme=dark&style=1&timezone=Asia%2FKolkata&hidesidetoolbar=0&symboledit=1&withdateranges=1&saveimage=1&studies=RSI%40tv-basicstudies%1FMACD%40tv-basicstudies"></iframe>
-  </div>
-  <div>
-   <div class="panel" style="padding:10px;margin:0 0 9px">
-    <h3>QUICK ORDER • PAPER</h3>
-    <div class="field"><label>Symbol</label><input id="quickSymbol" value="NSE:NIFTY"></div>
-    <div class="field"><label>Qty</label><input id="quickQty" type="number" value="1" min="1"></div>
-    <div class="field"><label>Entry Price</label><input id="quickPrice" type="number" placeholder="Enter price"></div>
-    <div class="field"><label>Stop Loss</label><input id="quickSL" type="number" placeholder="SL"></div>
-    <div class="field"><label>Target</label><input id="quickTP" type="number" placeholder="Target"></div>
-    <div class="chartquick">
-     <button class="green" id="quickBuy">▲ BUY</button>
-     <button class="red" id="quickSell">▼ SELL</button>
-    </div>
-    <p class="muted">Paper order only. Broker order नहीं भेजा जाता।</p>
-   </div>
-   <div class="panel" style="padding:10px;margin:0">
-    <h3>TIMEFRAME TOOLS</h3>
-    <div class="chartquick">
-     <button class="smallbtn" data-tf="1">1m</button>
-     <button class="smallbtn" data-tf="3">3m</button>
-     <button class="smallbtn" data-tf="5">5m</button>
-     <button class="smallbtn" data-tf="15">15m</button>
-     <button class="smallbtn" data-tf="30">30m</button>
-     <button class="smallbtn" data-tf="60">1H</button>
-     <button class="smallbtn" data-tf="240">4H</button>
-     <button class="smallbtn" data-tf="D">1D</button>
-    </div>
-   </div>
-  </div>
+ <div class="chartframe">
+  <iframe id="mainChart" title="SURYA Advanced TradingView Chart"
+   allowfullscreen
+   src="https://s.tradingview.com/widgetembed/?symbol=DELTAIN%3ABTCUSD.P&interval=15&theme=dark&style=1&timezone=Asia%2FKolkata&hidesidetoolbar=0&symboledit=1&withdateranges=1&saveimage=1&hideideas=1&studies=RSI%40tv-basicstudies%1FMACD%40tv-basicstudies">
+  </iframe>
  </div>
+ <p class="muted">Chart के अंदर उपलब्ध TradingView drawing, indicators, zoom और chart controls का उपयोग करें। Chart refresh होने पर चुना गया Symbol और Timeframe वापस लोड होगा।</p>
 </section>
 
-<!-- INDIA MARKET -->
-<section class="section panel" id="india">
- <h2>🇮🇳 INDIA MARKET • SCALPING TERMINAL</h2>
- <div class="tabs">
-  <button class="active" data-india="NSE">NSE</button>
-  <button data-india="BSE">BSE</button>
-  <button data-india="NIFTY">NIFTY</button>
-  <button data-india="BANKNIFTY">BANKNIFTY</button>
-  <button data-india="FINNIFTY">FINNIFTY</button>
-  <button data-india="SENSEX">SENSEX</button>
-  <button data-india="MCX">MCX</button>
+<!-- INDIA -->
+<section class="panel section" id="india">
+ <h2>🇮🇳 INDIA MARKET SCALPING TERMINAL</h2>
+ <div class="row">
+  <select id="indiaMarket">
+   <option>NSE</option><option>BSE</option><option>NIFTY</option>
+   <option>BANKNIFTY</option><option>FINNIFTY</option><option>SENSEX</option><option>MCX</option>
+  </select>
+  <button class="gold" id="indiaScan">SCAN MARKET</button>
  </div>
- <div class="grid4">
-  <div class="stat"><small>Market Trend</small><strong id="indiaTrend">Waiting</strong></div>
-  <div class="stat"><small>Scalping Signal</small><strong id="indiaSignal">WAIT</strong></div>
-  <div class="stat"><small>Scan Timeframe</small><strong>3m / 5m / 15m</strong></div>
-  <div class="stat"><small>Risk / Trade</small><strong>0.5%</strong></div>
+ <div class="grid4" style="margin:10px 0">
+  <div class="stat"><small>Market Trend</small><strong id="trend">WAITING</strong></div>
+  <div class="stat"><small>Signal</small><strong id="signal">WAIT</strong></div>
+  <div class="stat"><small>Timeframe</small><strong>3m / 5m / 15m</strong></div>
+  <div class="stat"><small>Risk</small><strong>0.5%</strong></div>
  </div>
- <div class="row" style="margin-top:10px">
-  <button class="gold" id="indiaScan">SCAN INDIA MARKET</button>
-  <button data-chart-symbol="NSE:NIFTY">NIFTY CHART</button>
-  <button data-chart-symbol="NSE:BANKNIFTY">BANKNIFTY CHART</button>
- </div>
- <div class="tablewrap" style="margin-top:10px">
+ <div class="tablewrap">
   <table>
-   <thead><tr><th>Symbol</th><th>Last</th><th>Change</th><th>Trend</th><th>Signal</th><th>Entry</th><th>SL</th><th>Target</th></tr></thead>
-   <tbody id="indiaRows"><tr><td colspan="8">Worker API data की प्रतीक्षा है।</td></tr></tbody>
+   <thead><tr><th>Symbol</th><th>Price</th><th>Change</th><th>Trend</th><th>Signal</th><th>Entry</th><th>SL</th><th>Target</th></tr></thead>
+   <tbody id="indiaRows"><tr><td colspan="8">Connect Worker API to load data.</td></tr></tbody>
   </table>
  </div>
 </section>
 
-<!-- DHAN SCANX PATTERNS -->
-<section class="section panel" id="scanx">
- <h2>🔍 DHAN SCANX • PATTERN SCREENER</h2>
- <p class="muted">हर Pattern का अलग VIP बटन। क्लिक करने पर Dhan ScanX खुलेगा।</p>
- <div class="row" style="margin-bottom:12px">
-  <button class="vipbtn vip-gold" onclick="openScanx()">OPEN DHAN SCANX ↗</button>
-  <button class="vipbtn vip-blue" onclick="window.open('https://www.tradingview.com/screener/','_blank','noopener')">TRADINGVIEW SCREENER ↗</button>
+<!-- SCREENER AND PATTERNS -->
+<section class="panel section" id="scanx">
+ <h2>🔍 ADVANCED SCREENER & PATTERN CENTRE</h2>
+ <div class="grid2">
+  <a class="stat" href="https://www.tradingview.com/screener/" target="_blank" rel="noopener">📊 <strong>TradingView Stock Screener ↗</strong></a>
+  <a class="stat" href="https://www.tradingview.com/crypto-coins-screener/" target="_blank" rel="noopener">₿ <strong>Crypto Screener ↗</strong></a>
+  <a class="stat" href="https://www.tradingview.com/markets/stocks-india/market-movers-all-stocks/" target="_blank" rel="noopener">🇮🇳 <strong>Indian Stocks Screener ↗</strong></a>
+  <a class="stat" href="https://dhan.co/" target="_blank" rel="noopener"> <strong>Dhan Official ↗</strong></a>
  </div>
  <h3>CANDLESTICK PATTERNS</h3>
- <div class="pattern-grid" id="patternList"></div>
- <h3 style="margin-top:17px">CHART STRUCTURE & SMC PATTERNS</h3>
- <div class="pattern-grid" id="smcPatterns"></div>
- <p class="notice" style="margin-top:12px">ये Pattern shortcuts हैं। Dhan ScanX में संबंधित scanner आपको स्वयं चुनना होगा। ये बटन स्वतः pattern detection नहीं करते।</p>
+ <div class="patterns" id="patternList"></div>
+ <h3>SMC & CHART STRUCTURE</h3>
+ <div class="patterns" id="smcList"></div>
+ <p class="muted">Pattern बटन संबंधित chart/screener resources खोलते हैं। वास्तविक automatic detection के लिए अलग market-data और pattern-analysis API जरूरी है।</p>
 </section>
 
 <!-- ORDERS -->
-<section class="section panel" id="orders">
- <h2>📋 ORDER BOOK • POSITIONS</h2>
- <div class="tabs">
-  <button class="active" data-order-tab="open">Open Orders</button>
-  <button data-order-tab="history">Order History</button>
-  <button data-order-tab="pending">Pending Orders</button>
+<section class="panel section" id="orders">
+ <h2>📋 PAPER ORDER BOOK</h2>
+ <div class="row">
+  <button data-tab="OPEN" class="gold">OPEN</button>
+  <button data-tab="CLOSED">HISTORY</button>
  </div>
- <div class="tablewrap">
+ <div class="tablewrap" style="margin-top:10px">
   <table>
    <thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>SL</th><th>Target</th><th>Status</th><th>Action</th></tr></thead>
    <tbody id="orderRows"></tbody>
   </table>
  </div>
- <p class="muted">सभी orders local paper ledger में हैं।</p>
 </section>
 
 <!-- STRATEGIES -->
-<section class="section panel" id="strategies">
- <h2>🤖 STRATEGY • ALGO • BOT STUDIO</h2>
- <p class="muted">हर Strategy के लिए अलग 3D बटन।</p>
- <div class="pattern-grid" id="strategyCards"></div>
- <h3 style="margin-top:17px">BOT CONTROL CENTRE</h3>
+<section class="panel section" id="strategies">
+ <h2>🤖 STRATEGY & ALGO STUDIO</h2>
+ <div class="grid3" id="strategyCards"></div>
+ <h3>BOT CONTROL</h3>
  <div class="grid3">
-  <div class="stat"><small>Bot Mode</small><strong>Paper Simulation</strong><button class="smallbtn green" data-bot="start">START SIMULATION</button></div>
-  <div class="stat"><small>Risk Preset</small><strong>0.5% Conservative</strong><button class="smallbtn blue" data-bot="risk">VIEW RISK</button></div>
-  <div class="stat"><small>Execution</small><strong class="down">Live Disabled</strong><button class="smallbtn" data-bot="status">BOT STATUS</button></div>
- </div>
- <h3 style="margin-top:15px">SUBSCRIPTION & SERVICES</h3>
- <div class="linkgrid">
-  <a href="https://dhan.co/" target="_blank" rel="noopener">Dhan Services ↗</a>
-  <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">TradingView Plans ↗</a>
-  <a href="https://www.delta.exchange/" target="_blank" rel="noopener">Delta Exchange ↗</a>
+  <div class="stat"><small>Mode</small><strong>Paper Simulation</strong><button id="startBot" class="green">START</button></div>
+  <div class="stat"><small>Risk</small><strong>0.5%</strong><button id="riskBot" class="blue">RISK INFO</button></div>
+  <div class="stat"><small>Live Execution</small><strong class="down">DISABLED</strong><button id="statusBot">STATUS</button></div>
  </div>
 </section>
 
 <!-- WATCHLIST -->
-<section class="section panel" id="watchlist">
+<section class="panel section" id="watchlist">
  <h2>⭐ WATCHLIST MANAGER</h2>
  <div class="row">
-  <input id="watchInput" placeholder="Symbol जैसे NSE:RELIANCE / DELTAIN:BTCUSD.P">
-  <button class="gold" id="addWatch">ADD SYMBOL</button>
+  <input id="watchInput" placeholder="NSE:RELIANCE / DELTAIN:BTCUSD.P">
+  <button class="gold" id="addWatch">ADD</button>
  </div>
- <div class="grid3" id="watchRows" style="margin-top:10px"></div>
+ <div class="grid3" id="watchRows" style="margin-top:12px"></div>
 </section>
 
-<!-- MUTUAL FUNDS -->
-<section class="section panel" id="funds">
+<!-- FUNDS -->
+<section class="panel section" id="funds">
  <h2>📊 MUTUAL FUNDS DISCOVERY</h2>
- <div class="tabs">
-  <button class="active" data-fund="All">All</button>
-  <button data-fund="Large Cap">Large Cap</button>
-  <button data-fund="Mid Cap">Mid Cap</button>
-  <button data-fund="Small Cap">Small Cap</button>
-  <button data-fund="Index">Index</button>
-  <button data-fund="Flexi Cap">Flexi Cap</button>
+ <div class="row" id="fundTabs">
+  <button data-fund="All" class="gold">ALL</button>
+  <button data-fund="Large Cap">LARGE</button>
+  <button data-fund="Mid Cap">MID</button>
+  <button data-fund="Small Cap">SMALL</button>
+  <button data-fund="Index">INDEX</button>
+  <button data-fund="Flexi Cap">FLEXI</button>
  </div>
- <div class="grid3" id="fundRows"></div>
- <p class="muted">NAV, expense ratio और riskometer AMC/AMFI से जांचें।</p>
+ <div class="grid3" id="fundRows" style="margin-top:12px"></div>
+ <p class="muted">NAV और returns निवेश से पहले AMFI/AMC से सत्यापित करें।</p>
 </section>
 
-<!-- ACCOUNT - HIDDEN BY DEFAULT -->
-<section class="section panel hidden" id="account">
+<!-- ACCOUNT HIDDEN UNTIL BUTTON -->
+<section class="panel hidden" id="account">
  <div class="row">
-  <h2 style="flex:1">👤 MY ACCOUNT MANAGEMENT</h2>
-  <button class="red smallbtn" id="hideAccount">CLOSE ✕</button>
+  <h2 style="flex:1">👤 MY ACCOUNT & PROFILE SETTINGS</h2>
+  <button class="red" id="closeAccount">CLOSE ✕</button>
  </div>
  <div class="grid2">
-  <div class="field"><label>Client Name</label><input id="clientName" placeholder="Your name"></div>
-  <div class="field"><label>Client ID</label><input id="clientId" placeholder="Optional client ID"></div>
+  <div class="field"><label>Client Name</label><input id="clientName"></div>
+  <div class="field"><label>Client ID (Optional)</label><input id="clientId"></div>
   <div class="field"><label>KYC Status</label><select id="kyc"><option>Not connected</option><option>Pending</option><option>Verified</option></select></div>
   <div class="field"><label>Nomination</label><select id="nominee"><option>Not updated</option><option>Updated</option><option>Not applicable</option></select></div>
-  <div class="field"><label>Banking status</label><select id="banking"><option>Not connected</option><option>Verified</option><option>Pending</option></select></div>
-  <div class="field"><label>API Connection</label><select id="auth"><option>Worker proxy</option><option>Not connected</option></select></div>
  </div>
  <button class="gold" id="saveProfile">SAVE PROFILE</button>
- <p class="notice" style="margin-top:10px">यह केवल browser में profile notes रखता है। PAN, Aadhaar, OTP, password, API secret या बैंक खाता नंबर यहां न डालें।</p>
- <div class="linkgrid">
+ <div class="linkgrid" style="margin-top:12px">
   <a href="https://web.dhan.co/" target="_blank" rel="noopener">Dhan Login ↗</a>
   <a href="https://dhan.co/" target="_blank" rel="noopener">Dhan Account ↗</a>
-  <a href="https://www.delta.exchange/" target="_blank" rel="noopener">Delta Account ↗</a>
+  <a href="https://www.delta.exchange/" target="_blank" rel="noopener">Delta Exchange ↗</a>
  </div>
-</section>
-
-<!-- SETTINGS -->
-<section class="section panel" id="settings">
- <h2>⚙ VIP SETTINGS • CLOUD WORKER</h2>
+ <hr style="border-color:#344963;margin:18px 0">
+ <h2>⚙ ACCOUNT SETTINGS & WORKER</h2>
  <div class="grid2">
-  <div class="field"><label>Cloudflare Worker API Base URL</label><input id="apiBase"></div>
-  <div class="field"><label>Auto refresh</label>
-   <select id="refreshRate">
-    <option value="60000">1 minute</option>
-    <option value="30000">30 seconds</option>
-    <option value="300000">5 minutes</option>
-   </select>
+  <div class="field"><label>Cloudflare Worker API</label><input id="apiBase"></div>
+  <div class="field"><label>Auto Refresh</label>
+   <select id="refreshRate"><option value="60000">1 Minute</option><option value="30000">30 Seconds</option><option value="300000">5 Minutes</option></select>
   </div>
-  <div class="field"><label>Paper Capital (₹)</label><input id="capital" type="number" value="100000"></div>
-  <div class="field"><label>Risk per trade (%)</label><input id="risk" type="number" value="0.5" step="0.1"></div>
+  <div class="field"><label>Paper Capital ₹</label><input id="capital" type="number"></div>
+  <div class="field"><label>Risk %</label><input id="risk" type="number" step=".1"></div>
  </div>
  <div class="row">
-  <label><input type="checkbox" id="soundToggle" checked style="width:auto"> Sound alerts ON</label>
-  <label><input type="checkbox" id="confirmToggle" checked style="width:auto"> Order confirmation ON</label>
+  <label><input type="checkbox" id="soundToggle" style="width:auto"> Sound Alerts</label>
+  <label><input type="checkbox" id="confirmToggle" style="width:auto"> Order Confirmation</label>
  </div>
  <div class="row">
   <button class="gold" id="saveSettings">SAVE SETTINGS</button>
-  <button class="blue" id="testWorker">TEST WORKER API</button>
-  <button class="red" id="reset">RESET LOCAL DATA</button>
+  <button class="blue" id="testWorker">TEST WORKER</button>
+  <button class="red" id="reset">RESET DATA</button>
  </div>
- <p class="notice">Dhan API token और Exchange secrets HTML में न रखें। Cloudflare Worker के server-side secrets में ही रखें। Live trading disabled है।</p>
- <p class="muted">Optional endpoints: /api/market-status, /api/screener, /api/indicators, /api/patterns, /api/candles, /api/backtest</p>
+ <p class="muted">API secrets, passwords, OTP, PAN और Aadhaar HTML या browser storage में न रखें। Live broker execution इस version में बंद है।</p>
 </section>
 
-<div class="footer">
- SURYA QUANT NEXUS VIP • Paper Trading Terminal • Market data depends on connected providers • Trading involves risk.
-</div>
-
+<div class="footer">SURYA QUANT NEXUS VIP • PAPER TRADING • MARKET DATA SUBJECT TO PROVIDER AVAILABILITY</div>
 </main>
 </div>
 </div>
 
-<!-- ACCOUNT POPUP -->
-<div class="modal" id="profileModal">
- <div class="modalbox">
-  <div class="row">
-   <h2 style="flex:1">👤 MY ACCOUNT</h2>
-   <button id="closeModal">✕</button>
-  </div>
-  <p class="muted">Account details और settings यहां से खोलें।</p>
-  <button class="sidebtn gold" data-account-open="account">PROFILE / CLIENT ID</button>
-  <button class="sidebtn blue" data-account-open="account">KYC & NOMINATION</button>
-  <button class="sidebtn purple" data-account-open="account">BANKING DETAILS</button>
-  <button class="sidebtn cyan" data-account-open="settings">AUTHENTICATION / API</button>
-  <button class="sidebtn" data-account-open="orders">ORDERS / POSITIONS</button>
- </div>
-</div>
+<div id="toast"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const KEY="sqn_vip_broker_v5";
+const KEY="SQN_VIP_V6";
 
 const defaults={
  api:"https://surya-quant-nexus-api.baghelsurya96691.workers.dev",
- sound:true,confirm:true,capital:100000,risk:.5,
- refresh:60000,trades:[],
- watch:["NSE:NIFTY","NSE:BANKNIFTY","DELTAIN:BTCUSD.P","DELTAIN:ETHUSD.P"],
- profile:{}
+ sound:true,confirm:false,capital:100000,risk:.5,
+ refresh:60000,
+ watch:["DELTAIN:BTCUSD.P","DELTAIN:ETHUSD.P","NSE:NIFTY","NSE:BANKNIFTY"],
+ trades:[],profile:{}
 };
 
-function read(){
- try{return JSON.parse(localStorage.getItem(KEY)||"{}")}
- catch(e){return {}}
-}
-let S={...defaults,...read()};
-S.profile=S.profile||{};
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let S={...defaults,...saved};
 S.watch=Array.isArray(S.watch)?S.watch:defaults.watch;
 S.trades=Array.isArray(S.trades)?S.trades:[];
+S.profile=S.profile||{};
 
-function save(){
- localStorage.setItem(KEY,JSON.stringify(S));
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>t.style.display="none",2600);
 }
-function esc(x){
- return String(x??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function money(n){
- return "₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2});
-}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(v){return "₹"+(Number(v)||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
 function beep(){
  if(!S.sound)return;
  try{
-  let C=window.AudioContext||window.webkitAudioContext;
-  let c=new C(),o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);
-  o.frequency.value=720;g.gain.value=.05;
-  o.start();o.stop(c.currentTime+.16);
+  const C=window.AudioContext||window.webkitAudioContext;
+  const c=new C(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.frequency.value=720;
+  g.gain.value=.04;o.start();o.stop(c.currentTime+.15);
  }catch(e){}
 }
+
+/* NAVIGATION */
+document.querySelectorAll("[data-go]").forEach(b=>{
+ b.onclick=()=>go(b.dataset.go);
+});
 function go(id){
  const el=$(id);
  if(!el)return;
  if(id==="account")el.classList.remove("hidden");
  el.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function openScanx(){
- window.open("https://scanx.dhan.co/","_blank","noopener");
-}
 
-/* NAVIGATION */
-document.querySelectorAll("[data-target]").forEach(b=>{
- b.addEventListener("click",()=>go(b.dataset.target));
-});
-
-$("accountOpen").onclick=$("profileBtn").onclick=()=>{
- $("profileModal").classList.add("show");
+/* ACCOUNT ONLY ON BUTTON */
+$("accountOpen").onclick=()=>{
+ $("account").classList.remove("hidden");
+ go("account");
 };
-$("closeModal").onclick=()=>{
- $("profileModal").classList.remove("show");
-};
-$("hideAccount").onclick=()=>{
+$("closeAccount").onclick=()=>{
  $("account").classList.add("hidden");
 };
 
-document.querySelectorAll("[data-account-open]").forEach(b=>{
- b.onclick=()=>{
-  $("profileModal").classList.remove("show");
-  go(b.dataset.accountOpen);
- };
-});
-
 /* CLOCK */
-function updateClock(){
+function clock(){
  $("clock").textContent=new Date().toLocaleString("en-IN");
 }
-updateClock();
-setInterval(updateClock,1000);
+clock();setInterval(clock,1000);
 
-/* SINGLE CHART */
+/* CHART - RESTORE SAVED SYMBOL AND TIMEFRAME */
+const CHART_SYMBOL="sqn_chart_symbol_v6";
+const CHART_TF="sqn_chart_tf_v6";
+
+const validSymbols=[...$("mainMarket").options].map(o=>o.value);
+const validTF=[...$("tf").options].map(o=>o.value);
+
+let currentSymbol=localStorage.getItem(CHART_SYMBOL)||"DELTAIN:BTCUSD.P";
+let currentTF=localStorage.getItem(CHART_TF)||"15";
+
+if(!validSymbols.includes(currentSymbol))currentSymbol="DELTAIN:BTCUSD.P";
+if(!validTF.includes(currentTF))currentTF="15";
+
+$("mainMarket").value=currentSymbol;
+$("tf").value=currentTF;
+
 function chartUrl(symbol,tf){
- return "https://s.tradingview.com/widgetembed/?symbol="+
- encodeURIComponent(symbol)+
+ return "https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+
  "&interval="+encodeURIComponent(tf)+
  "&theme=dark&style=1&timezone=Asia%2FKolkata"+
  "&hidesidetoolbar=0&symboledit=1&withdateranges=1"+
- "&saveimage=1&studies=RSI%40tv-basicstudies%1FMACD%40tv-basicstudies";
+ "&saveimage=1&hideideas=1&studies=RSI%40tv-basicstudies%1FMACD%40tv-basicstudies";
 }
 
-function loadMain(){
- let sym=$("mainMarket").value;
- let tf=$("tf").value;
- $("mainChart").src=chartUrl(sym,tf);
- $("quickSymbol").value=sym;
- localStorage.setItem("sqn_chart_symbol",sym);
- localStorage.setItem("sqn_chart_tf",tf);
-}
-$("loadMain").onclick=loadMain;
+function loadChart(force=false){
+ const symbol=$("mainMarket").value;
+ const tf=$("tf").value;
+ if(!force&&symbol===currentSymbol&&tf===currentTF)return;
 
-document.querySelectorAll("[data-tf]").forEach(b=>{
+ currentSymbol=symbol;currentTF=tf;
+ localStorage.setItem(CHART_SYMBOL,symbol);
+ localStorage.setItem(CHART_TF,tf);
+ $("mainChart").src=chartUrl(symbol,tf);
+ toast("Chart updated: "+symbol+" • "+tf);
+}
+$("loadChart").onclick=()=>loadChart(true);
+$("mainMarket").onchange=()=>loadChart(true);
+$("tf").onchange=()=>loadChart(true);
+
+document.querySelectorAll("[data-symbol]").forEach(b=>{
  b.onclick=()=>{
-  $("tf").value=b.dataset.tf;
-  loadMain();
+  const s=b.dataset.symbol;
+  let op=[...$("mainMarket").options].find(o=>o.value===s);
+  if(!op){
+   op=document.createElement("option");
+   op.value=s;op.textContent=s;
+   $("mainMarket").appendChild(op);
+  }
+  $("mainMarket").value=s;
+  loadChart(true);go("chart");
  };
 });
 
-document.querySelectorAll("[data-chart-symbol]").forEach(b=>{
- b.onclick=()=>{
-  $("mainMarket").value=b.dataset.chartSymbol;
-  loadMain();
-  go("chart");
- };
-});
-
-try{
- const savedSymbol=localStorage.getItem("sqn_chart_symbol");
- const savedTf=localStorage.getItem("sqn_chart_tf");
- if(savedSymbol&&[...$("mainMarket").options].some(o=>o.value===savedSymbol)){
-  $("mainMarket").value=savedSymbol;
- }
- if(savedTf&&[...$("tf").options].some(o=>o.value===savedTf)){
-  $("tf").value=savedTf;
- }
-}catch(e){}
-loadMain();
-
-/* PATTERN BUTTONS */
-const colors=["vip-green","vip-red","vip-gold","vip-blue","vip-purple","vip-cyan"];
-
+/* PATTERNS */
 const patterns=[
-"Bullish Engulfing","Bearish Engulfing",
-"Hammer","Shooting Star","Doji",
-"Morning Star","Evening Star",
-"Three White Soldiers","Three Black Crows",
-"Harami","Piercing Line","Dark Cloud Cover",
-"Inside Bar","Outside Bar",
-"Double Top","Double Bottom",
-"Head & Shoulders","Inverse H&S",
-"Ascending Triangle","Descending Triangle",
-"Symmetrical Triangle","Bull Flag","Bear Flag",
-"Cup & Handle","Rising Wedge","Falling Wedge"
+"Bullish Engulfing","Bearish Engulfing","Hammer","Shooting Star",
+"Doji","Morning Star","Evening Star","Three White Soldiers",
+"Three Black Crows","Harami","Piercing Line","Dark Cloud Cover",
+"Inside Bar","Outside Bar","Double Top","Double Bottom",
+"Head & Shoulders","Inverse H&S","Ascending Triangle",
+"Descending Triangle","Bull Flag","Bear Flag","Cup & Handle",
+"Rising Wedge","Falling Wedge"
 ];
-
-const smcPatterns=[
-"BOS","CHoCH","MSS",
-"Liquidity Sweep","Order Block","Fair Value Gap"
-];
-
-function renderPatternButtons(id,list){
- $(id).innerHTML=list.map((p,i)=>`
- <button class="vipbtn ${colors[i%colors.length]}"
- data-pattern="${esc(p)}">${esc(p)} ↗</button>
- `).join("");
+const smc=["BOS","CHoCH","MSS","Liquidity Sweep","Order Block","Fair Value Gap"];
+function patternButtons(id,arr){
+ $(id).innerHTML=arr.map((x,i)=>`<button class="vip ${["green","red","gold","blue","purple","cyan"][i%6]}" data-pattern="${esc(x)}">${esc(x)}</button>`).join("");
 }
-renderPatternButtons("patternList",patterns);
-renderPatternButtons("smcPatterns",smcPatterns);
+patternButtons("patternList",patterns);
+patternButtons("smcList",smc);
 
 document.querySelectorAll("[data-pattern]").forEach(b=>{
- b.onclick=openScanx;
+ b.onclick=()=>{
+  window.open("https://www.tradingview.com/screener/","_blank","noopener");
+ };
 });
 
 /* STRATEGIES */
 const strategies=[
-"EMA 20/50/200 Trend",
-"RSI + MACD Momentum",
-"VWAP + Volume Breakout",
-"ICT / SMC BOS-CHoCH",
-"Liquidity Sweep + FVG",
-"Heikin Ashi Reversal",
-"Opening Range Breakout",
-"ADX Trend Filter",
-"Supertrend + ATR Trail"
+"EMA 20/50/200 Trend","RSI + MACD Momentum",
+"VWAP + Volume Breakout","ICT / SMC BOS-CHoCH",
+"Liquidity Sweep + FVG","Heikin Ashi Reversal",
+"Opening Range Breakout","ADX Trend Filter","Supertrend + ATR Trail"
 ];
-
-$("strategyCards").innerHTML=strategies.map((s,i)=>`
- <button class="vipbtn ${colors[i%colors.length]}"
- data-strategy="${esc(s)}">${esc(s)} ↗</button>
-`).join("");
-
+$("strategyCards").innerHTML=strategies.map((x,i)=>
+ `<button class="vip ${["green","red","gold","blue","purple","cyan"][i%6]}" data-strategy="${esc(x)}">${esc(x)}</button>`
+).join("");
 document.querySelectorAll("[data-strategy]").forEach(b=>{
- b.onclick=openScanx;
+ b.onclick=()=>toast(b.dataset.strategy+" selected. Strategy engine/API required for live signals.");
 });
 
 /* WATCHLIST */
@@ -664,136 +561,76 @@ function renderWatch(){
  $("watchRows").innerHTML=S.watch.map((s,i)=>`
  <div class="stat">
   <strong>${esc(s)}</strong>
-  <div class="row" style="margin-top:7px">
-   <button class="smallbtn blue" data-wchart="${esc(s)}">CHART</button>
-   <button class="smallbtn red" data-wdel="${i}">REMOVE</button>
+  <div class="row" style="margin-top:8px">
+   <button data-wchart="${esc(s)}" class="blue">CHART</button>
+   <button data-wdel="${i}" class="red">REMOVE</button>
   </div>
- </div>
- `).join("");
+ </div>`).join("");
 
- $("watchMini").innerHTML=S.watch.slice(0,5).map(s=>
-  `<div style="padding:5px;border-bottom:1px solid #2c3d57">${esc(s)}</div>`
- ).join("");
-
- document.querySelectorAll("[data-wdel]").forEach(b=>{
-  b.onclick=()=>{
-   S.watch.splice(+b.dataset.wdel,1);
-   save();renderWatch();
-  };
- });
+ $("watchMini").innerHTML=S.watch.slice(0,5).map(s=>`<div>${esc(s)}</div>`).join("");
 
  document.querySelectorAll("[data-wchart]").forEach(b=>{
   b.onclick=()=>{
    let s=b.dataset.wchart;
-   if(![...$("mainMarket").options].some(o=>o.value===s)){
-    let op=document.createElement("option");
-    op.value=s;op.textContent=s;
-    $("mainMarket").appendChild(op);
+   let op=[...$("mainMarket").options].find(o=>o.value===s);
+   if(!op){
+    op=document.createElement("option");
+    op.value=s;op.textContent=s;$("mainMarket").appendChild(op);
    }
-   $("mainMarket").value=s;
-   loadMain();go("chart");
+   $("mainMarket").value=s;loadChart(true);go("chart");
+  };
+ });
+ document.querySelectorAll("[data-wdel]").forEach(b=>{
+  b.onclick=()=>{
+   S.watch.splice(+b.dataset.wdel,1);save();renderWatch();
   };
  });
 }
 $("addWatch").onclick=()=>{
- let s=$("watchInput").value.trim().toUpperCase();
- if(s&&!S.watch.includes(s)){
-  S.watch.push(s);save();renderWatch();
-  $("watchInput").value="";
- }
+ const s=$("watchInput").value.trim().toUpperCase();
+ if(!s)return;
+ if(S.watch.includes(s))return toast("Symbol already exists");
+ S.watch.push(s);save();renderWatch();$("watchInput").value="";
+ toast("Watchlist updated");
 };
 
 /* PAPER ORDERS */
-function place(side){
- let symbol=$("quickSymbol").value.trim();
- let entry=+$("quickPrice").value;
- let sl=+$("quickSL").value;
- let tp=+$("quickTP").value;
- let qty=Math.floor(+$("quickQty").value);
-
- if(!symbol||entry<=0||sl<=0||tp<=0||qty<1){
-  alert("Symbol, Entry, SL, Target और Quantity सही भरें।");
-  return;
- }
- if(side==="BUY"?(sl>=entry||tp<=entry):(sl<=entry||tp>=entry)){
-  alert("BUY/SELL के अनुसार SL और Target सही रखें।");
-  return;
- }
-
- let risk=Math.abs(entry-sl)*qty;
- let limit=(+$("capital").value||S.capital)*(+$("risk").value||S.risk)/100;
-
- if(risk>limit){
-  alert("Trade risk "+money(risk)+" आपके risk budget "+money(limit)+" से अधिक है।");
-  return;
- }
-
- if(S.confirm&&!confirm(side+" PAPER ORDER: "+symbol+" @ "+entry+" ?"))return;
-
- S.trades.unshift({
-  time:Date.now(),symbol,side,entry,sl,tp,qty,
-  status:"OPEN",kind:"PAPER"
- });
- save();renderOrders();beep();
- alert("Paper order दर्ज हुआ। कोई broker order नहीं भेजा गया।");
-}
-$("quickBuy").onclick=()=>place("BUY");
-$("quickSell").onclick=()=>place("SELL");
-
-let orderTab="open";
+let orderTab="OPEN";
 function renderOrders(){
- let a=S.trades.filter(t=>
-  orderTab==="history"?t.status==="CLOSED":
-  orderTab==="pending"?t.status==="PENDING":
-  t.status==="OPEN"
- );
-
- $("orderRows").innerHTML=a.length?a.map(t=>`
- <tr>
+ const a=S.trades.filter(t=>t.status===orderTab);
+ $("orderRows").innerHTML=a.length?a.map(t=>{
+  const i=S.trades.indexOf(t);
+  return `<tr>
   <td>${esc(new Date(t.time).toLocaleString("en-IN"))}</td>
   <td>${esc(t.symbol)}</td>
-  <td><span class="badge ${t.side.toLowerCase()}">${t.side}</span></td>
-  <td>${t.qty}</td>
-  <td>${money(t.entry)}</td>
-  <td>${money(t.sl)}</td>
-  <td>${money(t.tp)}</td>
-  <td>${t.status}</td>
-  <td>${t.status==="OPEN"?`<button class="smallbtn red" data-close="${S.trades.indexOf(t)}">CLOSE</button>`:"—"}</td>
- </tr>
- `).join(""):`<tr><td colspan="9">इस tab में कोई paper order नहीं है।</td></tr>`;
+  <td>${t.side}</td><td>${t.qty}</td>
+  <td>${money(t.entry)}</td><td>${money(t.sl)}</td>
+  <td>${money(t.tp)}</td><td>${t.status}</td>
+  <td>${t.status==="OPEN"?`<button class="red" data-close="${i}">CLOSE</button>`:"—"}</td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="9">No ${orderTab} paper orders.</td></tr>`;
 
  document.querySelectorAll("[data-close]").forEach(b=>{
   b.onclick=()=>{
-   let t=S.trades[+b.dataset.close];
-   let x=prompt("Exit price दर्ज करें");
+   const t=S.trades[+b.dataset.close];
+   const x=prompt("Exit price दर्ज करें");
    if(x===null||!Number.isFinite(+x)||+x<=0)return;
    t.exit=+x;
    t.pnl=(t.side==="BUY"?t.exit-t.entry:t.entry-t.exit)*t.qty;
    t.status="CLOSED";t.closed=Date.now();
-   save();renderOrders();
+   save();renderOrders();toast("Paper position closed");
   };
  });
 }
-document.querySelectorAll("[data-order-tab]").forEach(b=>{
+document.querySelectorAll("[data-tab]").forEach(b=>{
  b.onclick=()=>{
-  orderTab=b.dataset.orderTab;
-  document.querySelectorAll("[data-order-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  orderTab=b.dataset.tab;
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("gold",x===b));
   renderOrders();
  };
 });
 
-/* INDIA SCREENER */
-let indiaMarket="NSE";
-document.querySelectorAll("[data-india]").forEach(b=>{
- b.onclick=()=>{
-  indiaMarket=b.dataset.india;
-  document.querySelectorAll("[data-india]").forEach(x=>x.classList.toggle("active",x===b));
-  $("indiaTrend").textContent=indiaMarket+" selected";
-  $("indiaSignal").textContent="WAIT";
- };
-});
-
-/* FUNDS */
+/* MUTUAL FUNDS */
 const funds=[
 ["Quant Small Cap Fund","Small Cap"],
 ["SBI Small Cap Fund","Small Cap"],
@@ -809,175 +646,126 @@ const funds=[
 ["HDFC Flexi Cap","Flexi Cap"]
 ];
 let fundFilter="All";
-
 function renderFunds(){
- $("fundRows").innerHTML=funds.filter(f=>
-  fundFilter==="All"||f[1]===fundFilter
- ).map(f=>`
- <div class="stat">
-  <strong style="font-size:13px">${esc(f[0])}</strong>
-  <small>${esc(f[1])}</small>
-  <a style="display:block;margin-top:7px;font-size:11px"
-  href="https://www.amfiindia.com/" target="_blank" rel="noopener">Check official NAV ↗</a>
- </div>
- `).join("");
+ $("fundRows").innerHTML=funds.filter(f=>fundFilter==="All"||f[1]===fundFilter)
+ .map(f=>`<div class="stat"><strong>${esc(f[0])}</strong><small>${esc(f[1])}</small><a style="display:block;margin-top:8px" href="https://www.amfiindia.com/" target="_blank" rel="noopener">Official NAV ↗</a></div>`).join("");
 }
 document.querySelectorAll("[data-fund]").forEach(b=>{
  b.onclick=()=>{
-  fundFilter=b.dataset.fund;
-  document.querySelectorAll("[data-fund]").forEach(x=>x.classList.toggle("active",x===b));
-  renderFunds();
+  fundFilter=b.dataset.fund;renderFunds();go("funds");
  };
 });
 
-/* ACCOUNT PROFILE */
-$("saveProfile").onclick=()=>{
- S.profile={
-  name:$("clientName").value,
-  clientId:$("clientId").value,
-  kyc:$("kyc").value,
-  nominee:$("nominee").value,
-  banking:$("banking").value,
-  auth:$("auth").value
- };
- save();
- alert("Profile saved locally.");
-};
-
-/* SOUND */
-$("sound").onclick=()=>{
- S.sound=!S.sound;
- $("sound").textContent=S.sound?"🔔 SOUND ON":"🔕 SOUND OFF";
- $("soundToggle").checked=S.sound;
- save();
- if(S.sound)beep();
-};
-
 /* WORKER API */
-function api(path,opts={}){
- return fetch(($("apiBase").value||S.api).replace(/\/+$/,"")+path,{
-  ...opts,
-  headers:{"Content-Type":"application/json",...(opts.headers||{})}
- }).then(r=>{
+function api(path){
+ const base=$("apiBase").value.trim().replace(/\/+$/,"");
+ return fetch(base+path,{headers:{"Accept":"application/json"}}).then(r=>{
   if(!r.ok)throw Error("HTTP "+r.status);
   return r.json();
  });
 }
-
-$("testWorker").onclick=async()=>{
- try{
-  await api("/api/market-status");
-  $("connection").textContent="WORKER: CONNECTED";
-  alert("Worker API connected.");
- }catch(e){
-  $("connection").textContent="WORKER: OFFLINE";
-  alert("Worker endpoint unavailable: "+e.message);
- }
-};
-
 async function refresh(){
  try{
-  let r=await api("/api/market-status");
-  let arr=r.markets||r.data||[];
+  const r=await api("/api/market-status");
+  const arr=r.markets||r.data||[];
   $("connection").textContent="WORKER: CONNECTED";
-
   if(Array.isArray(arr)&&arr.length){
-   $("ticker").innerHTML=arr.slice(0,10).map(x=>`
-    <div class="tick">
-     <b>${esc(x.symbol||x.market)}</b>
-     <small>${money(x.price)}
-      <span class="${x.change>=0?"up":"down"}">${Number(x.change||0).toFixed(2)}%</span>
-     </small>
-    </div>
+   $("ticker").innerHTML=arr.map(x=>`
+    <div class="tick"><b>${esc(x.symbol||x.market)}</b>
+    <small>${money(x.price)} <span class="${Number(x.change)>=0?"up":"down"}">${Number(x.change||0).toFixed(2)}%</span></small></div>
    `).join("");
   }
- }catch(e){
-  $("connection").textContent="WORKER: OFFLINE";
- }
+ }catch(e){$("connection").textContent="WORKER: OFFLINE";}
 }
 
 $("indiaScan").onclick=async()=>{
  try{
-  let r=await api("/api/screener?market="+encodeURIComponent(indiaMarket));
-  let arr=r.results||r.data||[];
+  const r=await api("/api/screener?market="+encodeURIComponent($("indiaMarket").value));
+  const arr=r.results||r.data||[];
   $("indiaRows").innerHTML=arr.map(x=>`
-   <tr>
-    <td>${esc(x.symbol)}</td>
-    <td>${money(x.price)}</td>
-    <td>${Number(x.change||0).toFixed(2)}%</td>
-    <td>${esc(x.trend||"—")}</td>
-    <td>${esc(x.signal||"WAIT")}</td>
-    <td>${money(x.entry)}</td>
-    <td>${money(x.sl)}</td>
-    <td>${money(x.target)}</td>
-   </tr>
-  `).join("")||'<tr><td colspan="8">No data from Worker endpoint</td></tr>';
- }catch(e){
-  alert("India screener API unavailable: "+e.message);
- }
+   <tr><td>${esc(x.symbol)}</td><td>${money(x.price)}</td>
+   <td>${Number(x.change||0).toFixed(2)}%</td>
+   <td>${esc(x.trend||"—")}</td><td>${esc(x.signal||"WAIT")}</td>
+   <td>${money(x.entry)}</td><td>${money(x.sl)}</td><td>${money(x.target)}</td></tr>
+  `).join("")||'<tr><td colspan="8">No data available</td></tr>';
+ }catch(e){toast("Screener API unavailable: "+e.message);}
 };
 
-/* BOT CONTROLS */
-document.querySelectorAll("[data-bot]").forEach(b=>{
- b.onclick=()=>{
-  let t=b.dataset.bot;
-  alert(t==="start"?
-   "Paper simulation UI ready. Actual automated execution requires a tested strategy engine.":
-   t==="risk"?
-   "Risk per trade default: 0.5%.":
-   "Live bot execution is disabled."
-  );
- };
-});
+/* BOT */
+$("startBot").onclick=()=>toast("Paper simulation selected. Real strategy engine अभी connected नहीं है।");
+$("riskBot").onclick=()=>toast("Risk per trade: "+S.risk+"%");
+$("statusBot").onclick=()=>toast("Live execution disabled");
+
+/* PROFILE */
+$("saveProfile").onclick=()=>{
+ S.profile={name:$("clientName").value,clientId:$("clientId").value,kyc:$("kyc").value,nominee:$("nominee").value};
+ save();toast("Profile saved locally");
+};
+
+/* SOUND */
+$("soundBtn").onclick=()=>{
+ S.sound=!S.sound;
+ $("soundToggle").checked=S.sound;
+ $("soundBtn").textContent=S.sound?"🔔 SOUND ON":"🔕 SOUND OFF";
+ save();if(S.sound)beep();
+};
 
 /* SETTINGS */
+function restoreSettings(){
+ $("apiBase").value=S.api;
+ $("refreshRate").value=S.refresh;
+ $("capital").value=S.capital;
+ $("risk").value=S.risk;
+ $("soundToggle").checked=S.sound;
+ $("confirmToggle").checked=S.confirm;
+ $("soundBtn").textContent=S.sound?"🔔 SOUND ON":"🔕 SOUND OFF";
+ if(S.profile.name){
+  $("clientName").value=S.profile.name;
+  $("clientId").value=S.profile.clientId||"";
+  $("kyc").value=S.profile.kyc||"Not connected";
+  $("nominee").value=S.profile.nominee||"Not updated";
+ }
+}
 $("saveSettings").onclick=()=>{
  S.api=$("apiBase").value.trim();
- S.refresh=+$("refreshRate").value;
+ S.refresh=Math.max(30000,+$("refreshRate").value);
  S.capital=+$("capital").value;
  S.risk=+$("risk").value;
  S.sound=$("soundToggle").checked;
  S.confirm=$("confirmToggle").checked;
  save();
- alert("VIP settings saved.");
+ clearInterval(refreshTimer);
+ refreshTimer=setInterval(refresh,S.refresh);
+ $("soundBtn").textContent=S.sound?"🔔 SOUND ON":"🔕 SOUND OFF";
+ toast("Settings saved");
 };
-
+$("testWorker").onclick=async()=>{
+ try{
+  await api("/api/market-status");
+  $("connection").textContent="WORKER: CONNECTED";
+  toast("Worker connected");
+ }catch(e){
+  $("connection").textContent="WORKER: OFFLINE";
+  toast("Worker unavailable: "+e.message);
+ }
+};
 $("reset").onclick=()=>{
- if(confirm("इस device का paper order, watchlist और profile data reset करें?")){
+ if(confirm("Local data reset करना है?")){
   localStorage.removeItem(KEY);
-  localStorage.removeItem("sqn_chart_symbol");
-  localStorage.removeItem("sqn_chart_tf");
+  localStorage.removeItem(CHART_SYMBOL);
+  localStorage.removeItem(CHART_TF);
   location.reload();
  }
 };
 
-/* RESTORE SAVED SETTINGS */
-$("apiBase").value=S.api;
-$("refreshRate").value=S.refresh;
-$("capital").value=S.capital;
-$("risk").value=S.risk;
-$("soundToggle").checked=S.sound;
-$("confirmToggle").checked=S.confirm;
-$("sound").textContent=S.sound?"🔔 SOUND ON":"🔕 SOUND OFF";
-
-if(S.profile.name){
- $("clientName").value=S.profile.name;
- $("clientId").value=S.profile.clientId||"";
- $("kyc").value=S.profile.kyc||"Not connected";
- $("nominee").value=S.profile.nominee||"Not updated";
- $("banking").value=S.profile.banking||"Not connected";
- $("auth").value=S.profile.auth||"Worker proxy";
-}
-
 /* INITIALIZE */
+restoreSettings();
 renderWatch();
 renderOrders();
 renderFunds();
 refresh();
 
-/* ONE REFRESH TIMER */
 let refreshTimer=setInterval(refresh,Math.max(30000,S.refresh||60000));
-
 </script>
 </body>
 </html>
