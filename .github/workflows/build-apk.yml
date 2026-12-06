@@ -1,4 +1,3 @@
-
 name: Build SURYA QUANT NEXUS VIP APK
 
 on:
@@ -8,7 +7,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -53,7 +52,7 @@ jobs:
           npx cap init "SURYA QUANT NEXUS" "com.surya.quantnexus" --web-dir www
           npx cap add android
 
-      - name: Generate 3D Silver App Icon
+      - name: Generate App Icon
         run: |
           npx @capacitor/assets generate --android \
             --iconBackgroundColor '#07111f' \
@@ -76,8 +75,18 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk release/SURYA-QUANT-NEXUS-VIP.apk
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: SURYA-QUANT-NEXUS-VIP-APK
           path: release/SURYA-QUANT-NEXUS-VIP.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: SURYA QUANT NEXUS VIP Android App v1.0.0
+          files: release/SURYA-QUANT-NEXUS-VIP.apk
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true
