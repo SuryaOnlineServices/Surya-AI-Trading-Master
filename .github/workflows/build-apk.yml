@@ -1,3 +1,4 @@
+
 name: Build SURYA QUANT NEXUS VIP APK
 
 on:
@@ -36,10 +37,11 @@ jobs:
           log-accepted-android-sdk-licenses: false
           packages: platform-tools
 
-      - name: Install Capacitor
+      - name: Install Capacitor and Assets
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --save-dev @capacitor/assets
 
       - name: Prepare Website
         run: |
@@ -50,6 +52,17 @@ jobs:
         run: |
           npx cap init "SURYA QUANT NEXUS" "com.surya.quantnexus" --web-dir www
           npx cap add android
+
+      - name: Generate 3D Silver App Icon
+        run: |
+          npx @capacitor/assets generate --android \
+            --iconBackgroundColor '#07111f' \
+            --iconBackgroundColorDark '#07111f' \
+            --splashBackgroundColor '#07111f' \
+            --splashBackgroundColorDark '#07111f'
+
+      - name: Sync Android
+        run: |
           npx cap sync android
 
       - name: Build APK
