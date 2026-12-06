@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#070b14">
 <title>SURYA QUANT NEXUS VIP</title>
 <script src="https://s3.tradingview.com/tv.js"></script>
+
 <style>
 :root{
 --bg:#070b14;--panel:#101b2d;--panel2:#14253c;
@@ -32,8 +33,7 @@ transition:.18s
 button:hover{transform:translateY(-2px);border-color:var(--gold)}
 button:active{transform:translateY(1px)}
 .goldbtn{
-color:#261a08;font-weight:900;
-border-color:#ffe4a6;
+color:#261a08;font-weight:900;border-color:#ffe4a6;
 background:linear-gradient(145deg,#fff0bf,#e8b85e 48%,#93601f);
 box-shadow:0 5px 18px #dca64a40,inset 0 1px 2px #fff
 }
@@ -50,9 +50,9 @@ border-bottom:1px solid var(--line)
 }
 .brand{display:flex;align-items:center;gap:10px}
 .logo{
-width:44px;height:44px;border-radius:13px;
-display:grid;place-items:center;font-weight:1000;font-size:18px;
-color:#241707;background:linear-gradient(145deg,#fff1c1,#e3ae4d,#80531c);
+width:44px;height:44px;border-radius:13px;display:grid;
+place-items:center;font-weight:1000;font-size:18px;color:#241707;
+background:linear-gradient(145deg,#fff1c1,#e3ae4d,#80531c);
 box-shadow:0 7px 18px #0009,inset 0 2px 2px #fff
 }
 .brand h1{margin:0;font-size:15px;letter-spacing:1.3px}
@@ -65,8 +65,7 @@ padding:5px 9px;color:#b7c9dd;font-size:10px
 }
 .ticker{
 display:flex;gap:20px;overflow:auto;white-space:nowrap;
-padding:10px 15px;background:#0b1626;
-border-bottom:1px solid var(--line)
+padding:10px 15px;background:#0b1626;border-bottom:1px solid var(--line)
 }
 .tick{display:flex;gap:8px;font-size:11px;align-items:center}
 .tick span{color:var(--green);font-variant-numeric:tabular-nums}
@@ -77,8 +76,8 @@ display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:13px
 .main,.side{display:grid;gap:12px;align-content:start;min-width:0}
 .panel{
 background:linear-gradient(145deg,#15263d,#0a1422 80%);
-border:1px solid #304763;border-radius:15px;
-padding:12px;box-shadow:0 12px 30px #0009,inset 0 1px #ffffff12
+border:1px solid #304763;border-radius:15px;padding:12px;
+box-shadow:0 12px 30px #0009,inset 0 1px #ffffff12
 }
 .head{
 display:flex;align-items:center;justify-content:space-between;
@@ -111,13 +110,12 @@ display:block;width:50%;height:100%;border-radius:20px;
 background:linear-gradient(90deg,#0b9970,#37eab0)
 }
 .track.sell i{background:linear-gradient(90deg,#a72e48,#ff7284)}
-.pressure{height:12px;display:flex;border-radius:20px;overflow:hidden;background:#263950;margin:9px 0}
+.pressure{
+height:12px;display:flex;border-radius:20px;overflow:hidden;
+background:#263950;margin:9px 0
+}
 .pressure i:first-child{background:linear-gradient(90deg,#0e956e,#35e8ad)}
 .pressure i:last-child{background:linear-gradient(90deg,#a72e48,#ff7082)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.metric{background:#0a1524;border:1px solid #293f59;border-radius:9px;padding:9px}
-.metric small{display:block;color:var(--muted);font-size:9px}
-.metric b{display:block;margin-top:4px;font-size:15px}
 .widget{
 height:270px;border:1px solid #2c425c;border-radius:10px;
 overflow:hidden;background:#0a1422
@@ -147,6 +145,65 @@ box-shadow:0 0 0 5px #ff536c22
 .status.ok{color:var(--green)}
 .status.bad{color:var(--red)}
 .footer{text-align:center;color:#71849c;padding:18px;font-size:10px}
+
+/* NSE 3D DASHBOARD */
+.sq-nse-section{
+background:linear-gradient(145deg,#192e49,#091321);
+border:1px solid #405875;border-radius:16px;
+padding:15px;margin:13px 0;
+box-shadow:0 12px 28px #0009,inset 0 1px #ffffff18
+}
+.sq-nse-section h2{
+color:#f2c879;font-size:13px;letter-spacing:1px;
+margin:0 0 13px
+}
+.sq-nse-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px
+}
+.sq-nse-btn{
+display:flex;align-items:center;justify-content:center;
+text-align:center;gap:8px;min-height:53px;padding:12px 9px;
+border-radius:12px;color:white;text-decoration:none;font-weight:900;
+font-size:12px;border:1px solid #758ba7;
+background:linear-gradient(145deg,#344d6c,#14243a,#080f1b);
+box-shadow:5px 6px 13px #0009,inset 0 1px 2px #ffffff35;
+transition:.2s
+}
+.sq-nse-btn:hover{
+transform:translateY(-3px);border-color:#f2c879;
+box-shadow:0 8px 20px #000a,0 0 12px #f2c87930
+}
+.sq-nse-btn.gold{
+color:#241707;background:linear-gradient(145deg,#fff2c8,#e6b75d,#80521c)
+}
+.sq-nse-btn.green{
+background:linear-gradient(145deg,#20dfa0,#087b5a,#063b31)
+}
+.sq-nse-btn.red{
+background:linear-gradient(145deg,#ff7588,#a51c3c,#410d22)
+}
+.sq-nse-btn.blue{
+background:linear-gradient(145deg,#6acbff,#176da9,#102b50)
+}
+.sq-nse-btn.purple{
+background:linear-gradient(145deg,#a68aff,#6244aa,#251c50)
+}
+.sq-nse-note{
+color:#91a7c0;font-size:10px;margin-top:12px;line-height:1.6
+}
+.sq-nse-tag{color:#20dfa0;font-size:9px;font-weight:900}
+
+/* NEWS */
+.news-list{display:grid;gap:8px;margin-top:10px}
+.news-item{
+padding:10px;border:1px solid #344b65;border-radius:10px;
+background:linear-gradient(145deg,#172940,#0a1422)
+}
+.news-item.high{border-color:#a43c51;background:linear-gradient(110deg,#401724,#1b1420)}
+.news-item.medium{border-color:#92733e}
+.news-item b{font-size:11px}
+.news-item small{display:block;color:#9aadc4;margin-top:4px;font-size:9px}
+.news-empty{color:#91a7c0;font-size:11px;padding:10px 0}
 @media(max-width:1050px){
 .layout{grid-template-columns:1fr}
 .side{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -158,17 +215,19 @@ box-shadow:0 0 0 5px #ff536c22
 .panel{padding:10px}
 #chartHost{height:440px}
 .metric{padding:7px}.metric b{font-size:13px}
+.sq-nse-grid{gap:8px}
+.sq-nse-btn{font-size:10px;padding:10px 5px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header class="top">
 <div class="brand">
 <div class="logo">SQ</div>
 <div>
 <h1>SURYA QUANT NEXUS</h1>
-<small>LIVE CRYPTO • FOREX INTELLIGENCE</small>
+<small>LIVE CRYPTO • FOREX • NSE INTELLIGENCE</small>
 </div>
 </div>
 <div class="topright">
@@ -215,10 +274,70 @@ box-shadow:0 0 0 5px #ff536c22
 <div class="note" id="chartStatus">TradingView chart loading…</div>
 </section>
 
+<!-- NSE STOCK MARKET -->
+<section class="sq-nse-section">
+<h2>🇮🇳 NSE INDIA • OFFICIAL STOCK MARKET</h2>
+<div class="sq-nse-grid">
+<a class="sq-nse-btn green" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank" rel="noopener">▲ TOP GAINERS</a>
+<a class="sq-nse-btn red" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank" rel="noopener">▼ TOP LOSERS</a>
+<a class="sq-nse-btn gold" href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener">LIVE EQUITY MARKET</a>
+<a class="sq-nse-btn blue" href="https://www.nseindia.com/market-data/most-active-equities" target="_blank" rel="noopener">MOST ACTIVE STOCKS</a>
+<a class="sq-nse-btn purple" href="https://www.nseindia.com/market-data/volume-gainers-spurts" target="_blank" rel="noopener">VOLUME GAINERS</a>
+<a class="sq-nse-btn gold" href="https://www.nseindia.com/market-data/new-52-week-high-low-equity-market" target="_blank" rel="noopener">52 WEEK HIGH / LOW</a>
+<a class="sq-nse-btn blue" href="https://www.nseindia.com/market-data/analysis-and-tools-capital-market-snapshot" target="_blank" rel="noopener">MARKET SNAPSHOT</a>
+<a class="sq-nse-btn red" href="https://www.nseindia.com/market-data/price-band-hitters" target="_blank" rel="noopener">PRICE BAND HITTERS</a>
+<a class="sq-nse-btn purple" href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">NSE OPTION CHAIN</a>
+</div>
+<div class="sq-nse-note">
+<span class="sq-nse-tag">● OFFICIAL NSE SOURCE</span><br>
+ये बटन NSE की आधिकारिक वेबसाइट पर खुलते हैं। वास्तविक स्टॉक डेटा NSE पेज पर देखें; यह ऐप NSE डेटा को अपने अंदर कॉपी नहीं करता।
+</div>
+</section>
+
+<!-- NSE SECTOR DASHBOARD -->
+<section class="sq-nse-section">
+<h2>🏦 INDIAN SECTOR PERFORMANCE</h2>
+<div class="sq-nse-grid">
+<a class="sq-nse-btn gold" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">BANKING • NIFTY BANK</a>
+<a class="sq-nse-btn blue" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">IT • NIFTY IT</a>
+<a class="sq-nse-btn green" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">AUTO • NIFTY AUTO</a>
+<a class="sq-nse-btn red" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">PHARMA • NIFTY PHARMA</a>
+<a class="sq-nse-btn purple" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">FMCG • NIFTY FMCG</a>
+<a class="sq-nse-btn gold" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">METAL • NIFTY METAL</a>
+<a class="sq-nse-btn green" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">ENERGY • NIFTY ENERGY</a>
+<a class="sq-nse-btn blue" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">REALTY • NIFTY REALTY</a>
+<a class="sq-nse-btn red" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">PSU BANK</a>
+<a class="sq-nse-btn purple" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">FINANCIAL SERVICES</a>
+<a class="sq-nse-btn gold" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">MEDIA</a>
+<a class="sq-nse-btn green" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">CONSUMER DURABLES</a>
+</div>
+<div class="sq-nse-note">
+सभी सेक्टर बटन NSE के आधिकारिक Live Indices पेज पर खुलेंगे। वहाँ संबंधित सेक्टर इंडेक्स चुनें।
+<br><a href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener" style="color:#f2c879;font-weight:900">OPEN ALL NSE SECTOR INDICES ↗</a>
+</div>
+</section>
+
 <section class="alert">
 <span class="dot"></span><b>BREAKING MARKET ALERT</b>
 <span class="pill" id="newsStatus">MONITORING</span>
-<p id="newsText">Market alert monitor ready. Live headlines require a connected news provider.</p>
+<p id="newsText">Market alert monitor ready.</p>
+</section>
+
+<!-- FOREX FACTORY NEWS -->
+<section class="panel">
+<div class="head">
+<h2>🔴 FOREX FACTORY • HIGH IMPACT NEWS</h2>
+<span class="pill" id="ffStatus">CHECKING</span>
+</div>
+<div class="controls">
+<button class="goldbtn" id="loadNews">↻ Refresh News</button>
+<button id="enableNotifications">Enable Notifications</button>
+</div>
+<div class="note">High impact red news alerts • Medium impact events are also listed when available.</div>
+<div id="newsList" class="news-list">
+<div class="news-empty">Loading economic calendar…</div>
+</div>
+<div class="note" id="newsSourceNote">Source: Forex Factory calendar feed. Browser notification permission is required for push alerts.</div>
 </section>
 
 </main>
@@ -297,14 +416,14 @@ box-shadow:0 0 0 5px #ff536c22
 <div class="head"><h2>API ANALYSIS (OPTIONAL)</h2><span class="pill">WORKER</span></div>
 <input class="field" id="apiBase" style="width:100%" value="https://surya-ai-trading-master.baghelsurya96691.workers.dev">
 <button class="goldbtn" id="apiTest" style="margin-top:8px">Test Analysis API</button>
-<div class="note" id="apiStatus">TradingView widgets work independently of this API.</div>
+<div class="note" id="apiStatus">TradingView widgets and NSE links work independently of this optional API.</div>
 </section>
 
 </aside>
 </div>
 
 <footer class="footer">
-SURYA QUANT NEXUS VIP • CRYPTO & FOREX • Educational analysis only • No broker orders
+SURYA QUANT NEXUS VIP • CRYPTO • FOREX • NSE • Educational analysis only • No broker orders
 </footer>
 
 <script>
@@ -335,7 +454,9 @@ forex:[
 
 let current=markets.crypto[0];
 let socket=null;
+let tickerSockets=[];
 let muted=false;
+let newsSeen=new Set();
 let watchList=[...markets.crypto.slice(0,4),...markets.forex.slice(0,3)];
 
 function allSymbols(){return [...markets.crypto,...markets.forex]}
@@ -389,14 +510,9 @@ script.src="https://s3.tradingview.com/external-embedding/embed-widget-technical
 script.async=true;
 script.innerHTML=JSON.stringify({
 interval:{"1":"1m","5":"5m","15":"15m","30":"30m","60":"1h","240":"4h","D":"1D","W":"1W"}[$("tf").value],
-width:"100%",
-isTransparent:true,
-height:height,
-symbol:current[0],
-showIntervalTabs:false,
-displayMode:display,
-locale:"en",
-colorTheme:"dark"
+width:"100%",isTransparent:true,height:height,
+symbol:current[0],showIntervalTabs:false,
+displayMode:display,locale:"en",colorTheme:"dark"
 });
 $(host).appendChild(script);
 }
@@ -454,7 +570,7 @@ loadAll();
 };
 $("load").onclick=loadAll;
 $("tf").onchange=()=>{
-localStorage.setItem("sq_vip_tf",$("tf").value);
+try{localStorage.setItem("sq_vip_tf",$("tf").value)}catch(e){}
 loadAll();
 };
 $("fullscreen").onclick=()=>$("chartHost").requestFullscreen?.();
@@ -511,8 +627,12 @@ function startTicker(){
 let pairs=["BTCUSDT","ETHUSDT","SOLUSDT"];
 $("ticker").innerHTML=pairs.map(p=>
 `<div class="tick"><b>${p}</b><span id="tk_${p}">Connecting…</span></div>`).join("");
+tickerSockets.forEach(ws=>{try{ws.close()}catch(e){}});
+tickerSockets=[];
 pairs.forEach(pair=>{
+try{
 let ws=new WebSocket("wss://stream.binance.com:9443/ws/"+pair.toLowerCase()+"@ticker");
+tickerSockets.push(ws);
 ws.onmessage=e=>{
 let d=JSON.parse(e.data);
 updateTicker(pair,d.c,d.P);
@@ -521,6 +641,7 @@ ws.onerror=()=>{
 let el=$("tk_"+pair);
 if(el)el.textContent="Feed unavailable";
 };
+}catch(e){}
 });
 }
 
@@ -554,6 +675,7 @@ muted=!muted;
 $("soundStatus").textContent=muted?"Audio muted":"Audio enabled";
 };
 
+/* OPTIONAL WORKER ANALYSIS */
 async function testAPI(){
 let base=$("apiBase").value.trim().replace(/\/+$/,"");
 $("apiStatus").textContent="Testing Worker API…";
@@ -588,15 +710,123 @@ $("signalReason").textContent="See TradingView technical rating";
 }
 $("apiTest").onclick=testAPI;
 
+/* FOREX FACTORY ECONOMIC CALENDAR */
+const FF_URL="https://nfs.faireconomy.media/ff_calendar_thisweek.json";
+
+function eventImpact(e){
+let v=String(e.impact||e.Impact||"").toLowerCase();
+if(v.includes("high")||v.includes("red"))return "high";
+if(v.includes("medium")||v.includes("orange"))return "medium";
+if(v.includes("holiday"))return "low";
+return "low";
+}
+function eventDate(e){
+let raw=e.date||e.Date||e.datetime||"";
+let d=new Date(raw);
+return isNaN(d.getTime())?"Time not provided":d.toLocaleString("en-IN",{
+timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"
+});
+}
+function notifyHighImpact(e){
+let title=e.title||e.event||"High Impact Economic News";
+let key=title+"_"+(e.date||"");
+if(newsSeen.has(key))return;
+newsSeen.add(key);
+
+$("newsText").textContent="High impact news: "+title;
+$("newsStatus").textContent="HIGH IMPACT";
+if($("newsSound").checked)beep(920);
+
+if("Notification" in window && Notification.permission==="granted"){
+try{
+new Notification("SURYA QUANT NEXUS • HIGH IMPACT",{
+body:title+" • "+eventDate(e)
+});
+}catch(err){}
+}
+}
+function renderNews(events){
+let list=$("newsList");
+list.innerHTML="";
+let filtered=events.filter(e=>["high","medium"].includes(eventImpact(e)));
+filtered.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
+if(!filtered.length){
+list.innerHTML='<div class="news-empty">इस फीड में अभी High/Medium impact events नहीं मिले।</div>';
+return;
+}
+filtered.slice(0,30).forEach(e=>{
+let impact=eventImpact(e);
+let title=e.title||e.event||"Economic event";
+let country=e.country||e.currency||"";
+let div=document.createElement("div");
+div.className="news-item "+impact;
+let label=impact==="high"?"🔴 HIGH IMPACT":"🟠 MEDIUM IMPACT";
+div.innerHTML="<b></b><small></small><small></small>";
+div.querySelector("b").textContent=label+" • "+title;
+div.querySelectorAll("small")[0].textContent=(country?country+" • ":"")+eventDate(e);
+div.querySelectorAll("small")[1].textContent=
+"Forecast: "+(e.forecast||"—")+" • Previous: "+(e.previous||"—");
+list.appendChild(div);
+if(impact==="high"){
+let eventTime=new Date(e.date||"");
+if(!isNaN(eventTime.getTime()) && eventTime.getTime()>Date.now()-10*60*1000 &&
+eventTime.getTime()<Date.now()+10*60*1000){
+notifyHighImpact(e);
+}
+}
+});
+}
+async function loadForexNews(){
+$("ffStatus").textContent="LOADING";
+$("newsList").innerHTML='<div class="news-empty">Economic calendar feed प्राप्त हो रही है…</div>';
+try{
+let response=await fetch(FF_URL,{cache:"no-store"});
+if(!response.ok)throw Error("HTTP "+response.status);
+let events=await response.json();
+if(!Array.isArray(events))throw Error("Unexpected feed format");
+renderNews(events);
+$("ffStatus").textContent="FEED CONNECTED";
+$("ffStatus").style.color="var(--green)";
+$("newsSourceNote").textContent="Forex Factory calendar feed • "+events.length+" events received. Feed refreshes periodically.";
+}catch(err){
+$("ffStatus").textContent="FEED UNAVAILABLE";
+$("ffStatus").style.color="var(--red)";
+$("newsList").innerHTML=
+'<div class="news-empty">Forex Factory feed अभी उपलब्ध नहीं है। CORS, नेटवर्क या feed access के कारण ऐसा हो सकता है। ऐप के बाकी फीचर सामान्य रूप से काम करेंगे।</div>';
+$("newsSourceNote").textContent="Feed error: "+err.message+" • Official calendar: https://www.forexfactory.com/calendar";
+}
+}
+$("loadNews").onclick=loadForexNews;
+$("enableNotifications").onclick=async()=>{
+if(!("Notification" in window)){
+$("ffStatus").textContent="NOT SUPPORTED";
+return;
+}
+try{
+let permission=await Notification.requestPermission();
+$("ffStatus").textContent=permission==="granted"?"ALERTS ENABLED":"ALERTS BLOCKED";
+}catch(e){
+$("ffStatus").textContent="PERMISSION ERROR";
+}
+};
+
+/* REFRESH */
 $("refresh").onclick=()=>{
 loadAll();
-testAPI();
+startTicker();
+loadForexNews();
 };
+
+/* INITIALIZE */
 (function init(){
+try{
 let tf=localStorage.getItem("sq_vip_tf");
 if(tf)$("tf").value=tf;
+}catch(e){}
 populate();
 startTicker();
+loadForexNews();
+setInterval(loadForexNews,5*60*1000);
 })();
 </script>
 </body>
