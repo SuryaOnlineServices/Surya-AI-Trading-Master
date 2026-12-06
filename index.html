@@ -439,16 +439,13 @@ SURYA QUANT NEXUS VIP • CRYPTO • FOREX • NSE • EDUCATIONAL ANALYSIS ONLY
 
 const $ = id => document.getElementById(id);
 
-/* APK DOWNLOAD LINK
-   APK का असली GitHub browser_download_url यहाँ डालें।
-   उदाहरण: https://github.com/USERNAME/REPO/releases/download/v1.0/app-release.apk
-*/
-const APK_DOWNLOAD_URL = "";
+/* APK DOWNLOAD LINK — GITHUB LATEST RELEASE */
+const APK_DOWNLOAD_URL = "https://github.com/SuryaOnlineServices/Surya-AI-Trading-Master/releases/latest/download/SURYA-QUANT-NEXUS-VIP.apk";
 
 function openAPKDownload(e){
 e.preventDefault();
 if(!APK_DOWNLOAD_URL || !/^https:\/\/.+\.apk(?:$|\?)/i.test(APK_DOWNLOAD_URL)){
-alert("APK का सीधा GitHub .apk डाउनलोड लिंक अभी सेट नहीं है। APK_DOWNLOAD_URL में अपना असली APK लिंक डालें।");
+alert("APK डाउनलोड लिंक सही नहीं है।");
 return;
 }
 window.open(APK_DOWNLOAD_URL,"_blank","noopener");
