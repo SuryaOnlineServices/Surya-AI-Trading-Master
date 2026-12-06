@@ -4,137 +4,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<title>SURYA QUANT NEXUS VIP MASTER</title>
+<meta name="theme-color" content="#080e19">
+<title>SURYA QUANT NEXUS VIP</title>
 <script src="https://s3.tradingview.com/tv.js"></script>
-
 <style>
 :root{
---bg:#070b14;--panel:#101b2d;--panel2:#14253c;
---line:#304763;--gold:#f2c879;--green:#20dfa0;
---red:#ff536d;--blue:#5bbcff;--txt:#edf4ff;
---muted:#8ea2bc
+--bg:#080e19;--panel:#111d30;--line:#304763;
+--gold:#f2c879;--green:#20dfa0;--red:#ff405c;
+--blue:#5bbcff;--txt:#edf4ff;--muted:#91a6c0
 }
 *{box-sizing:border-box}
 body{
-margin:0;color:var(--txt);
-background:radial-gradient(ellipse at top,#203d60,#070b14 55%);
-font:13px/1.45 Arial,sans-serif
+margin:0;background:radial-gradient(ellipse at top,#1c3859,#080e19 58%);
+color:var(--txt);font:13px Arial,sans-serif
 }
 button,select,input{font:inherit}
 button{
-cursor:pointer;color:white;padding:10px 14px;
-border:1px solid #59718e;border-radius:10px;
-background:linear-gradient(145deg,#344c69,#101a2b 65%,#080e18);
-box-shadow:5px 6px 12px #0009,inset 0 1px 1px #ffffff25
+cursor:pointer;color:white;padding:10px 13px;
+border:1px solid #506a89;border-radius:10px;
+background:linear-gradient(145deg,#344d6c,#101b2d,#080e19);
+box-shadow:4px 5px 12px #0009,inset 0 1px #ffffff25
 }
-button:hover{transform:translateY(-2px);border-color:var(--gold)}
-.goldbtn{
-color:#261a08;font-weight:900;
-background:linear-gradient(145deg,#fff0bf,#e8b85e 48%,#93601f)
-}
-.field{
-background:#081321;color:white;border:1px solid #405875;
-border-radius:9px;padding:10px;min-width:0
-}
+button:hover{border-color:var(--gold);transform:translateY(-1px)}
+.goldbtn{background:linear-gradient(145deg,#fff0bf,#e8b85e,#93601f);color:#251808;font-weight:900}
+.redbtn{background:linear-gradient(145deg,#ff647c,#bd1939,#560c22);border-color:#ff8295;font-weight:900}
+.bluebtn{background:linear-gradient(145deg,#66caff,#176da9,#102b50)}
+.greenbtn{background:linear-gradient(145deg,#20dfa0,#087b5a,#063b31)}
+.field{background:#081321;color:white;border:1px solid #405875;border-radius:9px;padding:10px}
 .top{
-position:sticky;top:0;z-index:20;
-display:flex;justify-content:space-between;align-items:center;
-gap:10px;padding:11px 16px;background:#080f1eee;
-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)
+position:sticky;top:0;z-index:30;
+background:#080f1ef2;backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line);
+padding:10px 14px;display:flex;align-items:center;
+justify-content:space-between;gap:10px
 }
 .brand{display:flex;align-items:center;gap:10px}
 .logo{
-width:46px;height:46px;border-radius:13px;display:grid;
-place-items:center;font-weight:1000;font-size:18px;color:#241707;
+width:45px;height:45px;border-radius:13px;
+display:grid;place-items:center;color:#241707;
+font-weight:1000;font-size:18px;
 background:linear-gradient(145deg,#fff1c1,#e3ae4d,#80531c);
-box-shadow:0 7px 18px #0009,inset 0 2px 2px #fff
+box-shadow:0 6px 16px #0009,inset 0 2px #fff
 }
-.brand h1{margin:0;font-size:15px;letter-spacing:1.2px}
-.brand small{font-size:9px;letter-spacing:1.5px;color:var(--gold)}
-.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:15px;letter-spacing:1px}
+.brand small{font-size:9px;color:var(--gold);letter-spacing:1px}
+.topright{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .clock{color:var(--gold);font-weight:900}
-.pill{border:1px solid #405875;border-radius:30px;padding:5px 9px;color:#b7c9dd;font-size:10px}
-.ticker{display:flex;gap:20px;overflow:auto;white-space:nowrap;padding:10px 15px;background:#0b1626;border-bottom:1px solid var(--line)}
-.tick{display:flex;gap:8px;font-size:11px;align-items:center}
-.tick span{color:var(--green);font-variant-numeric:tabular-nums}
+.top-action{font-size:10px;padding:10px 11px}
+.ticker{
+display:flex;gap:22px;overflow:auto;white-space:nowrap;
+padding:11px;background:#0c1728;border-bottom:1px solid var(--line)
+}
+.tick{font-size:11px}.tick span{color:var(--green);margin-left:7px}
 .layout{
 max-width:1850px;margin:auto;padding:13px;
-display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:13px
+display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:13px
 }
 .main,.side{display:grid;gap:12px;align-content:start;min-width:0}
-.panel,.sq-section{
-background:linear-gradient(145deg,#15263d,#0a1422 80%);
-border:1px solid #304763;border-radius:15px;padding:12px;
-box-shadow:0 12px 30px #0009,inset 0 1px #ffffff12
+.panel{
+background:linear-gradient(145deg,#172940,#0a1422);
+border:1px solid var(--line);border-radius:15px;
+padding:13px;box-shadow:0 10px 25px #0008,inset 0 1px #ffffff12
 }
-.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.head h2,.sq-section h2{margin:0;color:var(--gold);font-size:12px;letter-spacing:1px}
-.controls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
-#chartHost{width:100%;height:590px;background:#080e18;border:1px solid #2c425c;border-radius:10px;overflow:hidden}
-.note{font-size:10px;color:var(--muted);margin-top:7px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.head h2{font-size:11px;color:var(--gold);letter-spacing:1px;margin:0}
+.pill{border:1px solid #405875;border-radius:25px;padding:5px 9px;font-size:10px;color:#b7c9dd}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+#chartHost{height:550px;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#080e18}
+.note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{background:linear-gradient(145deg,#172940,#091321);border:1px solid #304763;border-radius:11px;padding:11px}
+.tile{background:linear-gradient(145deg,#192c43,#091321);border:1px solid var(--line);padding:11px;border-radius:11px}
 .tile small{display:block;color:var(--muted);font-size:9px}
-.tile strong{display:block;font-size:20px;margin-top:4px}
+.tile strong{display:block;font-size:19px;margin-top:4px}
 .green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-.muted{color:var(--muted)}
-.meter{display:grid;grid-template-columns:65px 1fr 38px;align-items:center;gap:7px;margin:11px 0;font-size:10px}
-.track{height:9px;background:#283b53;border-radius:20px;overflow:hidden}
-.track i{display:block;width:50%;height:100%;background:linear-gradient(90deg,#0b9970,#37eab0)}
-.track.sell i{background:linear-gradient(90deg,#a72e48,#ff7284)}
-.pressure{height:12px;display:flex;border-radius:20px;overflow:hidden;background:#263950;margin:9px 0}
-.pressure i:first-child{background:linear-gradient(90deg,#0e956e,#35e8ad)}
-.pressure i:last-child{background:linear-gradient(90deg,#a72e48,#ff7082)}
-.widget{height:270px;border:1px solid #2c425c;border-radius:10px;overflow:hidden;background:#0a1422}
+.meter{display:grid;grid-template-columns:65px 1fr 38px;gap:7px;align-items:center;margin:12px 0;font-size:10px}
+.track{height:8px;background:#263b53;border-radius:20px;overflow:hidden}
+.track i{display:block;width:50%;height:100%;background:var(--green)}
+.track.sell i{background:var(--red)}
+.pressure{height:11px;display:flex;background:#263b53;border-radius:20px;overflow:hidden;margin:10px 0}
+.pressure i:first-child{background:var(--green)}
+.pressure i:last-child{background:var(--red)}
+.widget{height:270px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .widget.small{height:245px}
 .watch{display:grid;gap:6px}
-.watch button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:linear-gradient(145deg,#192c43,#091321);padding:10px;border-color:#304763}
+.watch button{display:flex;justify-content:space-between;text-align:left}
 .watch button.active{border-color:var(--gold)}
 .watch small{display:block;color:var(--muted);font-size:9px}
-.quote{text-align:right;font-size:10px}
-.alert{border:1px solid #873d51;border-radius:12px;background:linear-gradient(110deg,#411725,#1d111c);padding:11px 13px;color:#ffdae1}
-.alert b{color:#ff8295;letter-spacing:1px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 0 5px #ff536c22}
 .status{font-size:10px;color:var(--muted)}
 .status.ok{color:var(--green)}.status.bad{color:var(--red)}
-.sq-section{padding:15px;margin:0}
-.sq-section h2{margin-bottom:13px;font-size:13px}
-.sq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.sq-btn{
-display:flex;align-items:center;justify-content:center;
-text-align:center;min-height:51px;padding:11px 7px;
-border-radius:12px;color:white;text-decoration:none;
-font-weight:900;font-size:11px;border:1px solid #758ba7;
-background:linear-gradient(145deg,#344d6c,#14243a,#080f1b);
-box-shadow:5px 6px 13px #0009,inset 0 1px 2px #ffffff35;
-transition:.2s
-}
-.sq-btn:hover{transform:translateY(-3px);border-color:var(--gold)}
-.sq-btn.gold{color:#241707;background:linear-gradient(145deg,#fff2c8,#e6b75d,#80521c)}
-.sq-btn.green{background:linear-gradient(145deg,#20dfa0,#087b5a,#063b31)}
-.sq-btn.red{background:linear-gradient(145deg,#ff7588,#a51c3c,#410d22)}
-.sq-btn.blue{background:linear-gradient(145deg,#6acbff,#176da9,#102b50)}
-.sq-btn.purple{background:linear-gradient(145deg,#a68aff,#6244aa,#251c50)}
-.sq-note{color:#91a7c0;font-size:10px;margin-top:12px;line-height:1.6}
+.alert{padding:12px;border:1px solid #873d51;border-radius:12px;background:linear-gradient(110deg,#411725,#1d111c)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px}
 .news-list{display:grid;gap:8px;margin-top:10px}
-.news-item{padding:10px;border:1px solid #344b65;border-radius:10px;background:linear-gradient(145deg,#172940,#0a1422)}
-.news-item.high{border-color:#a43c51;background:linear-gradient(110deg,#401724,#1b1420)}
+.news-item{padding:10px;border:1px solid #344b65;border-radius:10px;background:#14253b}
+.news-item.high{border-color:#ff405c;background:#401724}
 .news-item.medium{border-color:#92733e}
 .news-item b{font-size:11px}
-.news-item small{display:block;color:#9aadc4;margin-top:4px;font-size:9px}
-.news-empty{color:#91a7c0;font-size:11px;padding:10px 0}
+.news-item small{display:block;color:#a7bad0;margin-top:5px;font-size:9px}
+
+/* MODAL SYSTEM */
+.modal{
+display:none;position:fixed;inset:0;z-index:100;
+background:#000c;backdrop-filter:blur(8px);
+align-items:center;justify-content:center;padding:12px
+}
+.modal.open{display:flex}
+.modal-box{
+width:min(760px,100%);max-height:85vh;overflow:auto;
+background:linear-gradient(145deg,#192d46,#091321);
+border:1px solid #607b9a;border-radius:17px;
+padding:15px;box-shadow:0 20px 60px #000e
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:8px}
+.modal-head h2{font-size:14px;color:var(--gold);margin:0}
+.close{background:#751c31;border-color:#ff526d;padding:7px 12px}
+.modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.market-link{
+display:block;text-decoration:none;color:white;text-align:center;
+padding:14px 8px;border:1px solid #425c7b;border-radius:11px;
+background:linear-gradient(145deg,#253d59,#0b1727);
+font-size:11px;font-weight:900
+}
+.market-link:hover{border-color:var(--gold)}
+.market-link small{display:block;color:#9eb2c9;font-size:9px;margin-top:5px}
+.sector-link{border-left:3px solid var(--green)}
+.modal-label{font-size:10px;color:var(--gold);margin:15px 0 8px;letter-spacing:1px}
 .footer{text-align:center;color:#71849c;padding:18px;font-size:10px}
-@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
-.top{padding:9px}.brand h1{font-size:12px}
+.top{padding:8px}.brand h1{font-size:11px}.brand small{font-size:8px}
+.logo{width:38px;height:38px}
+.topright{gap:5px}.top-action{font-size:9px;padding:9px 7px}
 .layout{padding:8px;gap:9px}.side{grid-template-columns:1fr}
-.panel,.sq-section{padding:10px}#chartHost{height:440px}
-.sq-grid{gap:7px}.sq-btn{font-size:10px;padding:9px 4px}
+.panel{padding:10px}#chartHost{height:430px}
+.modal-box{padding:11px}.modal-grid{gap:7px}
+.market-link{padding:12px 5px;font-size:10px}
 }
 </style>
 </head>
-
 <body>
 
 <header class="top">
@@ -142,20 +148,21 @@ transition:.2s
 <div class="logo">SQ</div>
 <div>
 <h1>SURYA QUANT NEXUS VIP</h1>
-<small>LIVE CRYPTO • FOREX • NSE INTELLIGENCE</small>
+<small>PROFESSIONAL MARKET TERMINAL</small>
 </div>
 </div>
 <div class="topright">
-<span class="pill">VIP TERMINAL</span>
 <span class="clock" id="clock">--:--:--</span>
-<button class="goldbtn" id="refresh">↻ Refresh</button>
+<button class="redbtn top-action" id="redNews">🔴 RED NEWS</button>
+<button class="goldbtn top-action" id="nseOpen">🇮🇳 NSE TERMINAL</button>
+<button class="bluebtn top-action" id="sectorOpen">INDICES SECTORAL</button>
 </div>
 </header>
 
 <div class="ticker" id="ticker">
-<div class="tick"><b>BTCUSDT</b><span>Connecting…</span></div>
-<div class="tick"><b>ETHUSDT</b><span>Connecting…</span></div>
-<div class="tick"><b>SOLUSDT</b><span>Connecting…</span></div>
+<div class="tick">BTCUSDT <span>Connecting…</span></div>
+<div class="tick">ETHUSDT <span>Connecting…</span></div>
+<div class="tick">SOLUSDT <span>Connecting…</span></div>
 </div>
 
 <div class="layout">
@@ -163,81 +170,62 @@ transition:.2s
 
 <section class="panel">
 <div class="head">
-<h2>PROFESSIONAL LIVE CHART</h2>
+<h2>PROFESSIONAL LIVE TRADING CHART</h2>
 <span class="pill" id="symbolBadge">BINANCE:BTCUSDT</span>
 </div>
 <div class="controls">
 <select class="field" id="market">
 <option value="crypto">CRYPTO</option>
 <option value="forex">FOREX</option>
+<option value="nse">NSE INDIA</option>
 </select>
 <select class="field" id="symbol"></select>
 <select class="field" id="tf">
-<option value="1">1m</option>
-<option value="5" selected>5m</option>
-<option value="15">15m</option>
-<option value="30">30m</option>
-<option value="60">1H</option>
-<option value="240">4H</option>
-<option value="D">1D</option>
-<option value="W">1W</option>
+<option value="1">1m</option><option value="5" selected>5m</option>
+<option value="15">15m</option><option value="30">30m</option>
+<option value="60">1H</option><option value="240">4H</option>
+<option value="D">1D</option><option value="W">1W</option>
 </select>
-<button class="goldbtn" id="load">Load Chart</button>
-<button id="fullscreen">⛶ Full</button>
+<button class="goldbtn" id="load">LOAD CHART</button>
+<button id="fullscreen">⛶ FULL</button>
 </div>
 <div id="chartHost"></div>
-<div class="note" id="chartStatus">TradingView chart loading…</div>
+<div class="note" id="chartStatus">TradingView loading…</div>
 </section>
 
-<!-- NSE MARKET -->
-<section class="sq-section">
-<h2>🇮🇳 NSE INDIA • MARKET TERMINAL</h2>
-<div class="sq-grid">
-<a class="sq-btn green" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank" rel="noopener">▲ TOP GAINERS</a>
-<a class="sq-btn red" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank" rel="noopener">▼ TOP LOSERS</a>
-<a class="sq-btn gold" href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener">LIVE EQUITY MARKET</a>
-<a class="sq-btn blue" href="https://www.nseindia.com/market-data/most-active-equities" target="_blank" rel="noopener">MOST ACTIVE STOCKS</a>
-<a class="sq-btn purple" href="https://www.nseindia.com/market-data/volume-gainers-spurts" target="_blank" rel="noopener">VOLUME GAINERS</a>
-<a class="sq-btn gold" href="https://www.nseindia.com/market-data/new-52-week-high-low-equity-market" target="_blank" rel="noopener">52 WEEK HIGH / LOW</a>
-<a class="sq-btn blue" href="https://www.nseindia.com/market-data/analysis-and-tools-capital-market-snapshot" target="_blank" rel="noopener">MARKET SNAPSHOT</a>
-<a class="sq-btn red" href="https://www.nseindia.com/market-data/price-band-hitters" target="_blank" rel="noopener">PRICE BAND HITTERS</a>
-<a class="sq-btn purple" href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">OPTION CHAIN</a>
-<a class="sq-btn gold" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">LIVE NIFTY INDICES</a>
+<section class="panel">
+<div class="head">
+<h2>🇮🇳 NSE MARKET QUICK ACCESS</h2>
+<span class="pill">INDIA</span>
 </div>
-<div class="sq-note">Official NSE website links. Market prices and exchange data are displayed on the official NSE pages.</div>
-</section>
-
-<!-- ALL NSE SECTORS -->
-<section class="sq-section">
-<h2>🏦 ALL NSE SECTORS • SECTORAL INDICES</h2>
-<div class="sq-grid" id="sectorGrid"></div>
-<div class="sq-note">
-हर सेक्टर का बटन NSE के आधिकारिक Live Market Indices पेज पर खुलेगा। वहाँ संबंधित इंडेक्स का लाइव प्रदर्शन देखें।
-<br><a class="gold" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">OPEN ALL NSE INDICES ↗</a>
+<div class="grid2">
+<button class="greenbtn" id="nseQuick">OPEN NSE TERMINAL ↗</button>
+<button class="bluebtn" id="sectorQuick">ALL 12 SECTORS ↗</button>
 </div>
+<div class="note">NSE का पूरा मार्केट टर्मिनल एक बटन से। सेक्टरल इंडेक्स के लिए अलग एक बटन।</div>
 </section>
 
 <section class="alert">
-<span class="dot"></span><b>BREAKING MARKET ALERT</b>
+<span class="dot"></span><b class="red">BREAKING MARKET ALERT</b>
 <span class="pill" id="newsStatus">MONITORING</span>
 <p id="newsText">Market alert monitor ready.</p>
 </section>
 
-<!-- FOREX FACTORY -->
-<section class="panel">
+<section class="panel" id="newsPanel">
 <div class="head">
-<h2>🔴 FOREX FACTORY • HIGH IMPACT NEWS</h2>
+<h2>🔴 FOREX FACTORY • ECONOMIC CALENDAR</h2>
 <span class="pill" id="ffStatus">CHECKING</span>
 </div>
 <div class="controls">
-<button class="goldbtn" id="loadNews">↻ Refresh News</button>
-<button id="enableNotifications">Enable Notifications</button>
+<button class="redbtn" id="loadNews">↻ REFRESH NEWS</button>
+<button id="enableNotifications">ENABLE NOTIFICATIONS</button>
 </div>
-<div class="note">High impact red news alerts • Medium impact events • India time.</div>
-<div id="newsList" class="news-list">
-<div class="news-empty">Loading economic calendar…</div>
+<div class="note">Red = High impact • Orange = Medium impact • India time</div>
+<div class="news-list" id="newsList">
+<div class="note">Loading calendar…</div>
 </div>
-<div class="note" id="newsSourceNote">Source: Forex Factory calendar feed.</div>
+<div class="note" id="newsSourceNote">Forex Factory calendar feed.</div>
+<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="market-link" style="margin-top:10px">OPEN OFFICIAL FOREX FACTORY CALENDAR ↗</a>
 </section>
 
 </main>
@@ -245,145 +233,168 @@ transition:.2s
 <aside class="side">
 
 <section class="panel">
-<div class="head">
-<h2>QUANT DECISION ENGINE</h2>
-<span class="pill">LIVE WIDGET</span>
-</div>
+<div class="head"><h2>QUANT DECISION ENGINE</h2><span class="pill">LIVE</span></div>
 <div class="grid2">
-<div class="tile">
-<small>TECHNICAL SIGNAL</small>
-<strong class="gold" id="signal">WAIT</strong>
-<small id="signalReason">Waiting for technical rating</small>
+<div class="tile"><small>TECHNICAL SIGNAL</small><strong class="gold" id="signal">WAIT</strong><small id="signalReason">Awaiting analysis</small></div>
+<div class="tile"><small>LIVE PRICE</small><strong id="price">—</strong><small id="priceChange">Waiting for quote</small></div>
 </div>
-<div class="tile">
-<small>LIVE PRICE</small>
-<strong id="price">—</strong>
-<small id="priceChange">Waiting for quote</small>
-</div>
-</div>
-<div class="head" style="margin:13px 0 5px">
-<h2>BUY / SELL PRESSURE</h2>
-<span class="muted" id="pressureText">Indicator rating</span>
-</div>
-<div class="pressure">
-<i id="buyPressure" style="width:50%"></i>
-<i id="sellPressure" style="width:50%"></i>
-</div>
+<div class="head" style="margin-top:13px"><h2>BUY / SELL PRESSURE</h2></div>
+<div class="pressure"><i id="buyPressure" style="width:50%"></i><i id="sellPressure" style="width:50%"></i></div>
 <div class="grid2">
 <div class="tile"><small>BUY BIAS</small><strong class="green" id="buyPct">—</strong></div>
 <div class="tile"><small>SELL BIAS</small><strong class="red" id="sellPct">—</strong></div>
 </div>
-<div class="meter">
-<span>Oscillator</span><div class="track"><i id="oscBar"></i></div><b id="oscVal">—</b>
-</div>
-<div class="meter">
-<span>Moving Avg.</span><div class="track sell"><i id="maBar"></i></div><b id="maVal">—</b>
-</div>
-<div class="note">TradingView technical ratings. Buy/Sell bias is an indicator summary, not actual order-book volume.</div>
+<div class="meter"><span>Oscillator</span><div class="track"><i id="oscBar"></i></div><b id="oscVal">—</b></div>
+<div class="meter"><span>Moving Avg.</span><div class="track sell"><i id="maBar"></i></div><b id="maVal">—</b></div>
+<div class="note">TradingView technical rating summary. Not actual order-book volume.</div>
 </section>
 
 <section class="panel">
 <div class="head"><h2>OSCILLATOR PERFORMANCE</h2><span class="pill">LIVE</span></div>
 <div class="widget"><div id="oscWidget"></div></div>
-<div class="note">RSI, Stochastic, CCI, MACD and other oscillator ratings.</div>
 </section>
 
 <section class="panel">
 <div class="head"><h2>TECHNICAL ANALYSIS</h2><span class="pill">LIVE</span></div>
 <div class="widget small"><div id="taWidget"></div></div>
-<div class="note">Moving averages and overall technical rating.</div>
 </section>
 
 <section class="panel">
-<div class="head"><h2>MARKET WATCHLIST</h2><span class="pill">SELECT SYMBOL</span></div>
+<div class="head"><h2>MARKET WATCHLIST</h2><span class="pill">SELECT</span></div>
 <div class="watch" id="watch"></div>
 </section>
 
 <section class="panel">
-<div class="head"><h2>CONNECTION & ALERTS</h2><span class="pill">STATUS</span></div>
-<div class="status" id="connection">Checking connections…</div>
-<hr style="border:0;border-top:1px solid #304763;margin:10px 0">
-<label class="muted"><input type="checkbox" id="sound" checked> Signal sound</label><br>
-<label class="muted"><input type="checkbox" id="newsSound"> News sound</label>
-<div class="controls" style="margin-top:9px">
-<button id="testSound">Test Sound</button>
-<button id="mute">Mute</button>
+<div class="head"><h2>CONNECTION & SOUND</h2><span class="pill">STATUS</span></div>
+<div id="connection" class="status">Checking connections…</div>
+<hr style="border:0;border-top:1px solid #304763">
+<label><input type="checkbox" id="sound" checked> Signal sound</label><br>
+<label><input type="checkbox" id="newsSound"> News sound</label>
+<div class="controls" style="margin-top:10px">
+<button id="testSound">TEST SOUND</button>
+<button id="mute">MUTE</button>
 </div>
-<div class="note" id="soundStatus">Tap Test Sound to enable browser audio.</div>
+<div class="note" id="soundStatus">Tap test sound to enable audio.</div>
 </section>
 
 <section class="panel">
-<div class="head"><h2>API ANALYSIS (OPTIONAL)</h2><span class="pill">WORKER</span></div>
+<div class="head"><h2>OPTIONAL AI WORKER API</h2></div>
 <input class="field" id="apiBase" style="width:100%" value="https://surya-ai-trading-master.baghelsurya96691.workers.dev">
-<button class="goldbtn" id="apiTest" style="margin-top:8px">Test Analysis API</button>
-<div class="note" id="apiStatus">Optional Worker analysis.</div>
+<button class="goldbtn" id="apiTest" style="margin-top:9px">TEST ANALYSIS API</button>
+<div class="note" id="apiStatus">Optional analysis connection.</div>
 </section>
 
 </aside>
 </div>
 
 <footer class="footer">
-SURYA QUANT NEXUS VIP MASTER • CRYPTO • FOREX • NSE • EDUCATIONAL ANALYSIS ONLY • NO BROKER ORDERS
+SURYA QUANT NEXUS VIP • CRYPTO • FOREX • NSE • EDUCATIONAL ANALYSIS ONLY
 </footer>
+
+<!-- NSE INDIAN MARKET TERMINAL MODAL -->
+<div class="modal" id="nseModal">
+<div class="modal-box">
+<div class="modal-head">
+<h2>🇮🇳 NSE INDIAN MARKET TERMINAL</h2>
+<button class="close" data-close="nseModal">✕</button>
+</div>
+<div class="modal-label">MARKET MOVERS</div>
+<div class="modal-grid">
+<a class="market-link" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank">▲ TOP GAINERS<small>Stocks gaining today</small></a>
+<a class="market-link" href="https://www.nseindia.com/market-data/top-gainers-losers" target="_blank">▼ TOP LOSERS<small>Stocks losing today</small></a>
+<a class="market-link" href="https://www.nseindia.com/market-data/most-active-equities" target="_blank">MOST ACTIVE<small>Active equities</small></a>
+<a class="market-link" href="https://www.nseindia.com/market-data/volume-gainers-spurts" target="_blank">VOLUME GAINERS<small>Volume activity</small></a>
+</div>
+<div class="modal-label">INDIAN MARKET</div>
+<div class="modal-grid">
+<a class="market-link" href="https://www.nseindia.com/market-data/live-equity-market" target="_blank">LIVE EQUITY MARKET</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank">LIVE INDICES</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/market-watch" target="_blank">MARKET WATCH</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/price-band-hitters" target="_blank">PRICE BAND HITTERS</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/new-52-week-high-low-equity-market" target="_blank">52 WEEK HIGH / LOW</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/analysis-and-tools-capital-market-snapshot" target="_blank">MARKET SNAPSHOT</a>
+</div>
+<div class="modal-label">DERIVATIVES & OPTIONS</div>
+<div class="modal-grid">
+<a class="market-link" href="https://www.nseindia.com/option-chain" target="_blank">NSE OPTION CHAIN</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/equity-derivatives-watch" target="_blank">F&O MARKET WATCH</a>
+<a class="market-link" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank">NIFTY / BANK NIFTY</a>
+<a class="market-link" href="https://www.nseindia.com/" target="_blank">NSE OFFICIAL HOME</a>
+</div>
+<div class="note">सभी लिंक NSE की आधिकारिक वेबसाइट पर खुलते हैं। उपलब्धता और वास्तविक डेटा NSE के पेज पर निर्भर है।</div>
+</div>
+</div>
+
+<!-- SECTORAL MODAL -->
+<div class="modal" id="sectorModal">
+<div class="modal-box">
+<div class="modal-head">
+<h2>🏦 INDICES SECTORAL • TOP 12</h2>
+<button class="close" data-close="sectorModal">✕</button>
+</div>
+<div class="modal-label">SELECT SECTOR • OFFICIAL NSE INDICES</div>
+<div class="modal-grid" id="sectorGrid"></div>
+<div class="note">किसी सेक्टर पर टैप करने पर NSE Live Indices खुलेगा। वहाँ संबंधित इंडेक्स का प्रदर्शन देखें।</div>
+</div>
+</div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const NSE="https://www.nseindia.com/market-data/live-market-indices";
 
-const NSE_URL="https://www.nseindia.com/market-data/live-market-indices";
+/* MODALS */
+function openModal(id){$(id).classList.add("open")}
+function closeModal(id){$(id).classList.remove("open")}
 
-/* NSE SECTOR LIST */
+$("nseOpen").onclick=()=>openModal("nseModal");
+$("nseQuick").onclick=()=>openModal("nseModal");
+$("sectorOpen").onclick=()=>openModal("sectorModal");
+$("sectorQuick").onclick=()=>openModal("sectorModal");
+$("redNews").onclick=()=>{
+$("newsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+openModal("newsPanel"==="newsPanel"?"newsModal":"newsPanel");
+};
+
+/* Sectoral 12 */
 const sectors=[
-["BANKING • NIFTY BANK","NIFTY BANK","gold"],
-["NIFTY FINANCIAL SERVICES","NIFTY FIN SERVICE","blue"],
-["PRIVATE BANK","NIFTY PRIVATE BANK","purple"],
-["PSU BANK","NIFTY PSU BANK","red"],
-["IT","NIFTY IT","blue"],
-["AUTO","NIFTY AUTO","green"],
-["PHARMA","NIFTY PHARMA","red"],
-["HEALTHCARE","NIFTY HEALTHCARE","green"],
-["FMCG","NIFTY FMCG","purple"],
-["METAL","NIFTY METAL","gold"],
-["ENERGY","NIFTY ENERGY","green"],
-["OIL & GAS","NIFTY OIL AND GAS","blue"],
-["REALTY","NIFTY REALTY","purple"],
-["MEDIA","NIFTY MEDIA","red"],
-["CONSUMER DURABLES","NIFTY CONSUMER DURABLES","gold"],
-["INFRASTRUCTURE","NIFTY INFRA","blue"],
-["COMMODITIES","NIFTY COMMODITIES","green"],
-["CPSE","NIFTY CPSE","purple"],
-["PSE","NIFTY PSE","red"],
-["SERVICES","NIFTY SERVICES SECTOR","gold"],
-["MIDCAP SELECT","NIFTY MID SELECT","blue"],
-["MIDCAP 50","NIFTY MIDCAP 50","green"],
-["MIDCAP 100","NIFTY MIDCAP 100","purple"],
-["MIDCAP 150","NIFTY MIDCAP 150","gold"],
-["SMALLCAP 50","NIFTY SMLCAP 50","blue"],
-["SMALLCAP 100","NIFTY SMLCAP 100","green"],
-["SMALLCAP 250","NIFTY SMLCAP 250","purple"],
-["NIFTY 50","NIFTY 50","gold"],
-["NIFTY NEXT 50","NIFTY NEXT 50","blue"],
-["NIFTY 100","NIFTY 100","green"],
-["NIFTY 200","NIFTY 200","purple"],
-["NIFTY 500","NIFTY 500","red"],
-["INDIA DEFENCE","NIFTY INDIA DEFENCE","gold"]
+["NIFTY BANK","BANKING","gold"],
+["NIFTY FINANCIAL SERVICES","FINANCIAL SERVICES","blue"],
+["NIFTY PRIVATE BANK","PRIVATE BANK","purple"],
+["NIFTY PSU BANK","PSU BANK","red"],
+["NIFTY IT","INFORMATION TECHNOLOGY","blue"],
+["NIFTY AUTO","AUTOMOBILE","green"],
+["NIFTY PHARMA","PHARMA","red"],
+["NIFTY FMCG","FMCG","purple"],
+["NIFTY METAL","METAL","gold"],
+["NIFTY ENERGY","ENERGY","green"],
+["NIFTY REALTY","REALTY","blue"],
+["NIFTY HEALTHCARE","HEALTHCARE","purple"]
 ];
-
-$("sectorGrid").innerHTML=sectors.map(s=>
-`<a class="sq-btn ${s[2]}" href="${NSE_URL}" target="_blank" rel="noopener" title="${s[1]}">${s[0]} ↗</a>`
+$("sectorGrid").innerHTML=sectors.map((s,i)=>
+`<a class="market-link sector-link" href="${NSE}" target="_blank" rel="noopener">
+${i+1}. ${s[1]}<small>${s[0]} ↗</small></a>`
 ).join("");
+
+document.querySelectorAll("[data-close]").forEach(b=>{
+b.onclick=()=>closeModal(b.dataset.close);
+});
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")});
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+});
 
 /* MARKETS */
 const markets={
 crypto:[
-["BINANCE:BTCUSDT","Bitcoin / USDT","BTCUSDT"],
-["BINANCE:ETHUSDT","Ethereum / USDT","ETHUSDT"],
-["BINANCE:SOLUSDT","Solana / USDT","SOLUSDT"],
+["BINANCE:BTCUSDT","BITCOIN / USDT","BTCUSDT"],
+["BINANCE:ETHUSDT","ETHEREUM / USDT","ETHUSDT"],
+["BINANCE:SOLUSDT","SOLANA / USDT","SOLUSDT"],
 ["BINANCE:BNBUSDT","BNB / USDT","BNBUSDT"],
 ["BINANCE:XRPUSDT","XRP / USDT","XRPUSDT"],
-["BINANCE:ADAUSDT","Cardano / USDT","ADAUSDT"],
-["BYBIT:BTCUSDT","BTC Perpetual","BTCUSDT"],
-["BYBIT:ETHUSDT","ETH Perpetual","ETHUSDT"]
+["BINANCE:ADAUSDT","CARDANO / USDT","ADAUSDT"]
 ],
 forex:[
 ["FX:EURUSD","EUR / USD",""],
@@ -391,130 +402,109 @@ forex:[
 ["FX:USDJPY","USD / JPY",""],
 ["FX:AUDUSD","AUD / USD",""],
 ["FX:USDCAD","USD / CAD",""],
-["FX:USDCHF","USD / CHF",""],
-["FX:NZDUSD","NZD / USD",""]
+["FX:USDCHF","USD / CHF",""]
+],
+nse:[
+["NSE:NIFTY","NIFTY 50",""],
+["NSE:BANKNIFTY","BANK NIFTY",""],
+["NSE:FINNIFTY","FINNIFTY",""],
+["NSE:CNXIT","NIFTY IT",""],
+["NSE:CNXAUTO","NIFTY AUTO",""],
+["NSE:CNXPHARMA","NIFTY PHARMA",""],
+["NSE:CNXFMCG","NIFTY FMCG",""],
+["NSE:CNXMETAL","NIFTY METAL",""],
+["NSE:CNXENERGY","NIFTY ENERGY",""],
+["NSE:CNXREALTY","NIFTY REALTY",""]
 ]
 };
-
-let current=markets.crypto[0];
-let socket=null,tickerSockets=[];
+let current=markets.crypto[0],socket=null,tickerSockets=[];
 let muted=false,newsSeen=new Set();
-let watchList=[...markets.crypto.slice(0,4),...markets.forex.slice(0,3)];
+let watchList=[...markets.crypto.slice(0,4),...markets.forex.slice(0,2),...markets.nse.slice(0,4)];
 
-function allSymbols(){return [...markets.crypto,...markets.forex]}
-
+function allSymbols(){return Object.values(markets).flat()}
 function populate(){
 let list=markets[$("market").value];
 $("symbol").innerHTML=list.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
 if(!list.some(x=>x[0]===current[0]))current=list[0];
-$("symbol").value=current[0];
-loadAll();
+$("symbol").value=current[0];loadAll();
 }
-
 function loadChart(){
 $("chartHost").innerHTML="";
-$("chartStatus").textContent="Requesting TradingView chart…";
 if(typeof TradingView==="undefined"){
 $("chartStatus").textContent="TradingView library unavailable. Check internet.";
 return;
 }
 try{
 new TradingView.widget({
-autosize:true,symbol:current[0],
-interval:$("tf").value,timezone:"Asia/Kolkata",
-theme:"dark",style:"1",locale:"en",
+autosize:true,symbol:current[0],interval:$("tf").value,
+timezone:"Asia/Kolkata",theme:"dark",style:"1",locale:"en",
 enable_publishing:false,allow_symbol_change:true,
 container_id:"chartHost",hide_side_toolbar:false,
-withdateranges:true,details:true,hotlist:false,
-calendar:false,
+withdateranges:true,details:true,hotlist:false,calendar:false,
 studies:["RSI@tv-basicstudies","MACD@tv-basicstudies","MASimple@tv-basicstudies"]
 });
-$("chartStatus").textContent="Chart requested • "+current[0];
+$("chartStatus").textContent="Chart requested • "+current[0]+" • "+$("tf").value;
 }catch(e){$("chartStatus").textContent="Chart error: "+e.message}
 }
-
-function addTechnicalWidget(host,display,height){
+function addWidget(host,display,height){
 $(host).innerHTML="";
-let script=document.createElement("script");
-script.src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
-script.async=true;
-script.innerHTML=JSON.stringify({
+let s=document.createElement("script");
+s.src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+s.async=true;
+s.innerHTML=JSON.stringify({
 interval:{"1":"1m","5":"5m","15":"15m","30":"30m","60":"1h","240":"4h","D":"1D","W":"1W"}[$("tf").value],
-width:"100%",isTransparent:true,height,
-symbol:current[0],showIntervalTabs:false,
-displayMode:display,locale:"en",colorTheme:"dark"
+width:"100%",isTransparent:true,height,symbol:current[0],
+showIntervalTabs:false,displayMode:display,locale:"en",colorTheme:"dark"
 });
-$(host).appendChild(script);
+$(host).appendChild(s);
 }
-
 function loadWidgets(){
-addTechnicalWidget("oscWidget","oscillators",270);
-addTechnicalWidget("taWidget","multiple",245);
+addWidget("oscWidget","oscillators",270);
+addWidget("taWidget","multiple",245);
 }
-
 function renderWatch(){
 $("watch").innerHTML=watchList.map(x=>
 `<button class="${x[0]===current[0]?"active":""}" data-symbol="${x[0]}">
 <span><b>${x[1]}</b><small>${x[0]}</small></span>
-<span class="quote">${x[2]?"CRYPTO":"FOREX"}</span></button>`
+<span class="gold">${x[2]?"CRYPTO":"CHART"}</span></button>`
 ).join("");
 $("watch").querySelectorAll("button").forEach(b=>{
 b.onclick=()=>choose(b.dataset.symbol);
 });
 }
-
 function choose(sym){
-let x=allSymbols().find(z=>z[0]===sym);
-if(!x)return;
+let x=allSymbols().find(z=>z[0]===sym);if(!x)return;
 current=x;
-$("market").value=sym.startsWith("FX:")?"forex":"crypto";
-$("symbol").innerHTML=markets[$("market").value].map(z=>
-`<option value="${z[0]}">${z[1]}</option>`).join("");
-if(![...$("symbol").options].some(o=>o.value===sym)){
-let o=document.createElement("option");o.value=sym;o.textContent=x[1];$("symbol").append(o);
+let market=sym.startsWith("FX:")?"forex":sym.startsWith("NSE:")?"nse":"crypto";
+$("market").value=market;
+$("symbol").innerHTML=markets[market].map(z=>`<option value="${z[0]}">${z[1]}</option>`).join("");
+$("symbol").value=sym;loadAll();
 }
-$("symbol").value=sym;
-loadAll();
-}
-
 function loadAll(){
 current=allSymbols().find(x=>x[0]===$("symbol").value)||current;
 $("symbolBadge").textContent=current[0];
 loadChart();loadWidgets();renderWatch();connectCrypto();
 }
-
 $("market").onchange=()=>{
 current=markets[$("market").value][0];
-$("symbol").innerHTML=markets[$("market").value].map(x=>
-`<option value="${x[0]}">${x[1]}</option>`).join("");
+$("symbol").innerHTML=markets[$("market").value].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
 $("symbol").value=current[0];loadAll();
 };
 $("symbol").onchange=()=>{
-current=allSymbols().find(x=>x[0]===$("symbol").value)||current;
-loadAll();
+current=allSymbols().find(x=>x[0]===$("symbol").value)||current;loadAll();
 };
 $("load").onclick=loadAll;
-$("tf").onchange=()=>{
-try{localStorage.setItem("sq_vip_tf",$("tf").value)}catch(e){}
-loadAll();
-};
+$("tf").onchange=()=>loadAll();
 $("fullscreen").onclick=()=>$("chartHost").requestFullscreen?.();
 
-/* LIVE PRICE */
-function updatePrice(price,change){
-$("price").textContent=Number(price).toLocaleString("en-US",{maximumFractionDigits:8});
-$("priceChange").textContent=(change>=0?"+":"")+Number(change).toFixed(2)+"% • 24H";
-$("priceChange").className=change>=0?"green":"red";
-}
-
+/* CRYPTO WEBSOCKET */
 function connectCrypto(){
 if(socket){socket.onclose=null;socket.close();socket=null;}
 if(!current[2]){
-$("price").textContent="TV";
-$("priceChange").textContent="Forex quote on TradingView";
-$("connection").textContent="Forex: TradingView chart and technical widgets";
-$("connection").className="status ok";
-return;
+$("price").textContent="CHART";
+$("priceChange").textContent="Quote shown on TradingView";
+$("connection").textContent="Market chart connected through TradingView";
+$("connection").className="status ok";return;
 }
 let pair=current[2].toLowerCase();
 try{
@@ -525,46 +515,31 @@ $("connection").className="status ok";
 };
 socket.onmessage=e=>{
 let d=JSON.parse(e.data);
-updatePrice(d.c,d.P);updateTicker(current[2],d.c,d.P);
+$("price").textContent=Number(d.c).toLocaleString("en-US",{maximumFractionDigits:8});
+$("priceChange").textContent=Number(d.P).toFixed(2)+"% • 24H";
+$("priceChange").className=Number(d.P)>=0?"green":"red";
+updateTicker(current[2],d.c,d.P);
 };
 socket.onerror=()=>{
-$("connection").textContent="Binance feed issue; chart may still load";
+$("connection").textContent="Binance feed unavailable";
 $("connection").className="status bad";
 };
-socket.onclose=()=>{
-if(current[2])setTimeout(()=>{
-if(current[2]===pair.toUpperCase())connectCrypto();
-},5000);
-};
-}catch(e){
-$("connection").textContent="Live price connection unavailable";
-$("connection").className="status bad";
+}catch(e){}
 }
-}
-
 function updateTicker(pair,price,change){
 let el=$("tk_"+pair);
-if(el)el.textContent=Number(price).toLocaleString("en-US",{maximumFractionDigits:4})+
-" ("+(change>=0?"+":"")+Number(change).toFixed(2)+"%)";
+if(el)el.textContent=Number(price).toLocaleString("en-US",{maximumFractionDigits:4})+" ("+Number(change).toFixed(2)+"%)";
 }
-
 function startTicker(){
 let pairs=["BTCUSDT","ETHUSDT","SOLUSDT"];
-$("ticker").innerHTML=pairs.map(p=>
-`<div class="tick"><b>${p}</b><span id="tk_${p}">Connecting…</span></div>`
-).join("");
-tickerSockets.forEach(ws=>{try{ws.close()}catch(e){}});
+$("ticker").innerHTML=pairs.map(p=>`<div class="tick"><b>${p}</b><span id="tk_${p}">Connecting…</span></div>`).join("");
+tickerSockets.forEach(w=>{try{w.close()}catch(e){}});
 tickerSockets=[];
 pairs.forEach(pair=>{
 try{
-let ws=new WebSocket("wss://stream.binance.com:9443/ws/"+pair.toLowerCase()+"@ticker");
-tickerSockets.push(ws);
-ws.onmessage=e=>{
-let d=JSON.parse(e.data);updateTicker(pair,d.c,d.P);
-};
-ws.onerror=()=>{
-let el=$("tk_"+pair);if(el)el.textContent="Feed unavailable";
-};
+let w=new WebSocket("wss://stream.binance.com:9443/ws/"+pair.toLowerCase()+"@ticker");
+tickerSockets.push(w);
+w.onmessage=e=>{let d=JSON.parse(e.data);updateTicker(pair,d.c,d.P)};
 }catch(e){}
 });
 }
@@ -586,59 +561,44 @@ let A=window.AudioContext||window.webkitAudioContext;
 let c=new A(),o=c.createOscillator(),g=c.createGain();
 o.connect(g);g.connect(c.destination);
 o.frequency.value=freq;g.gain.value=.04;
-o.start();o.stop(c.currentTime+.2);
-o.onended=()=>c.close();
+o.start();o.stop(c.currentTime+.2);o.onended=()=>c.close();
 }catch(e){}
 }
-$("testSound").onclick=()=>{
-muted=false;beep(760);
-$("soundStatus").textContent="Test sound requested";
-};
-$("mute").onclick=()=>{
-muted=!muted;
-$("soundStatus").textContent=muted?"Audio muted":"Audio enabled";
-};
+$("testSound").onclick=()=>{muted=false;beep(760);$("soundStatus").textContent="Test sound requested"};
+$("mute").onclick=()=>{muted=!muted;$("soundStatus").textContent=muted?"Muted":"Audio enabled"};
 
-/* OPTIONAL WORKER ANALYSIS */
+/* API */
 async function testAPI(){
 let base=$("apiBase").value.trim().replace(/\/+$/,"");
-$("apiStatus").textContent="Testing Worker API…";
+$("apiStatus").textContent="Testing API…";
 try{
-let r=await fetch(base+"/api/analysis?symbol="+encodeURIComponent(current[0])+
-"&timeframe="+encodeURIComponent($("tf").value),{cache:"no-store"});
+let r=await fetch(base+"/api/analysis?symbol="+encodeURIComponent(current[0])+"&timeframe="+encodeURIComponent($("tf").value),{cache:"no-store"});
 if(!r.ok)throw Error("HTTP "+r.status);
-let d=await r.json();
-$("apiStatus").textContent="Worker API connected.";
-let a=d.oscillators||d.technical||d.analysis||d;
+let d=await r.json(),a=d.oscillators||d.technical||d.analysis||d;
 let signal=String(a.signal||a.action||"NEUTRAL").toUpperCase();
 $("signal").textContent=["BUY","SELL"].includes(signal)?signal:"NEUTRAL";
 $("signal").className=signal==="BUY"?"green":signal==="SELL"?"red":"gold";
 $("signalReason").textContent="Worker API response";
-
-let buy=Number(a.buyStrength??a.buy_strength);
-let sell=Number(a.sellStrength??a.sell_strength);
+let buy=Number(a.buyStrength??a.buy_strength),sell=Number(a.sellStrength??a.sell_strength);
 if(Number.isFinite(buy)&&Number.isFinite(sell)){
-buy=Math.max(0,Math.min(100,buy));
-sell=Math.max(0,Math.min(100,sell));
-let total=buy+sell||1;
-let bp=100*buy/total,sp=100-bp;
+let total=buy+sell||1,bp=100*buy/total;
 $("buyPct").textContent=bp.toFixed(0)+"%";
-$("sellPct").textContent=sp.toFixed(0)+"%";
+$("sellPct").textContent=(100-bp).toFixed(0)+"%";
 $("buyPressure").style.width=bp+"%";
-$("sellPressure").style.width=sp+"%";
+$("sellPressure").style.width=(100-bp)+"%";
 }
+$("apiStatus").textContent="Worker API connected";
 }catch(e){
-$("apiStatus").textContent="Worker API unavailable: "+e.message;
-$("signal").textContent="TV WIDGET";
-$("signalReason").textContent="See TradingView technical rating";
+$("apiStatus").textContent="API unavailable: "+e.message;
+$("signal").textContent="WAIT";
+$("signalReason").textContent="API unavailable";
 }
 }
 $("apiTest").onclick=testAPI;
 
-/* FOREX FACTORY NEWS */
+/* FOREX FACTORY CALENDAR */
 const FF_URL="https://nfs.faireconomy.media/ff_calendar_thisweek.json";
-
-function eventImpact(e){
+function impact(e){
 let v=String(e.impact||e.Impact||"").toLowerCase();
 if(v.includes("high")||v.includes("red"))return "high";
 if(v.includes("medium")||v.includes("orange"))return "medium";
@@ -646,85 +606,68 @@ return "low";
 }
 function eventDate(e){
 let d=new Date(e.date||e.Date||e.datetime||"");
-if(isNaN(d.getTime()))return "Time not provided";
-return d.toLocaleString("en-IN",{
-timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"
-});
+if(isNaN(d.getTime()))return "Time unavailable";
+return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
 }
-function notifyHighImpact(e){
-let title=e.title||e.event||"High Impact Economic News";
-let key=title+"_"+(e.date||"");
+function notifyNews(e){
+let key=(e.title||e.event||"News")+"_"+(e.date||"");
 if(newsSeen.has(key))return;
 newsSeen.add(key);
-$("newsText").textContent="High impact news: "+title;
+$("newsText").textContent="HIGH IMPACT: "+(e.title||e.event);
 $("newsStatus").textContent="HIGH IMPACT";
 if($("newsSound").checked)beep(920);
-if("Notification" in window && Notification.permission==="granted"){
-try{
-new Notification("SURYA QUANT NEXUS • HIGH IMPACT",{
-body:title+" • "+eventDate(e)
-});
-}catch(err){}
+if("Notification" in window&&Notification.permission==="granted"){
+try{new Notification("SURYA QUANT NEXUS • RED NEWS",{body:(e.title||e.event)+" • "+eventDate(e)})}catch(err){}
 }
 }
 function renderNews(events){
 let list=$("newsList");list.innerHTML="";
-let filtered=events.filter(e=>["high","medium"].includes(eventImpact(e)));
+let filtered=events.filter(e=>["high","medium"].includes(impact(e)));
 filtered.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
-if(!filtered.length){
-list.innerHTML='<div class="news-empty">इस फीड में अभी High/Medium impact events नहीं मिले।</div>';
-return;
-}
-filtered.slice(0,30).forEach(e=>{
-let impact=eventImpact(e);
-let title=e.title||e.event||"Economic event";
-let country=e.country||e.currency||"";
-let div=document.createElement("div");
-div.className="news-item "+impact;
+if(!filtered.length){list.innerHTML='<div class="note">No High/Medium impact events in this feed.</div>';return;}
+filtered.slice(0,40).forEach(e=>{
+let type=impact(e),div=document.createElement("div");
+div.className="news-item "+type;
 div.innerHTML="<b></b><small></small><small></small>";
-div.querySelector("b").textContent=(impact==="high"?"🔴 HIGH IMPACT":"🟠 MEDIUM IMPACT")+" • "+title;
-div.querySelectorAll("small")[0].textContent=(country?country+" • ":"")+eventDate(e);
+div.querySelector("b").textContent=(type==="high"?"🔴 HIGH IMPACT":"🟠 MEDIUM IMPACT")+" • "+(e.title||e.event||"Economic Event");
+div.querySelectorAll("small")[0].textContent=(e.country||e.currency||"")+" • "+eventDate(e);
 div.querySelectorAll("small")[1].textContent="Forecast: "+(e.forecast||"—")+" • Previous: "+(e.previous||"—");
 list.appendChild(div);
-if(impact==="high"){
-let eventTime=new Date(e.date||"");
-if(!isNaN(eventTime.getTime())&&
-eventTime.getTime()>Date.now()-10*60*1000&&
-eventTime.getTime()<Date.now()+10*60*1000){
-notifyHighImpact(e);
-}
+if(type==="high"){
+let d=new Date(e.date||"");
+if(!isNaN(d.getTime())&&d.getTime()>Date.now()-10*60*1000&&d.getTime()<Date.now()+10*60*1000)notifyNews(e);
 }
 });
 }
 async function loadForexNews(){
 $("ffStatus").textContent="LOADING";
-$("newsList").innerHTML='<div class="news-empty">Economic calendar feed प्राप्त हो रही है…</div>';
 try{
-let response=await fetch(FF_URL,{cache:"no-store"});
-if(!response.ok)throw Error("HTTP "+response.status);
-let events=await response.json();
-if(!Array.isArray(events))throw Error("Unexpected feed format");
+let r=await fetch(FF_URL,{cache:"no-store"});
+if(!r.ok)throw Error("HTTP "+r.status);
+let events=await r.json();
+if(!Array.isArray(events))throw Error("Invalid feed");
 renderNews(events);
 $("ffStatus").textContent="FEED CONNECTED";
 $("ffStatus").style.color="var(--green)";
-$("newsSourceNote").textContent="Forex Factory calendar feed • "+events.length+" events received.";
-}catch(err){
+$("newsSourceNote").textContent=events.length+" calendar events received.";
+}catch(e){
 $("ffStatus").textContent="FEED UNAVAILABLE";
 $("ffStatus").style.color="var(--red)";
-$("newsList").innerHTML=
-'<div class="news-empty">Forex Factory feed अभी उपलब्ध नहीं है। CORS, नेटवर्क या feed access के कारण ऐसा हो सकता है। बाकी सिस्टम काम करते रहेंगे।</div>';
-$("newsSourceNote").textContent="Feed error: "+err.message+" • Official calendar: https://www.forexfactory.com/calendar";
+$("newsList").innerHTML='<div class="note">Calendar feed unavailable. Open official Forex Factory calendar below. Other terminal functions continue working.</div>';
+$("newsSourceNote").textContent="Feed issue: "+e.message;
 }
 }
 $("loadNews").onclick=loadForexNews;
 $("enableNotifications").onclick=async()=>{
-if(!("Notification" in window)){
-$("ffStatus").textContent="NOT SUPPORTED";return;
-}
-try{
-let permission=await Notification.requestPermission();
-$("ffStatus").textContent=permission==="granted"?"ALERTS ENABLED":"ALERTS BLOCKED";
-}catch(e){$("ffStatus").textContent="PERMISSION ERROR";}
+if(!("Notification" in window)){alert("Notifications not supported");return;}
+let p=await Notification.requestPermission();
+$("ffStatus").textContent=p==="granted"?"ALERTS ENABLED":"ALERTS BLOCKED";
+};
+
+/* RED NEWS BUTTON */
+$("redNews").onclick=()=>{
+$("newsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+loadForexNews();
 };
 
 /* REFRESH */
@@ -732,7 +675,7 @@ $("refresh").onclick=()=>{
 loadAll();startTicker();loadForexNews();
 };
 
-/* INITIALIZE */
+/* INIT */
 (function init(){
 try{
 let tf=localStorage.getItem("sq_vip_tf");
